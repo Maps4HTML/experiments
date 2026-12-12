@@ -17,4 +17,18 @@
  * Full notices, which must be retained on redistribution:
  * https://github.com/gcds-extensions/map/blob/main/NOTICE
  */
-import{r}from"./p-BNoVlvJ6.js";const s=class{constructor(s){r(this,s)}render(){return null}};export{s as map_properties}
+import { r as registerInstance } from './index-__LRwdYb.js';
+
+const MapFeaturecaption = class {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+    }
+    render() {
+        return null;
+    }
+};
+
+export { MapFeaturecaption as map_featurecaption };
+//# sourceMappingURL=map-featurecaption.entry.esm.js.map
+
+//# sourceMappingURL=map-featurecaption.entry.js.map

@@ -17,4 +17,16 @@
  * Full notices, which must be retained on redistribution:
  * https://github.com/gcds-extensions/map/blob/main/NOTICE
  */
-import{r as t,g as r}from"./p-BNoVlvJ6.js";const s=class{constructor(r){t(this,r)}get el(){return r(this)}href;target;type;inplace};export{s as map_a}
+import { r as registerInstance, a as getElement } from './index-__LRwdYb.js';
+
+const MapA = class {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+    }
+    get el() { return getElement(this); }
+};
+
+export { MapA as map_a };
+//# sourceMappingURL=map-a.entry.esm.js.map
+
+//# sourceMappingURL=map-a.entry.js.map

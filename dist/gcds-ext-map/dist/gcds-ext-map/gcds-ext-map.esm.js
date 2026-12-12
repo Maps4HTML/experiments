@@ -17,4 +17,53 @@
  * Full notices, which must be retained on redistribution:
  * https://github.com/gcds-extensions/map/blob/main/NOTICE
  */
-import{a as e,H as a,b as n}from"./p-BNoVlvJ6.js";export{s as setNonce}from"./p-BNoVlvJ6.js";import{g as t}from"./p-C1BGzlgO.js";import"./p-Bgj-_h6k.js";var d=e=>{const a=e.cloneNode;e.cloneNode=function(e){if("TEMPLATE"===this.nodeName)return a.call(this,e);const n=a.call(this,!1),t=this.childNodes;if(e)for(let e=0;e<t.length;e++)2!==t[e].nodeType&&n.appendChild(t[e].cloneNode(!0));return n}};(()=>{d(a.prototype);const n=import.meta.url,t={};return""!==n&&(t.resourcesUrl=new URL(".",n).href),e(t)})().then((async e=>(await t(),n([["p-9bd3db77",[[513,"gcds-ext-map",{lat:[1026],lon:[1026],zoom:[1026],projection:[1025],controls:[516],static:[516],_controlslist:[513,"controlslist"],_featureindex:[1,"featureindex"],locale:[1032],whenProjectionDefined:[64],whenReady:[64],whenLayersReady:[64]},null,{controls:[{controlsChanged:0}],_controlslist:[{controlsListChanged:0}],_featureindex:[{featureIndexAttributeChanged:0}],projection:[{projectionChanged:0}],static:[{staticChanged:0}]}],[0,"map-caption"],[513,"map-layer",{src:[1537],checked:[1540],hidden:[1540],opacity:[1026],_opacity:[1026],media:[1537],whenReady:[64],whenElemsReady:[64]},null,{src:[{srcChanged:0}],checked:[{checkedChanged:0}],_opacity:[{opacityChanged:0}],media:[{mediaChanged:0}],hidden:[{hiddenChanged:0}]}]]],["p-e29bc678",[[512,"map-a",{href:[513],target:[513],type:[513],inplace:[516]}]]],["p-63f7309f",[[513,"map-extent",{checked:[1540],_label:[1025],opacity:[1026],_opacity:[1026],hidden:[1540],units:[513],disabled:[1540],whenReady:[64],whenLinksReady:[64]},null,{units:[{unitsChanged:0}],_label:[{labelChanged:0}],checked:[{checkedChanged:0}],_opacity:[{opacityChanged:0}],hidden:[{hiddenChanged:0}]}]]],["p-6a5d1224",[[513,"map-feature",{zoom:[1026],min:[1538],max:[1538],whenReady:[64]},null,{zoom:[{zoomChanged:0}],min:[{minChanged:0}],max:[{maxChanged:0}]}]]],["p-f0a457bb",[[0,"map-featurecaption"]]],["p-fede2418",[[772,"map-geometry",{cs:[1537]},null,{cs:[{csChanged:0}]}]]],["p-40b15318",[[512,"map-input",{name:[513],type:[513],value:[1537],axis:[513],units:[513],position:[513],rel:[513],min:[513],max:[513],step:[513],whenReady:[64]}]]],["p-be5926ee",[[513,"map-link",{type:[513],rel:[513],href:[513],hreflang:[513],tref:[513],media:[513],tms:[516],projection:[513],disabled:[1540],whenReady:[64]},null,{type:[{typeChanged:0}],rel:[{relChanged:0}],href:[{hrefChanged:0}],hreflang:[{hreflangChanged:0}],tref:[{trefChanged:0}],media:[{mediaChanged:0}],tms:[{tmsChanged:0}],projection:[{projectionChanged:0}],disabled:[{disabledChanged:0}]}]]],["p-e10e7cae",[[512,"map-meta",{name:[513],content:[513]},null,{name:[{nameChanged:0}],content:[{contentChanged:0}]}]]],["p-59b12e5f",[[1,"map-properties"]]],["p-cfb31b9a",[[512,"map-select",{name:[513],whenReady:[64]},null,{name:[{nameChanged:0}]}]]],["p-4669f656",[[0,"map-span"]]],["p-e1452a51",[[512,"map-style",{media:[513]},null,{media:[{mediaChanged:0}]}]]],["p-87b5b42f",[[512,"map-tile",{row:[514],col:[514],zoom:[514],src:[513],zoomTo:[64]},null,{src:[{srcChanged:0}]}]]]],e))));
+import { B as BUILD, c as consoleDevInfo, H, w as win, N as NAMESPACE, p as promiseResolve, g as globalScripts, b as bootstrapLazy } from './index-__LRwdYb.js';
+export { s as setNonce } from './index-__LRwdYb.js';
+
+/*
+ Stencil Client Patch Browser v4.43.5 | MIT Licensed | https://stenciljs.com
+ */
+
+var patchBrowser = () => {
+  if (BUILD.isDev && !BUILD.isTesting) {
+    consoleDevInfo("Running in development mode.");
+  }
+  if (BUILD.cloneNodeFix) {
+    patchCloneNodeFix(H.prototype);
+  }
+  const scriptElm = BUILD.scriptDataOpts ? win.document && Array.from(win.document.querySelectorAll("script")).find(
+    (s) => new RegExp(`/${NAMESPACE}(\\.esm)?\\.js($|\\?|#)`).test(s.src) || s.getAttribute("data-stencil-namespace") === NAMESPACE
+  ) : null;
+  const importMeta = import.meta.url;
+  const opts = BUILD.scriptDataOpts ? (scriptElm || {})["data-opts"] || {} : {};
+  if (importMeta !== "") {
+    opts.resourcesUrl = new URL(".", importMeta).href;
+  }
+  return promiseResolve(opts);
+};
+var patchCloneNodeFix = (HTMLElementPrototype) => {
+  const nativeCloneNodeFn = HTMLElementPrototype.cloneNode;
+  HTMLElementPrototype.cloneNode = function(deep) {
+    if (this.nodeName === "TEMPLATE") {
+      return nativeCloneNodeFn.call(this, deep);
+    }
+    const clonedNode = nativeCloneNodeFn.call(this, false);
+    const srcChildNodes = this.childNodes;
+    if (deep) {
+      for (let i = 0; i < srcChildNodes.length; i++) {
+        if (srcChildNodes[i].nodeType !== 2) {
+          clonedNode.appendChild(srcChildNodes[i].cloneNode(true));
+        }
+      }
+    }
+    return clonedNode;
+  };
+};
+
+patchBrowser().then(async (options) => {
+  await globalScripts();
+  return bootstrapLazy([["gcds-ext-map",[[513,"gcds-ext-map",{"lat":[7170],"lon":[7170],"zoom":[7170],"projection":[1025],"controls":[516],"static":[516],"_controlslist":[513,"controlslist"],"_featureindex":[1,"featureindex"],"locale":[1032],"whenProjectionDefined":[64],"whenReady":[64],"whenLayersReady":[64]},null,{"controls":[{"controlsChanged":0}],"_controlslist":[{"controlsListChanged":0}],"_featureindex":[{"featureIndexAttributeChanged":0}],"projection":[{"projectionChanged":0}],"static":[{"staticChanged":0}]}]]],["map-a",[[0,"map-a"]]],["map-caption",[[0,"map-caption"]]],["map-extent",[[513,"map-extent",{"checked":[1540],"_label":[1025],"_opacity":[1026],"units":[513],"disabled":[1540],"opacity":[7170],"hidden":[7172],"whenReady":[64],"whenLinksReady":[64]},null,{"units":[{"unitsChanged":0}],"_label":[{"labelChanged":0}],"checked":[{"checkedChanged":0}],"_opacity":[{"opacityChanged":0}],"hidden":[{"hiddenChanged":0}]}]]],["map-feature",[[513,"map-feature",{"zoom":[1026],"min":[1538],"max":[1538],"whenReady":[64]},null,{"zoom":[{"zoomChanged":0}],"min":[{"minChanged":0}],"max":[{"maxChanged":0}]}]]],["map-featurecaption",[[0,"map-featurecaption"]]],["map-geometry",[[772,"map-geometry",{"cs":[1537]},null,{"cs":[{"csChanged":0}]}]]],["map-input",[[512,"map-input",{"name":[513],"type":[513],"value":[1537],"axis":[513],"units":[513],"position":[513],"rel":[513],"min":[7169],"max":[7169],"step":[513],"whenReady":[64]}]]],["map-layer",[[513,"map-layer",{"src":[1537],"checked":[1540],"_opacity":[1026],"media":[1537],"opacity":[7170],"hidden":[7172],"whenReady":[64],"whenElemsReady":[64]},null,{"src":[{"srcChanged":0}],"checked":[{"checkedChanged":0}],"_opacity":[{"opacityChanged":0}],"media":[{"mediaChanged":0}],"hidden":[{"hiddenChanged":0}]}]]],["map-link",[[513,"map-link",{"rel":[513],"href":[513],"hreflang":[513],"tref":[513],"media":[513],"tms":[516],"projection":[513],"disabled":[1540],"whenReady":[64]},null,{"rel":[{"relChanged":0}],"href":[{"hrefChanged":0}],"hreflang":[{"hreflangChanged":0}],"tref":[{"trefChanged":0}],"media":[{"mediaChanged":0}],"tms":[{"tmsChanged":0}],"projection":[{"projectionChanged":0}],"disabled":[{"disabledChanged":0}]}]]],["map-meta",[[0,"map-meta"]]],["map-properties",[[1,"map-properties"]]],["map-select",[[512,"map-select",{"name":[513],"whenReady":[64]},null,{"name":[{"nameChanged":0}]}]]],["map-span",[[0,"map-span"]]],["map-style",[[512,"map-style",{"media":[513]},null,{"media":[{"mediaChanged":0}]}]]],["map-tile",[[512,"map-tile",{"row":[514],"col":[514],"zoom":[514],"src":[513],"zoomTo":[64]},null,{"src":[{"srcChanged":0}]}]]]], options);
+});
+//# sourceMappingURL=gcds-ext-map.esm.js.map
+
+//# sourceMappingURL=gcds-ext-map.esm.js.map

@@ -17,4 +17,21 @@
  * Full notices, which must be retained on redistribution:
  * https://github.com/gcds-extensions/map/blob/main/NOTICE
  */
-import{r as e,g as t,h as s}from"./p-BNoVlvJ6.js";const r=class{constructor(t){e(this,t)}get el(){return t(this)}cs;csChanged(e,t){}connectedCallback(){Object.defineProperty(this.el,"cs",{get:()=>this.el.getAttribute("cs"),set:e=>{["tcrs","tilematrix","pcrs","gcrs","map","tile"].includes(e)&&(this.cs=e)},configurable:!0,enumerable:!0})}render(){return s("slot",{key:"0292142f016aa45fde558fb3f7ef8cf884661390"})}static get watchers(){return{cs:[{csChanged:0}]}}};export{r as map_geometry}
+import { r as registerInstance, a as getElement } from './index-__LRwdYb.js';
+
+const MapMeta = class {
+    constructor(hostRef) {
+        registerInstance(this, hostRef);
+    }
+    get el() { return getElement(this); }
+    connectedCallback() { }
+    disconnectedCallback() { }
+    render() {
+        return null;
+    }
+};
+
+export { MapMeta as map_meta };
+//# sourceMappingURL=map-meta.entry.esm.js.map
+
+//# sourceMappingURL=map-meta.entry.js.map

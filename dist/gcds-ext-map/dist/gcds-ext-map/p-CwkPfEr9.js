@@ -1,1 +1,0 @@
-const e="gcds-ext-map,mapml-viewer";function t(t){return!!t?.matches?.(e)}export{e as M,t as i}
