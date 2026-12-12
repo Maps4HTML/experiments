@@ -60185,9 +60185,9 @@ var aie = "\n/* Search control */\n.mapml-search-control {\n  z-index: 1000;\n}\
 	_onMove = () => {
 		let e = this._map, t = this._container;
 		if (!e || !t) return;
-		let n = this.options.maxWidth ?? 100, r = e.getContainer().clientHeight / 2, i = gie(e.unproject([0, r]), e.unproject([n, r]));
-		if (i) if (this.options.unit === "imperial") {
-			let e = i * 3.2808399;
+		let n = this.options.maxWidth ?? 100, r = e.getContainer().clientHeight / 2, i = e.getProjection()?.type === "globe" ? (e.getContainer().clientWidth - n) / 2 : 0, a = gie(e.unproject([i, r]), e.unproject([i + n, r]));
+		if (a) if (this.options.unit === "imperial") {
+			let e = a * 3.2808399;
 			if (e > 5280) {
 				let r = e / 5280, i = U7(r);
 				W7(t, n, `${i} mi`, i / r);
@@ -60196,25 +60196,28 @@ var aie = "\n/* Search control */\n.mapml-search-control {\n  z-index: 1000;\n}\
 				W7(t, n, `${r} ft`, r / e);
 			}
 		} else {
-			let e = U7(i);
-			W7(t, n, e < 1e3 ? `${e} m` : `${e / 1e3} km`, e / i);
+			let e = U7(a);
+			W7(t, n, e < 1e3 ? `${e} m` : `${e / 1e3} km`, e / a);
 		}
 	};
 	#t;
 	#n;
 	#r;
 	#i;
+	#a;
 	onAdd(e) {
 		let t = super.onAdd(e);
-		t.dataset.testid = "scale-control", this.#i = e, t.classList.add("mapml-control-scale"), t.tabIndex = 0, t.setAttribute("role", "group");
+		t.dataset.testid = "scale-control", this.#a = e, t.classList.add("mapml-control-scale"), t.tabIndex = 0, t.setAttribute("role", "group");
 		let n = document.createElement("output");
-		return n.className = "mapml-screen-reader-output-scale", n.setAttribute("role", "status"), n.setAttribute("aria-live", "polite"), n.setAttribute("aria-atomic", "true"), e.getContainer().appendChild(n), this.#t = n, queueMicrotask(() => this.#a()), this.#r = () => this.#a(), e.on("move", this.#r), this.#n = () => this.#o(), e.getCanvas().addEventListener("focus", this.#n), t;
+		return n.className = "mapml-screen-reader-output-scale", n.setAttribute("role", "status"), n.setAttribute("aria-live", "polite"), n.setAttribute("aria-atomic", "true"), e.getContainer().appendChild(n), this.#t = n, queueMicrotask(() => this.#o()), this.#r = () => this.#o(), e.on("move", this.#r), this.#i = () => {
+			this._onMove(), this.#o();
+		}, e.on("projectiontransition", this.#i), this.#n = () => this.#s(), e.getCanvas().addEventListener("focus", this.#n), t;
 	}
 	onRemove() {
-		let e = this.#i;
-		e && (this.#r && e.off("move", this.#r), this.#n && e.getCanvas().removeEventListener("focus", this.#n)), this.#r = void 0, this.#n = void 0, this.#t?.remove(), this.#t = void 0, this.#i = void 0, super.onRemove();
+		let e = this.#a;
+		e && (this.#r && e.off("move", this.#r), this.#i && e.off("projectiontransition", this.#i), this.#n && e.getCanvas().removeEventListener("focus", this.#n)), this.#r = void 0, this.#i = void 0, this.#n = void 0, this.#t?.remove(), this.#t = void 0, this.#a = void 0, super.onRemove();
 	}
-	#a() {
+	#o() {
 		let e = this._container;
 		if (!e) return;
 		let t = (e.textContent ?? "").replace(/\u00A0/g, " ").trim();
@@ -60222,7 +60225,7 @@ var aie = "\n/* Search control */\n.mapml-search-control {\n  z-index: 1000;\n}\
 		let n = hie(parseFloat(e.style.width), t, this.options.unit === "imperial" ? "imperial" : "metric", this.#e);
 		n && (e.setAttribute("aria-label", n), this.#t && (this.#t.textContent = n));
 	}
-	#o() {
+	#s() {
 		let e = this.#t;
 		e && this._container?.getAttribute("aria-label") && (e.textContent = "", setTimeout(() => {
 			let t = this._container?.getAttribute("aria-label") ?? "";
