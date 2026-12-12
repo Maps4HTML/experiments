@@ -17,18 +17,4 @@
  * Full notices, which must be retained on redistribution:
  * https://github.com/gcds-extensions/map/blob/main/NOTICE
  */
-import { r as registerInstance } from './index-__LRwdYb.js';
-
-const MapFeaturecaption = class {
-    constructor(hostRef) {
-        registerInstance(this, hostRef);
-    }
-    render() {
-        return null;
-    }
-};
-
-export { MapFeaturecaption as map_featurecaption };
-//# sourceMappingURL=map-featurecaption.entry.esm.js.map
-
-//# sourceMappingURL=map-featurecaption.entry.js.map
+import{r as t,g as e}from"./p-Bau9JtuW.js";const r=class{constructor(e){t(this,e)}get el(){return e(this)}connectedCallback(){}disconnectedCallback(){}render(){return null}};export{r as map_meta}
