@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>GeoServer WMS 1.1.1 layers in MapML:WGS84 — declared inline</title>
+    <script src="../../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../../index.html">Experiments</a> / <a href="../">GeoServer WMS layers in MapML:WGS84</a></p>
+      <h1>GeoServer WMS 1.1.1 layers in MapML:WGS84, declared inline</h1>
+      <p class="lede">
+        Six GeoServer WMS 1.1.1 layers in a <code>projection="WGS84"</code> map, each asked for in
+        <code>SRS=MapML:WGS84</code>: a GetMap of the view whose
+        <code>BBOX={xmin},{ymin},{xmax},{ymax}</code> is four location inputs with
+        <code>units="pcrs"</code> and <code>axis="easting"</code> and <code>axis="northing"</code>.
+        That is longitude, latitude, the axis order of <code>MapML:WGS84</code> in WMS 1.3.0 and 1.1.1
+        alike: GeoServer's MapML extension defines it as <code>urn:ogc:def:crs:OGC:1.3:CRS84</code>,
+        and WMS 1.1.1 is always longitude, latitude. <em>USA Population</em> is asked for as features, not an image: a
+        <code>&lt;map-link rel="features"&gt;</code> GetMap with <code>FORMAT=text/mapml</code>,
+        <code>FORMAT_OPTIONS=mapmlfeatures:true</code> and <code>STYLES=population</code>, whose
+        response carries the style as CSS in its <code>&lt;map-style&gt;</code> and each state's
+        properties: click a state.
+      </p>
+      <p>
+        <em>Spearfish roads</em> is a WFS layer: a <code>&lt;map-link rel="features"&gt;</code> GetFeature
+        (WFS 2.0.0, <code>OUTPUTFORMAT=MAPML</code>, <code>SRSNAME=MapML:WGS84</code>) whose
+        <code>BBOX={xmin},{ymin},{xmax},{ymax},MapML:WGS84</code> is longitude first. The BBOX must name
+        its CRS: without one, GeoServer reads it in the layer's default CRS. At zoom 0 the view reaches
+        beyond the poles and GeoServer answers 400 ("too close to a pole"), whatever the BBOX's CRS;
+        zoom in to Spearfish, South Dakota, to see the roads.
+      </p>
+      <p>
+        <strong>What should be drawn</strong> is what the
+        <a href="../../GeoServer-CRS84/inline/">same layers in <code>CRS:84</code></a> draw: every
+        layer in its place. <strong>What GeoServer draws:</strong>
+      </p>
+      <ul>
+        <li>its vector layers and layer groups (<em>Natural Earth countries</em>, <em>USA Population</em>,
+          <em>TIGER New York</em>, <em>Tasmania</em>) read the BBOX latitude first, so they are drawn
+          squashed and out of place;</li>
+        <li>its raster coverage (<em>North America sample imagery</em>) reads it longitude first and is
+          drawn in its place;</li>
+        <li>its cascaded layer (<em>Current Conditions</em>, from MSC GeoMet, slow to appear) is drawn
+          in its place too.</li>
+      </ul>
+      <p>
+        The same happens in WMS 1.3.0 and 1.1.1, and all three implementations send the same requests
+        and draw the same thing.
+      </p>
+      <nav class="experiment-nav" aria-labelledby="content-type-label">
+        <span class="experiment-nav-label" id="content-type-label">Content type</span>
+        <a href="../inline/wms-1.1.1.html" aria-current="page">Inline</a>
+        <a href="../remote/wms-1.1.1.html">Remote</a>
+      </nav>
+      <nav class="experiment-nav" aria-labelledby="wms-version-label">
+        <span class="experiment-nav-label" id="wms-version-label">WMS version</span>
+        <a href="index.html">1.3.0</a>
+        <a href="wms-1.1.1.html" aria-current="page">1.1.1</a>
+      </nav>
+    </header>
+
+    <main class="examples" style="--example-min: 24rem">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="leaflet/wms-1.1.1.html" title="GeoServer WMS 1.1.1 layers in MapML:WGS84 rendered by MapML.js (Leaflet)" loading="lazy"></iframe>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="maplibre/wms-1.1.1.html" title="GeoServer WMS 1.1.1 layers in MapML:WGS84 rendered by MapML-MapLibre" loading="lazy"></iframe>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="ol/wms-1.1.1.html" title="GeoServer WMS 1.1.1 layers in MapML:WGS84 rendered by MapML-OpenLayers" loading="lazy"></iframe>
+        </div>
+      </article>
+    </main>
+
+    <footer class="experiment-footer">
+      <p>
+        Needs GeoServer on <code>http://localhost:8080/geoserver</code> with its sample data
+        (<code>ne</code>, <code>nurc</code>, <code>topp</code>, the <code>tiger-ny</code> and
+        <code>tasmania</code> layer groups) and an <code>msc</code> workspace cascading MSC GeoMet's
+        <code>CURRENT_CONDITIONS</code>.
+      </p>
+      <p>
+        Measured against <code>CRS:84</code> renders of the same boxes: in <code>MapML:WGS84</code>,
+        GeoServer reads a vector layer's or layer group's BBOX latitude first and a raster coverage's
+        longitude first, in WMS 1.3.0 and 1.1.1 alike, and GetFeatureInfo finds a state only with its
+        BBOX latitude first. The extension's <code>TiledCRSFactory.toBackingFactoryCode</code>
+        re-encodes the CRS84 definition through GeoTools' <code>GML2EncodingUtils.toURI</code>, and a
+        mapper sends <code>URN:OGC:DEF:CRS:MapML::WGS84</code> to <code>EPSG:4326</code>: places to
+        start looking.
+      </p>
+    </footer>
+  </body>
+</html>

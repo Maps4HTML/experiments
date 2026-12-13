@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Graceful degradation — MapLibre vs Leaflet</title>
+    <link rel="stylesheet" href="../../global.css" />
+    <style>
+      body {
+        margin: 0;
+      }
+      header {
+        padding: 0.5rem 1rem;
+      }
+      header h1 {
+        margin: 0;
+        font-size: 1.1rem;
+      }
+      header p {
+        margin: 0.25rem 0 0;
+        font-size: 0.9rem;
+        max-width: 70ch;
+      }
+      header nav {
+        margin-top: 0.5rem;
+        font-size: 0.9rem;
+      }
+      .example {
+        border-top: 1px solid #ccc;
+        padding: 0.5rem 1rem 1rem;
+      }
+      .example > h2 {
+        font-size: 1rem;
+        margin: 0.5rem 0;
+      }
+      .example > p {
+        margin: 0 0 0.75rem;
+        font-size: 0.9rem;
+        max-width: 80ch;
+      }
+      /*
+        The two engines register the same custom-element names, so each map
+        must live in its own document. iframes give each its own custom
+        element registry; the identical MapML markup is loaded in both.
+      */
+      .panes {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0.75rem;
+      }
+      .pane {
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .pane h3 {
+        margin: 0 0 0.35rem;
+        font-size: 0.9rem;
+        font-weight: 600;
+      }
+      .pane iframe {
+        width: 100%;
+        height: 60vh;
+        min-height: 320px;
+        border: 1px solid #ccc;
+      }
+      /* Small screens: stack both maps vertically. */
+      @media (max-width: 700px) {
+        .panes {
+          grid-template-columns: 1fr;
+        }
+        .pane iframe {
+          height: 55vh;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Graceful degradation</h1>
+      <p>
+        Identical <code>&lt;mapml-viewer&gt;</code> markup rendered by the
+        MapLibre GL build (left) and the Leaflet build (right). Each map runs
+        in its own iframe because both engines register the same custom-element
+        names. An engine that cannot honour what the markup asks for still
+        draws the content, the way a browser ignores an attribute it does not
+        understand.
+      </p>
+      <nav>
+        See also:
+        <a href="progressive-enhancement.html">progressive enhancement</a>,
+        <a href="../../globe/">globe view</a>
+      </nav>
+    </header>
+
+    <section class="example">
+      <h2>A globe that degrades to a flat map</h2>
+      <p>
+        Both maps load the same OpenStreetMap raster tiles in
+        <code>projection="OSMTILE"</code>, and both ask for
+        <code>view="globe"</code>. MapML-MapLibre draws the tiles on a globe.
+        MapML.js has no 3-D renderer and does not know the
+        <code>view</code> attribute, so it ignores it and draws a flat Web
+        Mercator map. The degradation is a property of the markup, not
+        something either engine does: <code>lat</code>, <code>lon</code> and
+        <code>zoom</code> mean the same thing in every view, so the flat map
+        opens on the same place, and <code>view</code> never changes how the
+        layer itself is read.
+      </p>
+      <p>
+        Compare the Arctic in the two panes. On the globe, Canada's islands
+        keep their shape; on the flat map Web Mercator stretches them the
+        further north they are. The view button (MapLibre only) cycles the
+        left map through globe, perspective and flat; MapML.js skips the
+        <code>view</code> token in <code>controlslist</code> it does not
+        recognise.
+      </p>
+      <div class="panes">
+        <section class="pane">
+          <h3>MapML-MapLibre — globe</h3>
+          <iframe
+            src="maplibre-globe.html"
+            title="OpenStreetMap on a globe, rendered by MapML-MapLibre"
+          ></iframe>
+        </section>
+        <section class="pane">
+          <h3>MapML.js (Leaflet) — degrades to a flat map</h3>
+          <iframe
+            src="leaflet-globe.html"
+            title="The same globe markup drawn as a flat map by MapML.js"
+          ></iframe>
+        </section>
+      </div>
+    </section>
+  </body>
+</html>

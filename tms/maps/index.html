@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>TMS maps</title>
+    <script src="../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../index.html">Experiments</a></p>
+      <h1>TMS maps</h1>
+      <p class="lede">
+        The Canadian Forest Service's Fire Weather Index, published by GeoServer as an
+        <a href="https://wiki.osgeo.org/wiki/Tile_Map_Service_Specification">OSGeo Tile Map
+        Service</a>, over the Canada Base Map from a WMS. A TMS tile set counts its rows up from
+        the bottom of the map rather than down from the top, and
+        <code>&lt;map-link tms rel="tile"&gt;</code> is all an author needs to say so. The same
+        extent carries a <code>&lt;map-link rel="query"&gt;</code>, so clicking the map asks the
+        service's WMS for the index at that point.
+      </p>
+      <p class="experiment-feature-tags" data-tags="tms rel-query hidden">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+    </header>
+
+    <main class="experiment-body">
+      <table class="variant-matrix">
+        <caption class="visually-hidden">Content type by root element</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col"><code>&lt;mapml-viewer&gt;</code></th>
+            <th scope="col"><code>&lt;map is="web-map"&gt;</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Inline</th>
+            <td><a href="inline/">All three implementations</a></td>
+            <td><a href="inline/web-map.html">All three implementations</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Remote</th>
+            <td><a href="remote/">All three implementations</a></td>
+            <td><a href="remote/web-map.html">All three implementations</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        All three implementations draw every cell and answer the query. Where they differ is in
+        what they ask the two services for, and each service shows it:
+      </p>
+      <ul>
+        <li>
+          <strong>The basemap</strong> — once the map is wider than about 480px, its view
+          reaches past 180° west. MapML.js and MapML-MapLibre ask the WMS for the whole view,
+          and the Canada Base Map service then leaves most of the mainland out: it comes back
+          white. MapML-OpenLayers clips its request to the projection's bounds, and gets the
+          provinces and territories drawn. A frame's <em>Open full page</em> link shows it.
+        </li>
+        <li>
+          <strong>The TMS tiles</strong> — the service covers only the north-western quadrant
+          of the world. MapML.js and MapML-OpenLayers ask for the four tiles in it;
+          MapML-MapLibre also asks for lower-zoom tiles and the neighbours of the view, and the
+          service answers those outside its coverage with 404s.
+        </li>
+      </ul>
+      <p>
+        Related: <a href="../painting/">Non-geographic image map</a> uses the same attribute
+        on a painting, where reading the rows the wrong way round swaps the top and bottom of the picture.
+      </p>
+    </main>
+  </body>
+</html>

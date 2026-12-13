@@ -1,0 +1,86 @@
+<!doctype html>
+<!--
+  INLINE content type of the use case. Four framed maps: the three-implementation
+  comparison of templates/use-case/inline/index.html plus a fourth frame, stencil/, for the
+  Government of Canada Design System's <gcds-ext-map>. That element is loaded
+  from dist/gcds-ext-map/ through templates/experiment.js (data-impl="gcds").
+
+  .examples-four lays the frames out four, two or one across (see
+  templates/experiment.css), so they never wrap three over one.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>JS framework interoperability — inline MapML</title>
+    <script src="../../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../../index.html">Experiments</a> / <a href="../../">Interoperability</a> / <a href="../">JS frameworks</a></p>
+      <h1>Three map rendering engines, two component frameworks</h1>
+      <p class="lede">
+        The component frameworks include W3C standard HTML Web Components and the GC Design System's Stencil.js-based map component.
+        The map rendering engines include Leaflet, MapLibre, and OpenLayers.
+        The same map markup in MapML.js (Leaflet), MapML-MapLibre, MapML-OpenLayers and Stencil.js-based (Leaflet) GC Design System map component.
+      </p>
+      <p>Each frame's layer markup is identical, except for the viewer element for GCDS map extension.</p>
+      <nav class="experiment-nav" aria-labelledby="content-type-label">
+        <span class="experiment-nav-label" id="content-type-label">Content type</span>
+        <a href="./" aria-current="page">Inline</a>
+        <a href="../remote/">Remote</a>
+      </nav>
+      <p class="experiment-feature-tags" data-tags="framework hidden rel-query legends">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+    </header>
+
+    <main class="examples examples-four">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="leaflet/" title="Current conditions rendered by MapML.js" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>The reference implementation, <code>&lt;mapml-viewer&gt;</code> on Leaflet.</p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="maplibre/" title="Current conditions rendered by MapML-MapLibre" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p><code>&lt;mapml-viewer&gt;</code> on MapLibre GL JS.</p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="ol/" title="Current conditions rendered by MapML-OpenLayers" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p><code>&lt;mapml-viewer&gt;</code> on OpenLayers.</p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>Stencil.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="stencil/" title="Current conditions rendered by gcds-ext-map" loading="lazy"></iframe>`
+        </div>
+        <div class="example-description">
+          <p>
+            The GC Design System map extension component, implemented on the Stencil.js custom elements framework. The MapML markup is essentially the same, with only the root <code>&lt;gcds-ext-map&gt;</code> replacing<code>&lt;mapml-viewer&gt;</code>.
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="experiment-footer">
+      <p></p>
+    </footer>
+  </body>
+</html>

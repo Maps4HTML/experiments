@@ -5,17 +5,139 @@
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <title>Examples and Experiments</title>
     <link rel="stylesheet" href="global.css">
-    <link rel="icon" href="dist/MapML.js/dist/images/w3community.ico" type="image/x-icon">
+    <link rel="icon" href="dist/MapML-Leaflet/dist/images/w3community.ico" type="image/x-icon">
     <style>
+      /*
+       * The page is a viewport-tall column: the mark and the filter bar are
+       * fixed rows, and <main> is the only scroll container. The body itself
+       * never scrolls, so the header can't be scrolled away.
+       */
       body {
-       padding: 1rem;
-       height: unset;
+        padding: 0;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      body > aside,
+      .tag-filter {
+        flex: none;
+      }
+      main {
+        /* min-height:0 lets the flex item shrink below its content so it scrolls */
+        flex: 1 1 auto;
+        min-height: 0;
+        overflow-y: auto;
+        padding: 1rem;
+      }
+      body > aside {
+        padding: 1rem 1rem 0;
       }
       .github-mark {
         display: block;
         width: max-content;
       }
+
+      .tag-filter {
+        /* full bleed: the body has no padding of its own to cancel */
+        margin: 0;
+        padding: 0.5rem 1rem;
+        max-height: 45vh;
+        overflow: auto;
+        background: #fff;
+        border-bottom: 1px solid #d0d7de;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 0.75rem;
+      }
+      .tag-filter p {
+        margin: 0;
+        /* font-size: 0.8125rem;
+        color: #57606a; */
+      }
+      section[id] {
+        /* main is its own scrollport now, so this only needs to clear its padding */
+        scroll-margin-top: 1rem;
+      }
+      /* flex-basis 100% puts the row on a line of its own in the wrapping bar */
+      .tag-select {
+        flex-basis: 100%;
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+      .tag-select-button {
+        font: inherit;
+        font-size: 0.875rem;
+        padding: 0.25rem 0.675rem;
+        border: 1px solid #d0d7de;
+        border-radius: 999px;
+        background: #fff;
+        color: inherit;
+        cursor: pointer;
+      }
+      .tag-buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.5rem;
+      }
+      .tag-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.4rem;
+        font: inherit;
+        font-size: 0.875rem;
+        padding: 0.25rem 0.675rem;
+        border: 1px solid #d0d7de;
+        border-radius: 999px;
+        background: #fff;
+        color: inherit;
+        cursor: pointer;
+      }
+      .tag-button[aria-pressed='true'] {
+        background: var(--tag-color);
+        border-color: var(--tag-color);
+        color: #fff;
+      }
+      .tag-button[disabled] {
+        opacity: 0.5;
+        cursor: not-allowed;
+      }
+      .tag-button-dot {
+        width: 0.6rem;
+        height: 0.6rem;
+        border-radius: 50%;
+        background: var(--tag-color);
+        box-shadow: 0 0 0 1px rgb(0 0 0 / 20%);
+      }
+      .tag-button[aria-pressed='true'] .tag-button-dot {
+        background: #fff;
+      }
+      .tag-count {
+        font-variant-numeric: tabular-nums;
+        opacity: 0.7;
+      }
+      .tag-swatch {
+        display: inline-block;
+        width: 0.75rem;
+        height: 0.75rem;
+        margin-inline-start: 0.35rem;
+        border-radius: 3px;
+        background: var(--tag-color);
+      }
+      .visually-hidden {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        margin: -1px;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+      }
     </style>
+    <script defer src="tags.js"></script>
   </head>
   <body>
     <aside>
@@ -23,25 +145,75 @@
         <svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="45" height="45" fill="none" viewBox="0 0 1024 1024"><defs/><path fill="#1B1F23" fill-rule="evenodd" d="M512 0A511.9 511.9 0 000 512c0 226.6 146.6 418 350 485.8 25.7 4.4 35.3-11 35.3-24.4 0-12.1-.7-52.4-.7-95.3-128.6 23.7-161.9-31.4-172.1-60.2-5.8-14.7-30.7-60.1-52.5-72.3-18-9.6-43.5-33.3-.6-34 40.3-.6 69 37.2 78.7 52.6 46 77.4 119.7 55.6 149.1 42.2 4.5-33.3 18-55.7 32.6-68.5-113.9-12.8-233-57-233-252.8 0-55.7 20-101.7 52.6-137.6-5.2-12.8-23-65.3 5-135.7 0 0 43-13.4 140.9 52.5a475 475 0 01128-17.3c43.5 0 87 5.8 128 17.3 97.9-66.5 140.8-52.5 140.8-52.5 28.1 70.4 10.2 123 5.1 135.7a198.1 198.1 0 0152.5 137.6c0 196.5-119.7 240-233.6 252.8 18.5 16 34.5 46.7 34.5 94.7 0 68.5-.6 123.6-.6 140.8 0 13.5 9.6 29.5 35.2 24.4A512.8 512.8 0 001024 512C1024 229.1 794.9 0 512 0z" clip-rule="evenodd"/></svg>
       </a>
     </aside>
+    <nav class="tag-filter" aria-labelledby="tag-filter-label">
+      <div class="tag-select">
+        <p>Select categories:</p>
+        <button type="button" class="tag-select-button" data-tag-select aria-label="Select none of the tags">None</button>
+      </div>
+      <details><summary>Categories:</summary>
+      <div class="tag-buttons" data-tag-buttons>
+        <button type="button" data-tag="map-select">&lt;map-select&gt;</button>
+        <button type="button" data-tag="map-feature">&lt;map-feature&gt;</button>
+        <button type="button" data-tag="rel-features">&lt;map-link rel="features"&gt;</button>
+        <button type="button" data-tag="rel-query">&lt;map-link rel="query"&gt;</button>
+        <button type="button" data-tag="rel-tile-type-mapml">&lt;map-link rel=tile type=text/mapml&gt;</button>
+        <button type="button" data-tag="tms">tms attribute</button>
+        <button type="button" data-tag="hidden">hidden attribute</button>
+        <button type="button" data-tag="map-caption">&lt;map-caption&gt;</button>
+        <button type="button" data-tag="legends">Legends</button>
+        <button type="button" data-tag="rendering-order">Painter's model</button>
+        <button type="button" data-tag="alternate-styles">Basemap types</button>
+        <button type="button" data-tag="map-a">Map links</button>
+        <button type="button" data-tag="keyboard-access">Keyboard access</button>
+        <button type="button" data-tag="mapml-extension">mapml-extension</button>
+        <button type="button" data-tag="content-negotiation">Content negotiation</button>
+        <button type="button" data-tag="view">view attribute</button>
+        <button type="button" data-tag="progressive-enhancement">Progressive enhancement</button>
+        <button type="button" data-tag="graceful-degradation">Graceful degradation</button>
+        <button type="button" data-tag="non-geo">Non-geographic maps</button>
+        <button type="button" data-tag="wgs84">WGS84</button>
+        <button type="button" data-tag="defaults">Defaults</button>
+        <button type="button" data-tag="extent">Bounds / extent derivation</button>
+        <button type="button" data-tag="projections">Map projections</button>
+        <button type="button" data-tag="media-queries">Map media queries</button>
+        <button type="button" data-tag="shadow-root">Shadow roots</button>
+        <button type="button" data-tag="pwa">Progressive web apps</button>
+        <button type="button" data-tag="api">API</button>
+        <button type="button" data-tag="fullscreen">Fullscreen maps</button>
+        <button type="button" data-tag="history">History</button>
+        <button type="button" data-tag="pmtiles">pmtiles archives</button>
+        <button type="button" data-tag="mvt">Mapbox vector tiles .mvt</button>
+        <button type="button" data-tag="pbf">Protocol buffer tiles .pbf</button>
+        <button type="button" data-tag="css">CSS</button>
+        <button type="button" data-tag="locale">Locale</button>
+        <button type="button" data-tag="default-search-handler">Default search handler</button>
+        <button type="button" data-tag="custom-search-handler">Custom search handler</button>
+        <button type="button" data-tag="map-tile">&lt;map-tile&gt;</button>
+        <button type="button" data-tag="geotiff">GeoTIFF</button>
+        <button type="button" data-tag="framework">Frameworks</button>
+        <button type="button" data-tag="fragment-links">Fragment links</button>
+      </div>
+      </details>
+    </nav>
     <main>
-      <h1>Experiments</h1>
-      
+      <h1>Use Cases</h1>
       <section id="a11y">
         <h2>Screenreader / Accessibility validation</h2>
       <ul class="example">
-        <li><a href="screenreader/restaurants/">Restaurant locations in Ottawa</a>
-        <li><a href="screenreader/closest-restaurants/">Restaurant locations near Dows Lake</a>
-        <li><a href="painting/">Non-geographic image map</a>
-        <li><a href="screenreader/announce-zoom/">Announce zoom</a>
-        <li><a href="screenreader/feature-index/">Feature index</a>
+        <li data-tags="rel-features map-feature keyboard-access hidden map-select"><a href="screenreader/restaurants/inline/">Restaurant locations in Ottawa</a>
+        <li data-tags="rel-features map-feature  keyboard-access hidden"><a href="screenreader/closest-restaurants/inline/">Restaurant locations near Dows Lake</a>
+        <li data-tags="tms non-geo wgs84 map-a map-feature keyboard-access rendering-order progressive-enhancement graceful-degradation"><a href="tms/painting/inline/">Non-geographic image map</a>
+        <li data-tags="mapml-extension map-caption hidden default-search-handler"><a href="screenreader/announce-zoom/inline/">Announce zoom</a>
+        <li data-tags="mapml-extension map-feature map-caption keyboard-access hidden"><a href="screenreader/feature-index/inline/">Feature index</a>
+        <li data-tags="rel-query projections keyboard-access hidden legends css alternate-styles map-caption"><a href="screenreader/queries/inline/cbmtile/">Map queries</a>
       </ul>
       </section>
       
       <section id="i18n">
         <h2>Internationalization / Localization validation</h2>
         <ul class="example">
-          <li><a href="i18n/map-chrome-i18n/">Localization of map UI</a>
-          <li><a href="i18n/rtl/">Right-to-left text</a>
+          <li data-tags="locale mapml-extension map-caption default-search-handler"><a href="i18n/map-chrome-i18n/inline/">Localization of map UI</a>
+          <li data-tags="locale map-caption map-select rel-features default-search-handler"><a href="i18n/rtl/inline/">Right-to-left text</a>
         </ul>
       </section>
       
@@ -54,19 +226,23 @@
       <section id="sensible-defaults">
         <h2>Defaults</h2>
         <ul class="example">
-          <li><a href="change-projection/default-projection/">Default map projection - Web Mercator</a></li>
+          <li data-tags="defaults projections rendering-order default-search-handler"><a href="change-projection/default-projection/inline/">Default map projection - Web Mercator</a></li>
+          <li data-tags="defaults"><a href="styling/default-size/inline/">Default map size</a></li>
+          <!-- there should be more examples of default values used by MapML e.g. bounds, zoom coordinate systems 
+           for copying, not sure what else but lots. -->
         </ul>
       </section>
       <section id="georeferencing-api">
         <h2>Custom Projections aka the Georeferencing API</h2>
         <ul class="example">
-          <li><a href="custom-projections/Arctic-SDI/">Lambert Equal Area Azimuthal - laea</a>
-          <li><a href="custom-projections/Atlas-of-Canada/">Atlas of Canada Polar Wall Map - aeqd</a>
-          <li><a href="custom-projections/bc/">British Columbia Albers Equal Area</a>
-          <li><a href="custom-projections/BNG/">British National Grid</a>
-          <li><a href="change-projection/zoomin-zoomout/mapml-viewer/">Change projection on zoom change</a>
-          <li><a href="change-projection/projection-extent-fallback/">map-projectionchange event handling by map-extent</a>
-          <li><a href="change-projection/projection-negotiation/">Negotiate map resource projection</a>
+          <li data-tags="projections keyboard-access rendering-order api"><a href="custom-projections/Arctic-SDI/">Lambert Equal Area Azimuthal - laea</a>
+          <li data-tags="projections rendering-order api default-search-handler"><a href="custom-projections/Atlas-of-Canada/inline/">Atlas of Canada Polar Wall Map - aeqd</a>
+          <li data-tags="projections map-feature keyboard-access rendering-order api default-search-handler fragment-links"><a href="custom-projections/bc/inline/">British Columbia Albers Equal Area</a>
+          <li data-tags="projections api default-search-handler"><a href="custom-projections/BNG/inline/">British National Grid</a>
+          <li data-tags="projections media-queries content-negotiation api"><a href="change-projection/zoomin-zoomout/inline/">Change projection on zoom change</a>
+          <li data-tags="projections content-negotiation api extent history"><a href="change-projection/projection-extent-fallback/inline/">Layer that stays visible when the projection changes</a>
+          <li data-tags="projections content-negotiation api"><a href="change-projection/projection-negotiation/inline/">Negotiate map resource projection</a>
+          <!-- <li data-tags="projections extent api"><a href="projections/extent-gcrs/">An extent's gcrs, read back, in Lambert Conformal Conic</a> -->
         </ul>
       </section>
       
@@ -75,58 +251,70 @@
         <section id="inputs">
         <h3>Inputs</h3>
         <ul class="example">
-          <li><a href="inputs/map-select/">(map-)select / (map-)option</a>
+          <li data-tags="map-select legends hidden"><a href="inputs/map-select/inline/">(map-)select / (map-)option</a>
+          <!-- could have other input use cases here tbh -->
         </ul>
         </section>
+        <!-- 
+         removing this because a) it doesn't work well and b) every experiment in theory should
+         be able to provide an image map for each map as a browser fallback, but that doesn't work
+         well yet, needs more thought fwiw
+
+          <section id="browser-interop">
+          <h3>Browser interoperability</h3>
         <ul class="example">
-          <li><a href="api/custom-map-ui/">Custom Map UI</a>
-          <li><a href="progressive-enhancement/">Progressive Enhancement / Graceful Degradation</a>
-        </ul>
+          <li data-tags="progressive-enhancement graceful-degradation map-feature defaults extent"><a href="progressive-enhancement/">Progressive Enhancement / Graceful Degradation</a>
+        </ul></section> -->
 
         <h2>DOM API</h2>
         <ul class="example">
-          <li><a href="api/map-feature/">HTMLFeatureElement</a>
-          <li><a href="api/geojson/">GeoJSON to MapML (geojson2mapml)</a>
-          <li><a href="api/pwa/file-handling/">Progressive Web App - GeoJSON -> MapML</a>
+          <li data-tags="map-feature api defaults extent"><a href="api/map-feature/">HTMLFeatureElement</a>
+          <li data-tags="api css"><a href="api/geojson/">GeoJSON to MapML (geojson2mapml)</a>
+          <li data-tags="map-tile api geotiff"><a href="api/geotiff/">GeoTIFF as &lt;map-tile&gt;</a>
+          <li data-tags="pwa shadow-root fullscreen default-search-handler"><a href="api/pwa/file-handling/">Progressive Web App - GeoJSON -&gt; MapML</a>
+          <!-- need an example of using the map-change event -->
         </ul>
       </section>
       
       <section id="linking">
         <h2>Linking Spatial Data - GeoWeb</h2>
         <ul class="example">
-          <li><a href="styling/alternate-styles/">Alternate basemap styles</a>
-          <li><a href="linking/features/">Feature links</a>
-          <li><a href="shared/restaurants/restaurants.xml">Extension-rendered MapML (XML) document</a>
-          <li><a href="linking/zoomin-zoomout/mapml-viewer/">Layer content source varies by map zoom</a>
+          <li data-tags="alternate-styles content-negotiation"><a href="styling/alternate-styles/remote/">Alternate basemap styles</a>
+          <li data-tags="map-feature map-a"><a href="linking/features/">Feature links</a>
+          <li data-tags="mapml-extension"><a href="shared/restaurants/restaurants.xml">Extension-rendered MapML (XML) document</a>
         </ul>
       </section>
       
       <section id="styling">
         <h2>Styling</h2>
       <ul class="example">
-        <li><a href="styling/alternate-styles/">Alternate basemap styles</a>
-        <li><a href="styling/media-queries/">Media / map container queries</a>
-        <li><a href="vector-tiles/mapml/web-map/">MapML vector tiles styled with external CSS stylesheet</a>
-        <li><a href="vector-tiles/pmtiles/">pmtiles / Mapbox vector tiles styled with application/pmtiles+stylesheet style module</a>
-        <li><a href="styling/dark-mode/">Dark mode</a></li>
+        <li data-tags="alternate-styles content-negotiation"><a href="styling/alternate-styles/remote/">Alternate basemap styles</a>
+        <li data-tags="media-queries content-negotiation projections css map-select"><a href="styling/media-queries/">Media / map container queries</a>
+        <li data-tags="media-queries content-negotiation"><a href="styling/media-queries/media-attribute/map-zoom/map-layer/">Basemap chosen by map zoom, with the &lt;map-layer&gt; media attribute</a>
+        <li data-tags="rel-tile-type-mapml wgs84 css"><a href="vector-tiles/mapml/inline/">Vector tiles styled with external CSS stylesheet</a>
+        <li data-tags="pmtiles mvt"><a href="vector-tiles/pmtiles/inline/">pmtiles (Protomaps) tile archive / individual mvt (Mapbox vector tiles)</a>
+        <li data-tags="pmtiles media-queries css content-negotiation"><a href="styling/dark-mode/inline/">Dark mode</a></li>
       </ul>
     </section>
       
     <section id="rendering-engines">
-      <h2>(Map) rendering engine interoperability</h2>
+      <h2>Interoperability</h2>
       <ul class="example">
-        <li><a href="globe/">Globe view</a>
-        <li><a href="rendering-engine/progressive-enhancement.html">Progressive enhancement</a>
-        <li><a href="rendering-engine/graceful-degradation.html">Graceful degradation</a>
+        <li data-tags="view mvt pbf"><a href="globe/">Globe view</a>
+        <li data-tags="view progressive-enhancement"><a href="interoperability/rendering-engine/progressive-enhancement.html">Progressive enhancement</a>
+        <li data-tags="view graceful-degradation"><a href="interoperability/rendering-engine/graceful-degradation.html">Graceful degradation</a>
+        <li data-tags="framework hidden rel-query legends"><a href="interoperability/framework/inline/">Component frameworks</a>
+        <li data-tags="progressive-enhancement graceful-degradation tms non-geo map-a"><a href="tms/painting/inline/web-map.html">Browser engine</a>
       </ul>
     </section>
 
     <section id="misc">
       <h2>Miscellaneous</h2>
       <ul class="example">
-        <li>Snow and Ice Probability: <a href="datacube/">Time Dimension &lt;select&gt;</a></li>
-        <li><a href="multiple-extents/">Multiple &lt;map-extent&gt; elements in a layer</a></li>
+        <li data-tags="map-select map-feature  rendering-order legends">Snow and Ice Probability: <a href="datacube/">Time Dimension &lt;select&gt;</a></li>
+        <li data-tags="map-select rendering-order extent"><a href="multiple-extents/">Multiple &lt;map-extent&gt; elements in a layer</a></li>
       </ul>
     </section>
+    </main>
   </body>
 </html>

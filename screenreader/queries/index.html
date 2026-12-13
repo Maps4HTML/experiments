@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Large fire queries</title>
+    <script src="../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../index.html">Experiments</a></p>
+      <h1>Large fire queries</h1>
+      <p class="lede">
+        A query asks a map what is at a point. With a pointer, the point is wherever you
+        click; without one, it is the centre of the map, queried with <kbd>Enter</kbd> or
+        <kbd>Space</kbd> once the map has focus. Either way the answer, here the large fires recorded near that point, from a WMS
+        <code>GetFeatureInfo</code> request (<code>&lt;map-link rel="query"&gt;</code>), opens
+        in a popup that takes focus, so a
+        screen reader reads it without the reader having to go looking for it.
+      </p>
+      <p class="experiment-feature-tags" data-tags="rel-query projections keyboard-access hidden legends css alternate-styles map-caption">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+    </header>
+
+    <main class="experiment-body">
+      <table class="variant-matrix">
+        <caption class="visually-hidden">Content type by map projection</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col"><code>OSMTILE</code> (Web Mercator)</th>
+            <th scope="col"><code>CBMTILE</code> (Canada Lambert)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Inline</th>
+            <td><a href="inline/osmtile/">All three implementations</a></td>
+            <td><a href="inline/cbmtile/">All three implementations</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Remote</th>
+            <td><a href="remote/osmtile/">All three implementations</a></td>
+            <td><a href="remote/cbmtile/">All three implementations</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The two columns are the same layer, the National Fire Database's points for fires of
+        200 hectares or more since 1970, from the Canadian Wildland Fire Information System's
+        GeoServer, requested in two coordinate reference systems: <code>OSMTILE</code> and
+        <code>CBMTILE</code>. Each map has a Canada Base Map underneath in the matching
+        projection, marked <code>hidden</code> so the layer control offers only the layer
+        there is something to ask about. In the remote versions the fires layer is
+        <code>&lt;map-layer src="nfdb-point.mapml"&gt;</code>, the document GeoServer
+        returns for a <code>text/mapml</code> <code>GetMap</code> request, holding the
+        layer's image and query templates, styles and legend.
+      </p>
+      <p>
+        The response is MapML too: the query asks for <code>info_format=text/mapml</code>, and
+        GeoServer answers with each fire as a <code>&lt;map-feature&gt;</code>, its point and
+        its properties, up to 50 of them (<code>feature_count=5</code>). The popup shows one
+        fire at a time, with buttons to page through the rest and a <q>Zoom to here</q> link
+        to the fire's location.
+      </p>
+      <p>
+        Related: <a href="../feature-index/">Feature index</a> answers <q>what is here?</q>
+        for features already on the map, at the same centre point.
+      </p>
+    </main>
+  </body>
+</html>

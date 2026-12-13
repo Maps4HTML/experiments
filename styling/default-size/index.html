@@ -1,0 +1,88 @@
+<!doctype html>
+<!--
+  TEMPLATE: a use case / experiment, structured by CONTENT TYPE and ROOT ELEMENT.
+
+  Copy this whole folder to the use case's folder. The structure is:
+
+    <use-case>/index.html              this page — the matrix of variants
+    <use-case>/inline/index.html       3 frames, MapML inline, <mapml-viewer>
+    <use-case>/inline/web-map.html     3 frames, MapML inline, <map is="web-map">
+    <use-case>/inline/{leaflet,maplibre,ol}/index.html   + web-map.html where it applies
+    <use-case>/remote/index.html       3 frames, MapML fetched as XHTML documents
+    <use-case>/remote/web-map.html
+    <use-case>/remote/{impl}/index.html + web-map.html + the .mapml documents
+    <use-case>/styles/                 assets shared by every variant
+
+  TWO AXES, each one nav row in the header:
+
+  - Content type: inline MapML is parsed as HTML, remote MapML as XHTML. These
+    are different code paths and a library may support one and not the other.
+  - Root element: <mapml-viewer> or the customized built-in <map is="web-map">.
+    Same layer markup, different host element — and in the remote case, the
+    SAME .mapml documents, which is why the root element variant is a sibling
+    page inside the implementation folder rather than another folder level.
+
+  A THIRD axis, the implementation, is the columns: each library defines its own
+  <mapml-viewer> and needs a separate browsing context, hence the iframes.
+
+  Drop any variant that does not apply (delete the file and its nav link), and
+  link the pages you keep from the root index.html of the experiments site. Where
+  a library does not implement a variant, keep its column and show a note — the
+  data-unavailable pattern is described at the top of inline/web-map.html.
+
+  When only ONE variant of an axis applies, drop that axis entirely rather than
+  offering a one-item nav: if a single cell is left, this landing page is not
+  needed either — make the comparison page the use case's index.html and say
+  which variant it is with a `.experiment-tags` list of `.experiment-tag` pills
+  in the header (see progressive-enhancement/ for a worked example).
+
+  Fix the ONE relative path in each page (../templates/experiment.js) so that it
+  points at templates/experiment.js from wherever the copy lives.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Use case</title>
+    <script src="../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../index.html">Experiments</a></p>
+      <h1>Use case</h1>
+      <p class="lede">
+        What this use case is about, in a sentence or two, and why the variants below
+        differ in ways worth looking at.
+      </p>
+    </header>
+
+    <main class="experiment-body">
+      <table class="variant-matrix">
+        <caption class="visually-hidden">Content type by root element</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col"><code>&lt;mapml-viewer&gt;</code></th>
+            <th scope="col"><code>&lt;map is="web-map"&gt;</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Inline</th>
+            <td><a href="inline/">All three implementations</a></td>
+            <td><a href="inline/web-map.html">All three implementations</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Remote</th>
+            <td><a href="remote/">All three implementations</a></td>
+            <td><a href="remote/web-map.html">All three implementations</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        Note here anything an implementation does not support, so the empty cells of the
+        comparison are explained rather than mysterious.
+      </p>
+    </main>
+  </body>
+</html>

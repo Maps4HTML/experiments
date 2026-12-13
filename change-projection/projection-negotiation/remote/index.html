@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Negotiate map resource projection &mdash; remote MapML</title>
+    <script src="../../../templates/experiment.js"></script>
+    <style>
+      /* Each frame holds two maps, so give the frames more room than usual. */
+      .example-map {
+        height: clamp(22rem, 65vh, 38rem);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../../index.html">Experiments</a></p>
+      <h1>Negotiate map resource projection, from remote MapML</h1>
+      <p class="lede">
+        <a href="msi-cbmtile.mapml" target="_blank">msi-cbmtile.mapml</a> is written for
+        Lambert Conformal Conic and names
+        <a href="msi-osmtile.mapml" target="_blank">msi-osmtile.mapml</a>, the same data for
+        Web Mercator, with <code>&lt;map-link rel="alternate" projection="OSMTILE"&gt;</code>.
+        The button asks every map on the page for the same document; a map that is turned
+        the other way follows the link and fetches the one that fits it instead.
+      </p>
+      <p class="experiment-feature-tags" data-tags="projections content-negotiation api">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+      <nav class="experiment-nav" aria-labelledby="content-type-label">
+        <span class="experiment-nav-label" id="content-type-label">Content type</span>
+        <a href="../inline/">Inline</a>
+        <a href="./" aria-current="page">Remote</a>
+      </nav>
+      <nav class="experiment-nav" aria-labelledby="root-element-label">
+        <span class="experiment-nav-label" id="root-element-label">Root element</span>
+        <a href="./" aria-current="page">&lt;mapml-viewer&gt;</a>
+        <a href="web-map.html">&lt;map is="web-map"&gt;</a>
+      </nav>
+    </header>
+
+    <main class="examples" style="--example-min: 26rem">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="leaflet/" title="Negotiate map resource projection, from remote MapML, rendered by MapML.js" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            The caption under each map says which document that map ended up with, and the
+            name in the layer list, which comes from the document, changes with it.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="maplibre/" title="Negotiate map resource projection, from remote MapML, rendered by MapML-MapLibre" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            The caption under each map says which document that map ended up with, and the
+            name in the layer list, which comes from the document, changes with it.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="ol/" title="Negotiate map resource projection, from remote MapML, rendered by MapML-OpenLayers" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            The caption under each map says which document that map ended up with, and the
+            name in the layer list, which comes from the document, changes with it.
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="experiment-footer">
+      <p>
+        Each document names the other, so a map can arrive at the one it needs from either
+        starting point. Related: <a href="../../projection-extent-fallback/remote/">Layer that
+        stays visible when the projection changes</a>, where one document carries an extent for
+        each projection instead of pointing at another document.
+      </p>
+    </footer>
+  </body>
+</html>

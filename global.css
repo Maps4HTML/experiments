@@ -23,15 +23,27 @@ body > [is="web-map"]:only-child {
  * map viewers
  */
 mapml-viewer:defined,
+gcds-ext-map:defined,
 [is="web-map"]:defined {
-  height: 100%;
   max-width: 100%;
-  width: 100%;
   vertical-align: middle;
+}
+/* Viewers fill their container, except on a page about their default size.
+   :where() keeps the specificity this rule had without the opt-out. */
+:where(body:not(.default-size)) mapml-viewer:defined,
+:where(body:not(.default-size)) gcds-ext-map:defined,
+:where(body:not(.default-size)) [is="web-map"]:defined {
+  height: 100%;
+  width: 100%;
+}
+/* Unlike <mapml-viewer>, <gcds-ext-map> doesn't make itself a block. */
+:where(body:not(.default-size)) gcds-ext-map:defined {
+  display: block;
 }
 
 /* Pre-style to avoid FOUC of inline map-layer and fallback content. */
-mapml-viewer:not(:defined) > * {
+mapml-viewer:not(:defined) > *,
+gcds-ext-map:not(:defined) > * {
   display: none;
 }
 [is="web-map"]:not(:defined) + img[usemap],
@@ -42,6 +54,6 @@ mapml-viewer:not(:defined) > * {
 supported, or if javascript is disabled. This needs to be defined separately
 from the above, because the `:not(:defined)` selector invalidates the entire
 declaration in browsers that do not support it. */
-map-layer {
+map-layer > * {
  display: none;
 }

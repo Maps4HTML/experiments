@@ -1,0 +1,135 @@
+<!doctype html>
+<!--
+  One frame of the extent-gcrs comparison, built from
+  templates/full-page/index.html. ?impl= picks the implementation.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>An extent's gcrs, read back, in CBMTILE</title>
+    <script src="../../templates/experiment.js" data-impl="leaflet"></script>
+    <style>
+      .example-controls textarea {
+        flex: 1 1 100%;
+        font: 0.75rem monospace;
+        min-height: 4.5em;
+      }
+      .example-controls output {
+        flex: 1 1 100%;
+        white-space: pre-wrap;
+        font: 0.75rem monospace;
+      }
+    </style>
+  </head>
+  <body class="full-page">
+    <main class="example">
+      <h1 class="visually-hidden">An extent's gcrs, read back, rendered by <span data-impl-name></span></h1>
+      <!-- code -->
+      <div class="example-controls">
+        <button type="button" id="capture">Draw a box in the middle of the view, read back from its gcrs</button>
+        <button type="button" id="read">Read back the extent below</button>
+        <textarea id="meta" aria-label="A gcrs map-meta extent, as Copy > Extent writes it"></textarea>
+        <output id="result" for="capture read"></output>
+      </div>
+      <div class="example-map">
+        <mapml-viewer projection="CBMTILE" zoom="4" lat="48" lon="-55" controls>
+          <map-caption>A box, and the box read back from its extent in gcrs</map-caption>
+          <map-layer label="Canada Base Map - Transportation" checked>
+            <map-extent units="CBMTILE" checked hidden>
+              <map-input name="z" type="zoom" min="0" max="18"></map-input>
+              <map-input name="y" type="location" units="tilematrix" axis="row"></map-input>
+              <map-input name="x" type="location" units="tilematrix" axis="column"></map-input>
+              <map-link rel="tile" tref="https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBMT3978/MapServer/tile/{z}/{y}/{x}"></map-link>
+            </map-extent>
+          </map-layer>
+          <map-layer id="boxes" label="Boxes" checked>
+            <map-meta name="cs" content="pcrs"></map-meta>
+            <map-style>
+              .drawn { stroke: #c00; stroke-width: 4; fill: none; }
+              .read { stroke: #06c; stroke-width: 3; stroke-dasharray: 10 8; fill: none; }
+            </map-style>
+          </map-layer>
+        </mapml-viewer>
+      </div>
+      <script>
+        const map = document.querySelector('mapml-viewer');
+        const boxes = document.querySelector('#boxes');
+        const metaField = document.querySelector('#meta');
+        const result = document.querySelector('#result');
+
+        // Copy > Extent's markup, in gcrs
+        const gcrsMeta = ({ topLeft: tl, bottomRight: br }) =>
+          `<map-meta name="extent" content="top-left-longitude=${tl.gcrs.horizontal}, ` +
+          `top-left-latitude=${tl.gcrs.vertical}, bottom-right-longitude=${br.gcrs.horizontal}, ` +
+          `bottom-right-latitude=${br.gcrs.vertical}"></map-meta>`;
+        const box = ({ topLeft: tl, bottomRight: br }) => [
+          tl.pcrs.horizontal, tl.pcrs.vertical, br.pcrs.horizontal, br.pcrs.vertical
+        ];
+        const feature = ([l, t, r, b], cls, caption) =>
+          `<map-feature class="${cls}"><map-featurecaption>${caption}</map-featurecaption>` +
+          `<map-geometry><map-polygon><map-coordinates>${l} ${t} ${r} ${t} ${r} ${b} ${l} ${b} ${l} ${t}` +
+          `</map-coordinates></map-polygon></map-geometry></map-feature>`;
+
+        // What the implementation reads from a gcrs <map-meta name="extent">:
+        // the extent of a layer whose only content is that meta.
+        async function readBack(meta) {
+          const layer = document.createElement('map-layer');
+          layer.setAttribute('label', 'Read back');
+          layer.innerHTML = meta;
+          map.appendChild(layer);
+          await layer.whenReady();
+          const read = box(layer.extent);
+          layer.remove();
+          return read;
+        }
+
+        async function draw(drawn, meta) {
+          const read = await readBack(meta);
+          boxes.querySelectorAll('map-feature').forEach((f) => f.remove());
+          boxes.insertAdjacentHTML(
+            'beforeend',
+            (drawn ? feature(drawn, 'drawn', 'The box') : '') +
+              feature(read, 'read', 'Read back from gcrs')
+          );
+          const lines = [`Read back (blue, dashed): ${read.map(Math.round).join(', ')}`];
+          if (drawn) {
+            const off = Math.max(...drawn.map((v, i) => Math.abs(v - read[i])));
+            lines.unshift(`The box (red):            ${drawn.map(Math.round).join(', ')}`);
+            lines.push(off < 1 ? 'The same box.' : `Off by up to ${Math.round(off / 1000)} km.`);
+          }
+          result.textContent = lines.join('\n');
+        }
+
+        // A box half the size of the view, in its middle; its gcrs is the
+        // extent of a layer with that box as a pcrs <map-meta>.
+        document.querySelector('#capture').addEventListener('click', async () => {
+          const [l, t, r, b] = box(map.extent);
+          const [w, h] = [(r - l) / 4, (t - b) / 4];
+          const [x, y] = [(l + r) / 2, (t + b) / 2];
+          const drawn = [x - w, y + h, x + w, y - h];
+          const layer = document.createElement('map-layer');
+          layer.setAttribute('label', 'The box');
+          layer.innerHTML =
+            `<map-meta name="extent" content="top-left-easting=${drawn[0]}, top-left-northing=${drawn[1]}, ` +
+            `bottom-right-easting=${drawn[2]}, bottom-right-northing=${drawn[3]}"></map-meta>`;
+          map.appendChild(layer);
+          await layer.whenReady();
+          metaField.value = gcrsMeta(layer.extent);
+          layer.remove();
+          await draw(drawn, metaField.value);
+        });
+        document.querySelector('#read').addEventListener('click', () =>
+          draw(null, metaField.value)
+        );
+        customElements.whenDefined('mapml-viewer').then(async () => {
+          // Copy > Extent, in the map's context menu, copies in gcrs
+          M.options.defaultExtCoor = 'gcrs';
+          await map.whenLayersReady();
+          document.querySelector('#capture').click();
+        });
+      </script>
+      <!-- /code -->
+    </main>
+  </body>
+</html>

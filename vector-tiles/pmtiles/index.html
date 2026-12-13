@@ -3,112 +3,53 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>index-map.html</title>
-    <script type="module" src="../../dist/MapML.js/dist/mapml.js"></script>
-    <style>
-      html,
-      body {
-        height: 100%;
-      }
-      * {
-        margin: 0;
-        padding: 0;
-      }
-
-      /* Specifying the `:defined` selector is recommended to style the map 
-      element, such that styles don't apply when fallback content is in use 
-      (e.g. when scripting is disabled or when custom/built-in elements isn't 
-      supported in the browser). */
-      mapml-viewer:defined {
-        /* Responsive map. */
-        max-width: 100%;
-
-        /* Full viewport. */
-        width: 100%;
-        height: 100%;
-
-        /* Remove default (native-like) border. */
-        border: none;
-
-        vertical-align: middle;
-      }
-
-      /* Pre-style to avoid FOUC of inline map-layer and fallback content. */
-      mapml-viewer:not(:defined) > * {
-        display: none;
-      }
-
-      /* Pre-style to avoid Layout Shift. */
-      mapml-viewer:not(:defined) {
-        display: inline-block;
-        contain: size;
-        contain-intrinsic-size: 304px 154px;
-      }
-
-      /* Ensure inline layer content is hidden if custom/built-in elements isn't 
-      supported, or if javascript is disabled. This needs to be defined separately 
-      from the above, because the `:not(:defined)` selector invalidates the entire 
-      declaration in browsers that do not support it. */
-      map-layer {
-        display: none;
-      }
-    </style> 
-    <noscript> 
-    <style>
-      /* Ensure fallback content (children of the map element) is displayed if 
-      custom/built-in elements is supported but javascript is disabled. */
-      mapml-viewer:not(:defined) > :not(map-layer) {
-        display: initial;
-      }
-
-      /* "Reset" the properties used to pre-style (to avoid Layout Shift) if
-      custom/built-in elements is supported but javascript is disabled. */
-      mapml-viewer:not(:defined) {
-        display: initial;
-        contain: initial;
-        contain-intrinsic-size: initial;
-      }
-    </style> 
-    </noscript> 
+    <title>Vector tiles — pmtiles and MVT</title>
+    <script src="../../templates/experiment.js"></script>
   </head>
   <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../index.html">Experiments</a></p>
+      <h1>Vector tiles: pmtiles archives and MVT tiles</h1>
+      <p class="lede">
+        A <code>.pmtiles</code> archive and a <code>{z}/{y}/{x}.mvt</code> template over
+        Spearfish, South Dakota, in MapML.js, MapML-MapLibre and MapML-OpenLayers. The same
+        content is published four ways: inline MapML is parsed as HTML and remote MapML as
+        XHTML, and either can be hosted by <code>&lt;mapml-viewer&gt;</code> or by the
+        customized built-in <code>&lt;map is="web-map"&gt;</code>. Each combination is a
+        different code path, so each gets its own three-way comparison.
+      </p>
+      <p class="experiment-feature-tags" data-tags="pmtiles mvt">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+    </header>
 
-  <mapml-viewer projection="OSMTILE" zoom="12" lat="44.436108753775116" lon="-103.75024795532228" controls controlslist="geolocation" static>
-    <map-layer label="OpenStreetMap">
-      <map-link rel="license" title="© OpenStreetMap contributors CC BY-SA" href="https://www.openstreetmap.org/copyright"></map-link>
-      <map-extent units="OSMTILE" checked="checked">
-        <map-input name="z" type="zoom" value="18" min="0" max="18"></map-input>
-        <map-input name="x" type="location" units="tilematrix" axis="column" min="0" max="262144"></map-input>
-        <map-input name="y" type="location" units="tilematrix" axis="row" min="0" max="262144"></map-input>
-        <map-link rel="tile" tref="https://tile.openstreetmap.org/{z}/{x}/{y}.png"></map-link>
-      </map-extent>
-    </map-layer>
-    <map-layer src="dark.mapml"></map-layer>
-    <map-layer checked>
-      <map-title>Protomaps' {z}/{x}/{y}.mvt API - light theme</map-title>
-      <map-link rel="stylesheet" type="application/pmtiles+stylesheet" href="lightTheme.js"></map-link>
-      <map-link rel="license" title="© OpenStreetMap contributors CC BY-SA" href="https://www.openstreetmap.org/copyright"></map-link>
-      <map-extent units="OSMTILE" checked="checked" hidden="hidden">
-        <map-input name="z" type="zoom" value="18" min="0" max="18"></map-input>
-        <map-input name="x" type="location" units="tilematrix" axis="column" min="0" max="262144"></map-input>
-        <map-input name="y" type="location" units="tilematrix" axis="row" min="0" max="262144"></map-input>
-        <map-link rel="tile" type="application/vnd.mapbox-vector-tile" tref="https://api.protomaps.com/tiles/v3/{z}/{x}/{y}.mvt?key=41392fb7515533a5"></map-link>
-      </map-extent>
-    </map-layer>
-
-    <map-layer label='Custom MVT test' checked>
-      <map-link rel="stylesheet" type="application/pmtiles+stylesheet" href="pmtilesRules.js"></map-link>
-      <map-extent units="OSMTILE" label="Spearfish" checked="checked">
-        <map-input name="z" type="zoom" value="18" min="0" max="18"></map-input>
-        <map-input name="x" type="location" axis="column" units="tilematrix" min="55430" max="55616"></map-input>
-        <map-input name="y" type="location" axis="row" units="tilematrix" min="94810" max="94944"></map-input>
-        <map-link id='mvt'  rel="tile" type="application/vnd.mapbox-vector-tile" tref="./tiles/{z}/{y}/{x}.mvt?format=application/vnd.mapbox-vector-tile" ></map-link>
-<!--        <map-input name="i" type="location" axis="i" units="tile"></map-input>
-        <map-input name="j" type="location" axis="j" units="tile"></map-input>
-        <map-link  rel="query" tref="http://localhost:8080/geoserver/gwc/service/wmts?request=GetFeatureInfo&format=image/jpeg&i={i}&j={j}&TileCol={x}&version=1.0.0&layer=spearfish&tilematrixset=OSMTILE&tilematrix={z}&TileRow={y}&service=WMTS&infoformat=text/mapml&feature_count=50&style="></map-link>-->
-      </map-extent>
-    </map-layer>
-
-  </mapml-viewer>
-</body>
+    <main class="experiment-body">
+      <table class="variant-matrix">
+        <caption class="visually-hidden">Content type by root element</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col"><code>&lt;mapml-viewer&gt;</code></th>
+            <th scope="col"><code>&lt;map is="web-map"&gt;</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Inline</th>
+            <td><a href="inline/">All three implementations</a></td>
+            <td><a href="inline/web-map.html">All three implementations</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Remote</th>
+            <td><a href="remote/">All three implementations</a></td>
+            <td><a href="remote/web-map.html">All three implementations</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        All three implementations now provide both root elements, so every cell of the matrix
+        compares the same three libraries.
+      </p>
+    </main>
+  </body>
 </html>

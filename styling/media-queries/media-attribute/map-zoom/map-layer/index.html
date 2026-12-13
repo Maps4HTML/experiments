@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>map-zoom — media attribute on &lt;map-layer&gt;</title>
+    <script src="../../../../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb">
+        <a data-home href="../../../../../index.html">Experiments</a> ›
+        <a href="../../../">Media / map container queries</a>
+      </p>
+      <h1>Choosing a basemap by <code>map-zoom</code>, with <code>media</code></h1>
+      <p class="lede">
+        Three remote <code>&lt;map-layer src&gt;</code> basemaps, each with a
+        <code>media="(min &lt;= map-zoom &lt;= max)"</code> range: National Geographic at
+        zooms 0 to 5, the Canada Base Map at 6 to 10 and Toporama from 11. Zoom in and out
+        and the basemap changes, with no script: only the layer whose query matches is on
+        the map and in the layer control.
+      </p>
+      <p class="experiment-feature-tags" data-tags="media-queries content-negotiation">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+      <nav class="experiment-nav" aria-labelledby="gated-label">
+        <span class="experiment-nav-label" id="gated-label">Gated element</span>
+        <a href="./" aria-current="page">&lt;map-layer&gt;</a>
+        <a href="../map-link-stylesheet/">&lt;map-link rel="stylesheet"&gt;</a>
+      </nav>
+      <p class="experiment-tags">
+        <span class="experiment-nav-label">Variants</span>
+        <span class="experiment-tag">Remote only</span>
+        <span class="experiment-tag">&lt;mapml-viewer&gt; only</span>
+      </p>
+    </header>
+
+    <main class="examples" style="--example-min: 24rem">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="leaflet/" title="Basemaps chosen by a map-zoom media attribute, rendered by MapML.js" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            The reference implementation. The layer control holds one entry at a time; the
+            other two layers stay in the viewer's <code>layers</code>, disabled.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="maplibre/" title="Basemaps chosen by a map-zoom media attribute, rendered by MapML-MapLibre" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            The viewer's <code>layers</code> lists only the layer whose query matches, and a
+            layer's document is fetched again each time its query starts to match.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="ol/" title="Basemaps chosen by a map-zoom media attribute, rendered by MapML-OpenLayers" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            Behaves as MapML.js does: all three layers stay in <code>layers</code>, and only
+            the matching one is drawn and listed.
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="experiment-footer">
+      <p>
+        All three implementations fetch every layer's document when the page loads, whether
+        its query matches or not.
+      </p>
+      <p>
+        The same idea across projections, a different projection for each range of zooms,
+        is the <a href="../../../../../change-projection/zoomin-zoomout/inline/">change
+        projection on zoom change</a> experiment.
+      </p>
+    </footer>
+  </body>
+</html>

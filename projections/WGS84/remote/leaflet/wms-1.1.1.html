@@ -1,0 +1,33 @@
+<!doctype html>
+<!--
+  One frame of the comparison: the markup between the code markers is what the
+  framing page shows and copies. Needs GeoServer on localhost:8080 with its
+  sample data (see ../index.html).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>MapML:WGS84 WMS 1.1.1 layers, from GeoServer's MapML documents — MapML.js (Leaflet)</title>
+    <script src="../../../../templates/experiment.js" data-impl="leaflet"></script>
+  </head>
+  <body class="full-page">
+    <main class="example">
+      <h1 class="visually-hidden">GeoServer WMS 1.1.1 layers in MapML:WGS84, from GeoServer's MapML documents, rendered by MapML.js (Leaflet)</h1>
+      <div class="example-map">
+        <!-- code -->
+        <mapml-viewer projection="WGS84" zoom="0" lat="0" lon="0" controls>
+          <map-caption>GeoServer's MapML documents for its layers in MapML:WGS84, asked for with WMS 1.1.1</map-caption>
+          <map-layer src="http://localhost:8080/geoserver/wms?SERVICE=WMS&amp;VERSION=1.1.1&amp;REQUEST=GetMap&amp;LAYERS=ne:countries&amp;STYLES=&amp;SRS=MapML:WGS84&amp;BBOX=-180,-90,180,90&amp;WIDTH=768&amp;HEIGHT=384&amp;FORMAT=text/mapml&amp;FORMAT_OPTIONS=mapml-wms-format:image/png;mapmlusemultiextents:false;mapmlusefeatures:false;mapmlusetiles:false" checked></map-layer>
+          <map-layer src="http://localhost:8080/geoserver/wms?SERVICE=WMS&amp;VERSION=1.1.1&amp;REQUEST=GetMap&amp;LAYERS=nurc:Img_Sample&amp;STYLES=&amp;SRS=MapML:WGS84&amp;BBOX=-180,-90,180,90&amp;WIDTH=768&amp;HEIGHT=384&amp;FORMAT=text/mapml&amp;FORMAT_OPTIONS=mapml-wms-format:image/png;mapmlusemultiextents:false;mapmlusefeatures:false;mapmlusetiles:false" checked></map-layer>
+          <map-layer src="http://localhost:8080/geoserver/wms?SERVICE=WMS&amp;VERSION=1.1.1&amp;REQUEST=GetMap&amp;LAYERS=topp:states&amp;STYLES=population&amp;SRS=MapML:WGS84&amp;BBOX=-180,-90,180,90&amp;WIDTH=768&amp;HEIGHT=384&amp;FORMAT=text/mapml&amp;FORMAT_OPTIONS=mapml-wms-format:image/png;mapmlusemultiextents:false;mapmlusefeatures:true;mapmlusetiles:false" checked></map-layer>
+          <map-layer src="http://localhost:8080/geoserver/wms?SERVICE=WMS&amp;VERSION=1.1.1&amp;REQUEST=GetMap&amp;LAYERS=msc:current_conditions-en&amp;STYLES=&amp;SRS=MapML:WGS84&amp;BBOX=-180,-90,180,90&amp;WIDTH=768&amp;HEIGHT=384&amp;FORMAT=text/mapml&amp;FORMAT_OPTIONS=mapml-wms-format:image/png;mapmlusemultiextents:false;mapmlusefeatures:false;mapmlusetiles:false" checked></map-layer>
+          <map-layer src="http://localhost:8080/geoserver/wms?SERVICE=WMS&amp;VERSION=1.1.1&amp;REQUEST=GetMap&amp;LAYERS=tiger-ny&amp;STYLES=&amp;SRS=MapML:WGS84&amp;BBOX=-180,-90,180,90&amp;WIDTH=768&amp;HEIGHT=384&amp;FORMAT=text/mapml&amp;FORMAT_OPTIONS=mapml-wms-format:image/png;mapmlusemultiextents:false;mapmlusefeatures:false;mapmlusetiles:false" checked></map-layer>
+          <map-layer src="http://localhost:8080/geoserver/wms?SERVICE=WMS&amp;VERSION=1.1.1&amp;REQUEST=GetMap&amp;LAYERS=tasmania&amp;STYLES=&amp;SRS=MapML:WGS84&amp;BBOX=-180,-90,180,90&amp;WIDTH=768&amp;HEIGHT=384&amp;FORMAT=text/mapml&amp;FORMAT_OPTIONS=mapml-wms-format:image/png;mapmlusemultiextents:false;mapmlusefeatures:false;mapmlusetiles:false" checked></map-layer>
+          <map-layer src="http://localhost:8080/geoserver/sf/ows?SERVICE=WFS&amp;VERSION=2.0.0&amp;REQUEST=GetFeature&amp;TYPENAMES=sf:roads&amp;OUTPUTFORMAT=MAPML&amp;SRSNAME=MapML:WGS84" checked></map-layer>
+        </mapml-viewer>
+        <!-- /code -->
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,29 @@
+<!doctype html>
+<!--
+  One frame of the remote four-implementation comparison. Built from
+  templates/full-page/index.html: the markup between the code markers is what
+  the framing page shows and copies. The layer content lives in cbmt.mapml and
+  current-conditions.mapml beside this page.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Current conditions, remote — MapML-OpenLayers</title>
+    <script src="../../../../templates/experiment.js" data-impl="openlayers"></script>
+  </head>
+  <body class="full-page">
+    <main class="example">
+      <h1 class="visually-hidden">Current conditions, from remote MapML, rendered by MapML-OpenLayers</h1>
+      <div class="example-map">
+        <!-- code -->
+        <mapml-viewer projection="CBMTILE" zoom="3" lat="60" lon="-95" controls>
+          <map-caption>Current weather conditions reported across Canada, over the Canada Base Map.</map-caption>
+          <map-layer src="cbmt.mapml" checked hidden></map-layer>
+          <map-layer src="current-conditions.mapml" checked></map-layer>
+        </mapml-viewer>
+        <!-- /code -->
+      </div>
+    </main>
+  </body>
+</html>

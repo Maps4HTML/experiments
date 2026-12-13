@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Change projection on zoom change &mdash; inline MapML in &lt;map is="web-map"&gt;</title>
+    <script src="../../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../../index.html">Experiments</a></p>
+      <h1>Change projection on zoom change, declared inline, in a <code>&lt;map is="web-map"&gt;</code></h1>
+
+      <p class="experiment-feature-tags" data-tags="projections media-queries content-negotiation api">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+      <nav class="experiment-nav" aria-labelledby="content-type-label">
+        <span class="experiment-nav-label" id="content-type-label">Content type</span>
+        <a href="web-map.html" aria-current="page">Inline</a>
+        <a href="../remote/web-map.html">Remote</a>
+      </nav>
+      <nav class="experiment-nav" aria-labelledby="root-element-label">
+        <span class="experiment-nav-label" id="root-element-label">Root element</span>
+        <a href="./">&lt;mapml-viewer&gt;</a>
+        <a href="web-map.html" aria-current="page">&lt;map is="web-map"&gt;</a>
+      </nav>
+    </header>
+
+    <main class="examples" style="--example-min: 24rem">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="leaflet/web-map.html" title="Change projection on zoom change, declared inline in a web-map element, rendered by MapML.js" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            The reference implementation. Zoom all the way out and in again to pass
+            through all four maps &mdash; but crossing between the Atlas of Canada map
+            and the Canada Base Map, at zoom 5 to 6, it never settles. Changing the
+            projection also moves the zoom by one, which puts the map back in the range
+            of the map it just left, so the two keep swapping and nothing is drawn.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="maplibre/web-map.html" title="Change projection on zoom change, declared inline in a web-map element, rendered by MapML-MapLibre" loading="lazy" allowfullscreen></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            As in MapML-OpenLayers, the zoom survives the projection change, so every
+            boundary settles. The Arctic SDI map, at zoom 0 to 3, stays blank: MapLibre
+            fetches its tiles rather than loading them as images, and the Arctic
+            SDI's tile server does not allow cross-origin requests.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="ol/web-map.html" title="Change projection on zoom change, declared inline in a web-map element, rendered by MapML-OpenLayers" loading="lazy" allowfullscreen></iframe>
+        </div>
+
+      </article>
+    </main>
+
+
+  </body>
+</html>

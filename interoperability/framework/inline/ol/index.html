@@ -1,0 +1,51 @@
+<!doctype html>
+<!--
+  One frame of the four-implementation comparison. Built from
+  templates/full-page/index.html: the markup between the code markers is what
+  the framing page shows and copies.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Current conditions — MapML-OpenLayers</title>
+    <script src="../../../../templates/experiment.js" data-impl="openlayers"></script>
+  </head>
+  <body class="full-page">
+    <main class="example">
+      <h1 class="visually-hidden">Current conditions, rendered by MapML-OpenLayers</h1>
+      <div class="example-map">
+        <!-- code -->
+        <mapml-viewer projection="CBMTILE" zoom="3" lat="60" lon="-95" controls>
+          <map-caption>Current weather conditions reported across Canada, over the Canada Base Map.</map-caption>
+          <map-layer label="Canada Base Map - Transportation" checked hidden>
+            <map-extent units="CBMTILE" checked>
+              <map-link rel="license" href="https://open.canada.ca/en/open-government-licence-canada" title="Open Government Licence - Canada"></map-link>
+              <map-input name="z" type="zoom" min="0" max="17" value="17"></map-input>
+              <map-input name="y" type="location" units="tilematrix" axis="row"></map-input>
+              <map-input name="x" type="location" units="tilematrix" axis="column"></map-input>
+              <map-link rel="tile" tref="https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBMT3978/MapServer/tile/{z}/{y}/{x}?m4h=t"></map-link>
+            </map-extent>
+          </map-layer>
+          <map-layer label="Current Conditions" checked>
+            <map-link rel="license" href="https://eccc-msc.github.io/open-data/msc-geomet/readme_en/" title="MSC GeoMet"></map-link>
+            <map-link rel="legend" href="https://geo.weather.gc.ca/geomet?version=1.3.0&amp;service=WMS&amp;request=GetLegendGraphic&amp;sld_version=1.1.0&amp;layer=CURRENT_CONDITIONS&amp;format=image/png&amp;STYLE=default"></map-link>
+            <map-extent units="CBMTILE" checked>
+              <map-input name="xmin" type="location" units="pcrs" position="top-left" axis="easting"></map-input>
+              <map-input name="ymin" type="location" units="pcrs" position="bottom-left" axis="northing"></map-input>
+              <map-input name="xmax" type="location" units="pcrs" position="bottom-right" axis="easting"></map-input>
+              <map-input name="ymax" type="location" units="pcrs" position="top-right" axis="northing"></map-input>
+              <map-input name="w" type="width" min="1" max="10000"></map-input>
+              <map-input name="h" type="height" min="1" max="10000"></map-input>
+              <map-input name="i" type="location" units="map" axis="i"></map-input>
+              <map-input name="j" type="location" units="map" axis="j"></map-input>
+              <map-link rel="image" tref="https://geo.weather.gc.ca/geomet?SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetMap&amp;LAYERS=CURRENT_CONDITIONS&amp;STYLES=default&amp;CRS=EPSG:3978&amp;BBOX={xmin},{ymin},{xmax},{ymax}&amp;WIDTH={w}&amp;HEIGHT={h}&amp;FORMAT=image/png&amp;TRANSPARENT=TRUE&amp;LANGUAGE=en"></map-link>
+              <map-link rel="query" tref="https://geo.weather.gc.ca/geomet?SERVICE=WMS&amp;VERSION=1.3.0&amp;REQUEST=GetFeatureInfo&amp;LAYERS=CURRENT_CONDITIONS&amp;QUERY_LAYERS=CURRENT_CONDITIONS&amp;STYLES=default&amp;CRS=EPSG:3978&amp;BBOX={xmin},{ymin},{xmax},{ymax}&amp;WIDTH={w}&amp;HEIGHT={h}&amp;I={i}&amp;J={j}&amp;INFO_FORMAT=application/json&amp;FEATURE_COUNT=10&amp;LANGUAGE=en"></map-link>
+            </map-extent>
+          </map-layer>
+        </mapml-viewer>
+        <!-- /code -->
+      </div>
+    </main>
+  </body>
+</html>

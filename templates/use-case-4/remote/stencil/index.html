@@ -1,0 +1,29 @@
+<!doctype html>
+<!--
+  One frame of the remote comparison. Built from templates/full-page/index.html:
+  the markup between the code markers is what the framing page shows and copies.
+  The layer content lives in osm.mapml beside this page.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Use case, remote — GC Design System map (gcds-ext-map)</title>
+    <script src="../../../experiment.js" data-impl="gcds"></script>
+    <link rel="stylesheet" href="https://cdn.design-system.canada.ca/@gcds-core/components@1.7.1/dist/gcds/gcds.css">
+    <script type="module" src="https://cdn.design-system.canada.ca/@gcds-core/components@1.7.1/dist/gcds/gcds.esm.js"></script>
+  </head>
+  <body class="full-page">
+    <main class="example">
+      <h1 class="visually-hidden">The use case, from remote MapML, rendered by the GC Design System map component</h1>
+      <div class="example-map">
+        <!-- code -->
+        <gcds-ext-map projection="OSMTILE" zoom="2" lat="0" lon="0" controls controlslist="static" static>
+          <map-caption>Describe the purpose of this map here.</map-caption>
+          <map-layer src="osm.mapml" checked></map-layer>
+        </gcds-ext-map>
+        <!-- /code -->
+      </div>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>An extent's gcrs, read back, in CBMTILE</title>
+    <script src="../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb">
+        <a data-home href="../../index.html">Experiments</a>
+      </p>
+      <h1>An extent's gcrs, read back, in Lambert Conformal Conic</h1>
+      <p class="lede">
+        Every <code>extent</code> (the viewer's, a layer's, ...) is given in pcrs and in gcrs.
+        Its gcrs is the longitude and latitude of its pcrs box's bottom-left and top-right
+        corners, written as a box: <code>topLeft.gcrs</code> is the bottom-left corner's
+        longitude and the top-right corner's latitude. In Web Mercator that is the box. In
+        <code>CBMTILE</code> the parallels curve, so east of the central meridian (95°W) a
+        wide box's top-right corner can be south of its bottom-left one: the "top" latitude
+        is south of the "bottom" one.
+      </p>
+      <p>
+        Each map draws a box in the middle of its view (red), writes its extent in gcrs as
+        a <code>&lt;map-meta name="extent"&gt;</code> (as Copy &gt; Extent does), and draws the
+        extent of a layer holding only that <code>&lt;map-meta&gt;</code> (blue, dashed). The
+        two should be the same box, wherever the map is: pan or zoom, then press the button
+        again. You can also paste what the map's context menu copies (Copy &gt; Extent, set to
+        gcrs here) into the text box and read it back.
+      </p>
+      <p>
+        Until the <code>cross-port: contract — Extent gcrs</code> commits, all three
+        implementations sorted a gcrs <code>&lt;map-meta&gt;</code> into a box before
+        projecting it, so here, over Newfoundland, the blue box came back a different box,
+        taller and narrower than the red one, its edges a few hundred kilometres off. Over the Prairies, where the parallels are
+        nearly level, the two matched even then.
+      </p>
+      <p class="experiment-tags">
+        <span class="experiment-nav-label">Variants</span>
+        <span class="experiment-tag">Inline only</span>
+        <span class="experiment-tag">&lt;mapml-viewer&gt; only</span>
+      </p>
+    </header>
+
+    <main class="examples" style="--example-min: 24rem">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="map.html?impl=leaflet" title="An extent's gcrs read back by MapML.js" loading="lazy"></iframe>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="map.html?impl=maplibre" title="An extent's gcrs read back by MapML-MapLibre" loading="lazy"></iframe>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="map.html?impl=openlayers" title="An extent's gcrs read back by MapML-OpenLayers" loading="lazy"></iframe>
+        </div>
+      </article>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,53 @@
+<!doctype html>
+<!--
+  Landing page of the use case: the variants by content type. There is no root
+  element axis: <gcds-ext-map> has no <map is="web-map"> form, so every variant
+  uses each implementation's own element, <mapml-viewer> or <gcds-ext-map>.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>JS framework interoperability</title>
+    <script src="../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../index.html">Experiments</a> / <a href="../">Interoperability</a></p>
+      <h1>Three map rendering engines, two component frameworks</h1>
+      <p class="lede">
+        The component frameworks include W3C standard HTML Web Components and the GC Design System's Stencil.js-based map component.
+        The map rendering engines include Leaflet, MapLibre, and OpenLayers.
+        The same map markup in MapML.js (Leaflet), MapML-MapLibre, MapML-OpenLayers and Stencil.js-based (Leaflet) GC Design System map component.
+      </p>
+      <p class="experiment-feature-tags" data-tags="framework hidden rel-query legends">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+    </header>
+
+    <main class="experiment-body">
+      <table class="variant-matrix">
+        <caption class="visually-hidden">Content type by root element</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col"><code>&lt;mapml-viewer&gt;</code> / <code>&lt;gcds-ext-map&gt;</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Inline</th>
+            <td><a href="inline/">All four implementations</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Remote</th>
+            <td><a href="remote/">All four implementations</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        There is no <code>&lt;map is="web-map"&gt;</code> variant: the GC Design System component has no counterpart to it.
+      </p>
+    </main>
+  </body>
+</html>

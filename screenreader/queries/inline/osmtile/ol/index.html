@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Large fire queries, OSMTILE — MapML-OpenLayers</title>
+    <script src="../../../../../templates/experiment.js" data-impl="openlayers"></script>
+  </head>
+  <body class="full-page">
+    <main class="example">
+      <h1 class="visually-hidden">Queryable map of large fires in Web Mercator, rendered by MapML-OpenLayers</h1>
+      <div class="example-map">
+        <!-- code -->
+        <mapml-viewer projection="OSMTILE" zoom="3" lat="55" lon="-95" controls controlslist="static" static>
+          <map-caption>Large fires (200 hectares or more) in Canada, 1970 to 2025</map-caption>
+          <map-layer label="Canada Base Map" checked hidden>
+            <map-extent checked units="OSMTILE">
+              <map-link rel="license" href="https://open.canada.ca/en/open-government-licence-canada" title="Open Government Licence - Canada"></map-link>
+              <map-input name="z" type="zoom" min="0" max="15" value="15"></map-input>
+              <map-input name="y" type="location" units="tilematrix" axis="row"></map-input>
+              <map-input name="x" type="location" units="tilematrix" axis="column"></map-input>
+              <map-link rel="tile" tref="https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBMT_CBCT_GEOM_3857/MapServer/tile/{z}/{y}/{x}?m4h=t"></map-link>
+              <map-link rel="tile" tref="https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBMT_TXT_3857/MapServer/tile/{z}/{y}/{x}?m4h=t"></map-link>
+            </map-extent>
+          </map-layer>
+          <map-layer label="National Fire Database fire point data - Large fires only ≥ 200 hectares (1970-2025)" checked>
+            <map-link rel="legend" href="https://geoserver.cwfif.nrcan.gc.ca/geoserver/public/ows?request=GetLegendGraphic&amp;service=WMS&amp;format=image%2Fpng&amp;style=NFDB_points_by_size&amp;version=1.3.0&amp;layer=public%3ANFDB_point"></map-link>
+            <map-style>
+              .bbox {display:none}
+              .public-NFDB_points_by_size-r1-s1{r:24.0; stroke-opacity:1.0; stroke-dashoffset:0; well-known-name:circle; stroke-width:0.2; opacity:1.0; fill:#ffeda0; fill-opacity:1.0; stroke:#000000; stroke-linecap:butt}
+              .public-NFDB_points_by_size-r2-s1{r:40.0; stroke-opacity:1.0; stroke-dashoffset:0; well-known-name:circle; stroke-width:0.2; opacity:1.0; fill:#fd8d3c; fill-opacity:1.0; stroke:#000000; stroke-linecap:butt}
+              .public-NFDB_points_by_size-r3-s1{r:56.0; stroke-opacity:1.0; stroke-dashoffset:0; well-known-name:circle; stroke-width:0.3; opacity:1.0; fill:#990021; fill-opacity:1.0; stroke:#000000; stroke-linecap:butt}
+              .public-NFDB_points_by_size-r4-s1{r:40.0; stroke-opacity:1.0; stroke-dashoffset:0; well-known-name:circle; stroke-width:0.2; opacity:1.0; fill:#ffeda0; fill-opacity:1.0; stroke:#000000; stroke-linecap:butt}
+              .public-NFDB_points_by_size-r5-s1{r:56.0; stroke-opacity:1.0; stroke-dashoffset:0; well-known-name:circle; stroke-width:0.2; opacity:1.0; fill:#fd8d3c; fill-opacity:1.0; stroke:#000000; stroke-linecap:butt}
+              .public-NFDB_points_by_size-r6-s1{r:72.0; stroke-opacity:1.0; stroke-dashoffset:0; well-known-name:circle; stroke-width:0.3; opacity:1.0; fill:#990021; fill-opacity:1.0; stroke:#000000; stroke-linecap:butt}
+            </map-style>
+            <map-extent units="OSMTILE" checked>
+              <map-input name="z" type="zoom" min="0" max="18"></map-input>
+              <map-input name="xmin" type="location" rel="map" position="top-left" axis="easting" units="pcrs" min="-1.965363899314997E7" max="1.974628547655296E7"></map-input>
+              <map-input name="ymin" type="location" rel="map" position="bottom-left" axis="northing" units="pcrs" min="3531893.6468692147" max="2.4296891464339368E7"></map-input>
+              <map-input name="xmax" type="location" rel="map" position="top-right" axis="easting" units="pcrs" min="-1.965363899314997E7" max="1.974628547655296E7"></map-input>
+              <map-input name="ymax" type="location" rel="map" position="top-left" axis="northing" units="pcrs" min="3531893.6468692147" max="2.4296891464339368E7"></map-input>
+              <map-input name="w" type="width" min="1" max="11585"></map-input>
+              <map-input name="h" type="height" min="1" max="11585"></map-input>
+              <map-input name="i" type="location" axis="i" units="map"></map-input>
+              <map-input name="j" type="location" axis="j" units="map"></map-input>
+              <map-link rel="image" tref="https://geoserver.cwfif.nrcan.gc.ca/geoserver/public/wms?request=GetMap&amp;crs=MapML:OSMTILE&amp;service=WMS&amp;bbox={xmin},{ymin},{xmax},{ymax}&amp;layers=NFDB_point&amp;format=image/png&amp;width={w}&amp;styles=NFDB_points_by_size&amp;language=en&amp;version=1.3.0&amp;transparent=true&amp;height={h}"></map-link>
+              <map-link rel="query" tref="https://geoserver.cwfif.nrcan.gc.ca/geoserver/public/wms?request=GetFeatureInfo&amp;query_layers=NFDB_point&amp;crs=MapML:OSMTILE&amp;bbox={xmin},{ymin},{xmax},{ymax}&amp;language=en&amp;version=1.3.0&amp;transparent=true&amp;service=WMS&amp;layers=NFDB_point&amp;width={w}&amp;x={i}&amp;feature_count=5&amp;y={j}&amp;styles=NFDB_points_by_size&amp;info_format=text/mapml&amp;height={h}"></map-link>
+            </map-extent>
+          </map-layer>
+        </mapml-viewer>
+        <!-- /code -->
+      </div>
+    </main>
+  </body>
+</html>

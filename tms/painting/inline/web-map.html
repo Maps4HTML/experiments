@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Non-geographic image map, inline MapML, &lt;map is="web-map"&gt;</title>
+    <script src="../../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../../index.html">Experiments</a></p>
+      <h1>Non-geographic image map, declared inline in a <code>&lt;map is="web-map"&gt;</code></h1>
+      <p class="lede">
+        The same painting and the same linked figures, hosted by a
+        <code>&lt;map&gt;</code>. A picture with clickable regions in it is what
+        <code>&lt;map&gt;</code> has always been for; the difference is that these regions are
+        content — named, focusable, and still there when the image is zoomed.
+      </p>
+      <p class="experiment-feature-tags" data-tags="tms non-geo wgs84 map-a map-feature keyboard-access rendering-order progressive-enhancement graceful-degradation">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+      <nav class="experiment-nav" aria-labelledby="content-type-label">
+        <span class="experiment-nav-label" id="content-type-label">Content type</span>
+        <a href="web-map.html" aria-current="page">Inline</a>
+        <a href="../remote/web-map.html">Remote</a>
+      </nav>
+      <nav class="experiment-nav" aria-labelledby="root-element-label">
+        <span class="experiment-nav-label" id="root-element-label">Root element</span>
+        <a href="./">&lt;mapml-viewer&gt;</a>
+        <a href="web-map.html" aria-current="page">&lt;map is="web-map"&gt;</a>
+      </nav>
+    </header>
+
+    <main class="examples" style="--example-min: 26rem">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="leaflet/web-map.html" title="A painting as a map in a web-map element, rendered by MapML.js" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            The <code>&lt;map&gt;</code> hosts its chrome on a child
+            <code>&lt;div class="mapml-web-map"&gt;</code>; the layers and their linked features
+            are the author's markup either way.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="maplibre/web-map.html" title="A painting as a map in a web-map element, rendered by MapML-MapLibre" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            The same <code>WGS84</code> painting, hosted by <code>&lt;map&gt;</code>. In Safari
+            the <code>&lt;map&gt;</code> stays an image map, in this column as in the other two:
+            an <code>&lt;img usemap&gt;</code> with an <code>&lt;area&gt;</code> per figure,
+            each linking to a close-up of it.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="ol/web-map.html" title="A painting as a map in a web-map element, rendered by MapML-OpenLayers" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            One viewer implementation serves both root elements, so the fragment links, the
+            per-zoom feature swap and the link styling behave identically to the
+            <code>&lt;mapml-viewer&gt;</code> frame.
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="experiment-footer">
+      <p>
+        An image map made of <code>&lt;area&gt;</code> elements stops being true the moment the
+        image is scaled or panned, because its coordinates are pixels of a particular rendering.
+        These figures are in the painting's own coordinate system, so they survive zooming —
+        and the two versions of the girl show that the author can change the answer by scale.
+        The fallback is exactly such an image map, for one rendering: the map's starting view,
+        its areas computed from the figures by <code>fallback/build.py</code>.
+      </p>
+      <h2>Browser engine interoperability</h2>
+      <p>
+        The page is the same in every browser; what differs is what the browser engine does
+        with it. Where the <code>&lt;map&gt;</code> renders MapML (here because a script
+        teaches it to, standing in for a browser that would do so natively) it is a map. Where
+        it doesn't, the page is left with what a <code>&lt;map&gt;</code> has always given it:
+        the <code>&lt;img usemap&gt;</code> it names, with an <code>&lt;area&gt;</code> per
+        figure, each a link to a close-up. Turn scripting off and any browser shows that image
+        map; Safari shows it with scripting on.
+      </p>
+      <p>
+        The <code>is="web-map"</code> attribute is only the means by which a script can give a
+        <code>&lt;map&gt;</code> new behaviour today; this page makes no case for it. The
+        question is about the <code>&lt;map&gt;</code> element: whether a map element built
+        into browsers should keep the image map as its fallback, so that a page still has its
+        picture and its links, without any script, where the map can't be drawn. The MapML
+        inside the <code>&lt;map&gt;</code> stays hidden there, and the elements that would
+        render it leave the page alone.
+      </p>
+      <p>
+        That fallback has a cost: an image map is a single rendering, its areas are pixels of
+        it, and they have to be generated from the figures and generated again when the
+        figures change. The other fallback, a script that supplies the map where the browser
+        can't, would be the more useful one; it has no experiment yet.
+      </p>
+    </footer>
+  </body>
+</html>

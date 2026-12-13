@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Feature index, inline MapML</title>
+    <script src="../../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../../index.html">Experiments</a></p>
+      <h1>Feature index, over features declared inline</h1>
+      <p class="lede">
+        Eight restaurants written in the page, and a reticle at the centre of each map naming
+        the ones it covers. The list is a live region, so it is re-read on every move; the
+        number beside a caption is the key that opens that feature. Nothing in the map markup
+        asks for any of this — the index is switched on by a
+        <code>&lt;map-options&gt;</code> preference, and what it can say is decided entirely
+        by whether the features have <code>&lt;map-featurecaption&gt;</code>s worth reading.
+      </p>
+      <p class="experiment-feature-tags" data-tags="mapml-extension map-feature map-caption keyboard-access hidden">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+      <nav class="experiment-nav" aria-labelledby="content-type-label">
+        <span class="experiment-nav-label" id="content-type-label">Content type</span>
+        <a href="./" aria-current="page">Inline</a>
+        <a href="../remote/">Remote</a>
+      </nav>
+      <nav class="experiment-nav" aria-labelledby="root-element-label">
+        <span class="experiment-nav-label" id="root-element-label">Root element</span>
+        <a href="./" aria-current="page">&lt;mapml-viewer&gt;</a>
+        <a href="web-map.html">&lt;map is="web-map"&gt;</a>
+      </nav>
+    </header>
+
+    <main class="examples" style="--example-min: 24rem">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="leaflet/" title="Feature index over inline features, rendered by MapML.js" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            The reference implementation. The feature index control began in the ports and
+            was taken back upstream, so all three frames now carry the same megaphone button
+            and the same rule: the reader's preference wins, and the button shows the
+            megaphone greyed out and ignores clicks. In all three the index is focus-gated: nothing is shown until the
+            map is focused. MapML.js used to stay silent on a <code>static</code> map, because
+            Leaflet's keyboard handler, which <code>static</code> switches off, is also what
+            tells the map it has focus; a static map now keeps telling it.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="maplibre/" title="Feature index over inline features, rendered by MapML-MapLibre" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            MapLibre added the megaphone control
+            (<code>controlslist="featureindex"</code>) for readers who want the index on one
+            map rather than all of them. Every frame shows it, but the index is still switched
+            on the same way in all three — by the preference — so the button only reports
+            that: a greyed megaphone that ignores clicks, still reachable with Tab so a screen
+            reader can say it is on and unavailable.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="ol/" title="Feature index over inline features, rendered by MapML-OpenLayers" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            Features are drawn to a canvas, so the index cannot be read off the document: it
+            is computed from the view extent each time the map settles, and the numbered keys
+            are bound to the map viewport rather than to any feature.
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="experiment-footer">
+      <h2>Trying it</h2>
+      <p>
+        Each map starts <code>static</code>, so scrolling past it does not zoom it. Tab into
+        any of the three and the reticle and its list appear all the same: <code>static</code>
+        stops the map moving, not the index. Release the lock with the lock button to pan, or
+        zoom out, and more of the eight restaurants fall inside the box.
+      </p>
+      <p>
+        With the keyboard alone: Tab to a map, release the lock, then use the arrow keys to
+        pan. The list is re-read after each move. Press <kbd>1</kbd>&ndash;<kbd>7</kbd> to
+        open a listed feature, <kbd>9</kbd> for the next page when more than seven are
+        covered and <kbd>8</kbd> to go back, and Escape to close a popup.
+      </p>
+      <p>
+        Turn the preference off — remove the <code>&lt;map-options&gt;</code> script from the
+        framed page — and the maps are unchanged in every other respect, except that the
+        megaphone button comes alive: it starts crossed out, and pressing it turns the index
+        on for that map alone and returns focus to the map so the list is read. That is the
+        point: the index is the reader's, not the author's, and it has nothing to work with
+        that a pointer user was not already given.
+      </p>
+    </footer>
+  </body>
+</html>

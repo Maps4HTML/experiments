@@ -1,0 +1,86 @@
+<!doctype html>
+<!--
+  TEMPLATE: the INLINE content type of a four-implementation use case — four
+  framed maps, one per implementation, each declaring its MapML inline in the
+  HTML page. The fourth frame, stencil/, is the Government of Canada Design
+  System's <gcds-ext-map>, loaded from dist/gcds-ext-map/ through
+  templates/experiment.js (data-impl="gcds").
+
+  Each .example is: a heading, .example-map (holding the <iframe>), then
+  .example-description. experiment.js inserts the View code / Copy code toolbar
+  and the code panel between them; the code it shows is the framed page's own
+  source, between its <!- - code - -> markers.
+
+  .examples-four lays the frames out four, two or one across (see
+  templates/experiment.css), so they never wrap three over one.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Use case — inline MapML</title>
+    <script src="../../experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../../index.html">Experiments</a></p>
+      <h1>Use case, declared inline</h1>
+      <p class="lede">
+        What the reader should look for in the maps below, and what is specific to
+        declaring this content inline, where the markup is parsed as HTML.
+      </p>
+      <p>Each frame's layer markup is identical, except for the viewer element of the GC Design System map component.</p>
+      <nav class="experiment-nav" aria-labelledby="content-type-label">
+        <span class="experiment-nav-label" id="content-type-label">Content type</span>
+        <a href="./" aria-current="page">Inline</a>
+        <a href="../remote/">Remote</a>
+      </nav>
+    </header>
+
+    <main class="examples examples-four">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="leaflet/" title="The use case rendered by MapML.js" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>What is worth noticing in this implementation.</p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="maplibre/" title="The use case rendered by MapML-MapLibre" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>What is worth noticing in this implementation.</p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="ol/" title="The use case rendered by MapML-OpenLayers" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>What is worth noticing in this implementation.</p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>Stencil.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="stencil/" title="The use case rendered by gcds-ext-map" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>What is worth noticing in this implementation.</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="experiment-footer">
+      <p>Notes, references or links to related experiments go here.</p>
+    </footer>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Stencil.js framework - Current conditions, remote</title>
+    <script src="../../../../templates/experiment.js" data-impl="gcds"></script>
+    <link rel="stylesheet" href="https://cdn.design-system.canada.ca/@gcds-core/components@1.7.1/dist/gcds/gcds.css">
+    <script type="module" src="https://cdn.design-system.canada.ca/@gcds-core/components@1.7.1/dist/gcds/gcds.esm.js"></script>
+  </head>
+  <body class="full-page">
+    <main class="example">
+      <h1 class="visually-hidden">Current conditions, from remote MapML, rendered by the GC Design System map component</h1>
+      <div class="example-map">
+        <!-- code -->
+        <gcds-ext-map projection="CBMTILE" zoom="3" lat="60" lon="-95" controls>
+          <map-caption>Queryable current weather conditions reported across Canada, over the Canada Base Map.</map-caption>
+          <map-layer src="cbmt.mapml" checked hidden></map-layer>
+          <map-layer src="current-conditions.mapml" checked></map-layer>
+        </gcds-ext-map>
+        <!-- /code -->
+      </div>
+    </main>
+  </body>
+</html>

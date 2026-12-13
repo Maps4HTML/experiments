@@ -1,0 +1,36 @@
+<!doctype html>
+<!--
+  One frame of the inline comparison. Built from templates/full-page/index.html:
+  the markup between the code markers is what the framing page shows and copies.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Use case, inline — GC Design System map (gcds-ext-map)</title>
+    <script src="../../../experiment.js" data-impl="gcds"></script>
+    <link rel="stylesheet" href="https://cdn.design-system.canada.ca/@gcds-core/components@1.7.1/dist/gcds/gcds.css">
+    <script type="module" src="https://cdn.design-system.canada.ca/@gcds-core/components@1.7.1/dist/gcds/gcds.esm.js"></script>
+  </head>
+  <body class="full-page">
+    <main class="example">
+      <h1 class="visually-hidden">The use case, declared inline, rendered by the GC Design System map component</h1>
+      <div class="example-map">
+        <!-- code -->
+        <gcds-ext-map projection="OSMTILE" zoom="2" lat="0" lon="0" controls controlslist="static" static>
+          <map-caption>Describe the purpose of this map here.</map-caption>
+          <map-layer label="OpenStreetMap" checked>
+            <map-link rel="license" title="© OpenStreetMap contributors CC BY-SA" href="https://www.openstreetmap.org/copyright"></map-link>
+            <map-extent units="OSMTILE" checked>
+              <map-input name="z" type="zoom" value="18" min="0" max="18"></map-input>
+              <map-input name="x" type="location" units="tilematrix" axis="column" min="0" max="262144"></map-input>
+              <map-input name="y" type="location" units="tilematrix" axis="row" min="0" max="262144"></map-input>
+              <map-link rel="tile" tref="https://tile.openstreetmap.org/{z}/{x}/{y}.png"></map-link>
+            </map-extent>
+          </map-layer>
+        </gcds-ext-map>
+        <!-- /code -->
+      </div>
+    </main>
+  </body>
+</html>

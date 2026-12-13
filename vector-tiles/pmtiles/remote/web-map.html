@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Vector tiles, remote MapML in &lt;map is="web-map"&gt;</title>
+    <script src="../../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../../index.html">Experiments</a></p>
+      <h1>Vector tiles from remote MapML, in a <code>&lt;map is="web-map"&gt;</code></h1>
+      <p class="lede">
+        The same <code>&lt;map-layer src&gt;</code> documents as the
+        <a href="./"><code>&lt;mapml-viewer&gt;</code> version</a> — literally the same files in
+        the same folders — hosted by <code>&lt;map is="web-map"&gt;</code>. This is the cell where
+        both variations meet: remote content grafted into a shadow root that hangs off a
+        child of the <code>&lt;map&gt;</code> rather than off the map element itself.
+      </p>
+      <p class="experiment-feature-tags" data-tags="pmtiles mvt">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+      <nav class="experiment-nav" aria-labelledby="content-type-label">
+        <span class="experiment-nav-label" id="content-type-label">Content type</span>
+        <a href="../inline/web-map.html">Inline</a>
+        <a href="web-map.html" aria-current="page">Remote</a>
+      </nav>
+      <nav class="experiment-nav" aria-labelledby="root-element-label">
+        <span class="experiment-nav-label" id="root-element-label">Root element</span>
+        <a href="./">&lt;mapml-viewer&gt;</a>
+        <a href="web-map.html" aria-current="page">&lt;map is="web-map"&gt;</a>
+      </nav>
+    </header>
+
+    <main class="examples" style="--example-min: 24rem">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="leaflet/web-map.html" title="Remote vector tiles in a web-map element, rendered by MapML.js" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            Reads the same <code>dark.mapml</code> and <code>mvt.mapml</code> as the viewer
+            version, including the alternate-style links.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="maplibre/web-map.html" title="Remote vector tiles in a web-map element, rendered by MapML-MapLibre" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            Its own <code>dark.mapml</code> and <code>mvt.mapml</code>, fetched and parsed as
+            XHTML just as in the viewer version.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="ol/web-map.html" title="Remote vector tiles in a web-map element, rendered by MapML-OpenLayers" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            Same documents again. Worth comparing with the viewer version: the layer content
+            ends up on a different shadow root, which is exactly the kind of difference this
+            axis exists to expose.
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="experiment-footer">
+      <p>
+        <code>is=</code> is a customized built-in element, which Safari does not support; in
+        WebKit these frames fall back to the element's child content rather than a map.
+      </p>
+    </footer>
+  </body>
+</html>

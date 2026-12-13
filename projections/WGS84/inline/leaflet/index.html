@@ -1,0 +1,101 @@
+<!doctype html>
+<!--
+  One frame of the comparison: the markup between the code markers is what the
+  framing page shows and copies. Needs GeoServer on localhost:8080 with its
+  sample data (see ../index.html).
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>MapML:WGS84 WMS 1.3.0 layers, declared inline — MapML.js (Leaflet)</title>
+    <script src="../../../../templates/experiment.js" data-impl="leaflet"></script>
+  </head>
+  <body class="full-page">
+    <main class="example">
+      <h1 class="visually-hidden">GeoServer WMS 1.3.0 layers in MapML:WGS84, declared inline, rendered by MapML.js (Leaflet)</h1>
+      <div class="example-map">
+        <!-- code -->
+        <mapml-viewer projection="WGS84" zoom="0" lat="0" lon="0" controls>
+          <map-caption>GeoServer WMS 1.3.0 layers in MapML:WGS84, each a GetMap of the view's easting and northing box</map-caption>
+          <map-layer label="Natural Earth countries (ne:countries)" checked>
+            <map-extent units="WGS84" checked hidden>
+              <map-input name="w" type="width"></map-input>
+              <map-input name="h" type="height"></map-input>
+              <map-input name="xmin" type="location" units="pcrs" axis="easting" position="top-left" min="-180" max="180"></map-input>
+              <map-input name="ymin" type="location" units="pcrs" axis="northing" position="bottom-left" min="-90" max="90"></map-input>
+              <map-input name="xmax" type="location" units="pcrs" axis="easting" position="top-right" min="-180" max="180"></map-input>
+              <map-input name="ymax" type="location" units="pcrs" axis="northing" position="top-left" min="-90" max="90"></map-input>
+              <map-link rel="image" tref="http://localhost:8080/geoserver/wms?REQUEST=GetMap&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;LAYERS=ne:countries&amp;STYLES=&amp;CRS=MapML:WGS84&amp;BBOX={xmin},{ymin},{xmax},{ymax}&amp;WIDTH={w}&amp;HEIGHT={h}&amp;FORMAT=image/png&amp;TRANSPARENT=true"></map-link>
+            </map-extent>
+          </map-layer>
+          <map-layer label="North America sample imagery (nurc:Img_Sample)" checked>
+            <map-extent units="WGS84" checked hidden>
+              <map-input name="w" type="width"></map-input>
+              <map-input name="h" type="height"></map-input>
+              <map-input name="xmin" type="location" units="pcrs" axis="easting" position="top-left" min="-151.94" max="-40.4"></map-input>
+              <map-input name="ymin" type="location" units="pcrs" axis="northing" position="bottom-left" min="13.03" max="59.9"></map-input>
+              <map-input name="xmax" type="location" units="pcrs" axis="easting" position="top-right" min="-151.94" max="-40.4"></map-input>
+              <map-input name="ymax" type="location" units="pcrs" axis="northing" position="top-left" min="13.03" max="59.9"></map-input>
+              <map-link rel="image" tref="http://localhost:8080/geoserver/wms?REQUEST=GetMap&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;LAYERS=nurc:Img_Sample&amp;STYLES=&amp;CRS=MapML:WGS84&amp;BBOX={xmin},{ymin},{xmax},{ymax}&amp;WIDTH={w}&amp;HEIGHT={h}&amp;FORMAT=image/png&amp;TRANSPARENT=true"></map-link>
+            </map-extent>
+          </map-layer>
+          <map-layer label="USA Population (topp:states)" checked>
+            <map-extent units="WGS84" checked hidden>
+              <map-input name="w" type="width"></map-input>
+              <map-input name="h" type="height"></map-input>
+              <map-input name="xmin" type="location" units="pcrs" axis="easting" position="top-left" min="-138.77" max="-52.93"></map-input>
+              <map-input name="ymin" type="location" units="pcrs" axis="northing" position="bottom-left" min="19.48" max="53.86"></map-input>
+              <map-input name="xmax" type="location" units="pcrs" axis="easting" position="top-right" min="-138.77" max="-52.93"></map-input>
+              <map-input name="ymax" type="location" units="pcrs" axis="northing" position="top-left" min="19.48" max="53.86"></map-input>
+              <map-link rel="features" tref="http://localhost:8080/geoserver/wms?REQUEST=GetMap&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;LAYERS=topp:states&amp;STYLES=population&amp;CRS=MapML:WGS84&amp;BBOX={xmin},{ymin},{xmax},{ymax}&amp;WIDTH={w}&amp;HEIGHT={h}&amp;FORMAT=text/mapml&amp;FORMAT_OPTIONS=mapmlfeatures:true"></map-link>
+            </map-extent>
+          </map-layer>
+          <map-layer label="Current Conditions (msc:current_conditions-en)" checked>
+            <map-extent units="WGS84" checked hidden>
+              <map-input name="w" type="width"></map-input>
+              <map-input name="h" type="height"></map-input>
+              <map-input name="xmin" type="location" units="pcrs" axis="easting" position="top-left" min="-165.69" max="-20.54"></map-input>
+              <map-input name="ymin" type="location" units="pcrs" axis="northing" position="bottom-left" min="37.77" max="81.19"></map-input>
+              <map-input name="xmax" type="location" units="pcrs" axis="easting" position="top-right" min="-165.69" max="-20.54"></map-input>
+              <map-input name="ymax" type="location" units="pcrs" axis="northing" position="top-left" min="37.77" max="81.19"></map-input>
+              <map-link rel="image" tref="http://localhost:8080/geoserver/wms?REQUEST=GetMap&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;LAYERS=msc:current_conditions-en&amp;STYLES=&amp;CRS=MapML:WGS84&amp;BBOX={xmin},{ymin},{xmax},{ymax}&amp;WIDTH={w}&amp;HEIGHT={h}&amp;FORMAT=image/png&amp;TRANSPARENT=true"></map-link>
+            </map-extent>
+          </map-layer>
+          <map-layer label="TIGER New York (tiger-ny)" checked>
+            <map-extent units="WGS84" checked hidden>
+              <map-input name="w" type="width"></map-input>
+              <map-input name="h" type="height"></map-input>
+              <map-input name="xmin" type="location" units="pcrs" axis="easting" position="top-left" min="-74.05" max="-73.9"></map-input>
+              <map-input name="ymin" type="location" units="pcrs" axis="northing" position="bottom-left" min="40.67" max="40.89"></map-input>
+              <map-input name="xmax" type="location" units="pcrs" axis="easting" position="top-right" min="-74.05" max="-73.9"></map-input>
+              <map-input name="ymax" type="location" units="pcrs" axis="northing" position="top-left" min="40.67" max="40.89"></map-input>
+              <map-link rel="image" tref="http://localhost:8080/geoserver/wms?REQUEST=GetMap&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;LAYERS=tiger-ny&amp;STYLES=&amp;CRS=MapML:WGS84&amp;BBOX={xmin},{ymin},{xmax},{ymax}&amp;WIDTH={w}&amp;HEIGHT={h}&amp;FORMAT=image/png&amp;TRANSPARENT=true"></map-link>
+            </map-extent>
+          </map-layer>
+          <map-layer label="Tasmania (tasmania)" checked>
+            <map-extent units="WGS84" checked hidden>
+              <map-input name="w" type="width"></map-input>
+              <map-input name="h" type="height"></map-input>
+              <map-input name="xmin" type="location" units="pcrs" axis="easting" position="top-left" min="143.83" max="148.48"></map-input>
+              <map-input name="ymin" type="location" units="pcrs" axis="northing" position="bottom-left" min="-43.65" max="-39.57"></map-input>
+              <map-input name="xmax" type="location" units="pcrs" axis="easting" position="top-right" min="143.83" max="148.48"></map-input>
+              <map-input name="ymax" type="location" units="pcrs" axis="northing" position="top-left" min="-43.65" max="-39.57"></map-input>
+              <map-link rel="image" tref="http://localhost:8080/geoserver/wms?REQUEST=GetMap&amp;SERVICE=WMS&amp;VERSION=1.3.0&amp;LAYERS=tasmania&amp;STYLES=&amp;CRS=MapML:WGS84&amp;BBOX={xmin},{ymin},{xmax},{ymax}&amp;WIDTH={w}&amp;HEIGHT={h}&amp;FORMAT=image/png&amp;TRANSPARENT=true"></map-link>
+            </map-extent>
+          </map-layer>
+          <map-layer label="Spearfish roads (sf:roads, WFS)" checked>
+            <map-extent units="WGS84" checked hidden>
+              <map-input name="xmin" type="location" units="pcrs" axis="easting" position="top-left" min="-103.88" max="-103.62"></map-input>
+              <map-input name="ymin" type="location" units="pcrs" axis="northing" position="bottom-left" min="44.37" max="44.51"></map-input>
+              <map-input name="xmax" type="location" units="pcrs" axis="easting" position="top-right" min="-103.88" max="-103.62"></map-input>
+              <map-input name="ymax" type="location" units="pcrs" axis="northing" position="top-left" min="44.37" max="44.51"></map-input>
+              <map-link rel="features" tref="http://localhost:8080/geoserver/sf/ows?SERVICE=WFS&amp;VERSION=2.0.0&amp;REQUEST=GetFeature&amp;TYPENAMES=sf:roads&amp;OUTPUTFORMAT=MAPML&amp;SRSNAME=MapML:WGS84&amp;BBOX={xmin},{ymin},{xmax},{ymax},MapML:WGS84"></map-link>
+            </map-extent>
+          </map-layer>
+        </mapml-viewer>
+        <!-- /code -->
+      </div>
+    </main>
+  </body>
+</html>

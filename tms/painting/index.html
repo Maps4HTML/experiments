@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Non-geographic image map</title>
+    <script src="../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../index.html">Experiments</a></p>
+      <h1>Non-geographic image map</h1>
+      <p class="lede">
+        Henri Rousseau's <cite>The Banks of the Bièvre near Bicêtre</cite>, cut into
+        <a href="https://wiki.osgeo.org/wiki/Tile_Map_Service_Specification">TMS</a> tiles and
+        treated as a map. Nothing in it is on the Earth: WGS84 is being used as a flat
+        coordinate system for a canvas, which is what makes the figures in the painting
+        addressable. Each figure is a <code>&lt;map-feature&gt;</code> whose geometry is
+        wrapped in a <code>&lt;map-a&gt;</code>, so the feature <em>is</em> a link — link-blue
+        by default, focusable, announced as a link — and the girl on the path is two features,
+        one for the zooms where she is a shape and another for the zooms where she is a person.
+      </p>
+      <p class="experiment-feature-tags" data-tags="tms non-geo wgs84 map-a map-feature keyboard-access rendering-order progressive-enhancement graceful-degradation">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+    </header>
+
+    <main class="experiment-body">
+      <table class="variant-matrix">
+        <caption class="visually-hidden">Content type by root element</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col"><code>&lt;mapml-viewer&gt;</code></th>
+            <th scope="col"><code>&lt;map is="web-map"&gt;</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Inline</th>
+            <td><a href="inline/">All three implementations</a></td>
+            <td><a href="inline/web-map.html">All three implementations</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Remote</th>
+            <td><a href="remote/">All three implementations</a></td>
+            <td><a href="remote/web-map.html">All three implementations</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The remote variant splits the work the way a collection would publish it: the tiled
+        artwork is one document, the figures identified in it are another, and the page only
+        names them. It is also where the <code>tms</code> attribute has to be spelled
+        <code>tms="tms"</code>, because remote MapML is parsed as XML.
+      </p>
+      <p>
+        All three implementations draw every cell. MapML-MapLibre registers
+        <code>WGS84</code> with MapLibre as a projection of its own rather than assuming Web
+        Mercator, which is what a map of something that is not the Earth needs: a renderer
+        that accepts the coordinate system it is given.
+      </p>
+      <p>
+        What the four cells are for, between them:
+      </p>
+      <ul>
+        <li>
+          <strong>TMS tiles</strong> — <code>&lt;map-link tms rel="tile"&gt;</code>, one
+          attribute that counts tile rows from the bottom instead of the top.
+        </li>
+        <li>
+          <strong>A whole feature as a link</strong> —
+          <code>&lt;map-geometry&gt;&lt;map-a href="…"&gt;…&lt;/map-a&gt;&lt;/map-geometry&gt;</code>,
+          including <code>href="#zoom,longitude,latitude"</code>, which navigates within the
+          map it is in rather than leaving the page.
+        </li>
+        <li>
+          <strong>Different representations at different scales</strong> — two features for
+          the same girl, each with its own zoom range, only ever one of them drawn, hit-tested
+          or focusable.
+        </li>
+        <li>
+          <strong>Declarative scaling past the last tile</strong> —
+          <code>&lt;map-meta name="zoom" content="min=0,max=7"&gt;</code> over a tile set that
+          stops at 4: a responsive image the layer decides about, not the page.
+        </li>
+        <li>
+          <strong>An image map to fall back to</strong> — the
+          <code>&lt;map is="web-map"&gt;</code> cells name an <code>&lt;img usemap&gt;</code>,
+          the map's starting view of the painting with an <code>&lt;area&gt;</code> per
+          figure drawn there. Where the <code>&lt;map&gt;</code> never becomes a map (as
+          in Safari) or nothing runs, that image map is the page. <code>fallback/build.py</code> makes it from the tiles and the figures.
+        </li>
+      </ul>
+      <p>
+        Related: <a href="../../progressive-enhancement/">Progressive enhancement</a> does the
+        same over a geographic map, where its <code>&lt;area&gt;</code>s also become shapes on
+        the map.
+      </p>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Non-geographic image map, remote, &lt;map is="web-map"&gt; — MapML.js (Leaflet)</title>
+    <script src="../../../../templates/experiment.js" data-impl="leaflet"></script>
+    <!-- The image map after the <map> is its fallback: what is left where
+         the <map> never becomes a web-map (a browser without customized
+         built-ins, such as Safari) or where nothing runs (no scripting).
+         These styles are inline because experiment.js, which loads the
+         site's, may not run. -->
+    <style>
+      /* The MapML in the <map>: a web-map hides it itself, a plain <map>
+         leaves that to the page. */
+      [is="web-map"] > :not(area):not(.mapml-web-map) {
+        display: none;
+      }
+      /* The image map waits for the <map> to upgrade, which hides it for
+         good. A browser that never customizes <map> has it :defined from the
+         start, so shows the image map. */
+      [is="web-map"]:not(:defined) + img[usemap] {
+        display: none;
+      }
+      /* Its areas are in its pixels: it keeps its size and scrolls. */
+      body:not(:has(.mapml-web-map)) .example-map {
+        overflow: auto;
+      }
+    </style>
+    <noscript>
+      <style>
+        /* Without scripting the <map> never upgrades. */
+        [is="web-map"]:not(:defined) + img[usemap] {
+          display: inline;
+        }
+      </style>
+    </noscript>
+  </head>
+  <body class="full-page">
+    <main class="example">
+      <h1 class="visually-hidden">A painting as a non-geographic map, from remote MapML in a web-map element, rendered by MapML.js</h1>
+      <div class="example-map">
+        <!-- code -->
+        <map is="web-map" name="painting" projection="WGS84" zoom="2" lon="-125" lat="-47.8125" controls controlslist="noscale static" static>
+          <map-caption>The Banks of the Bièvre near Bicêtre, by Henri Rousseau, as a map</map-caption>
+          <map-layer src="painting.mapml" checked></map-layer>
+          <map-layer src="people.mapml" checked></map-layer>
+          <!-- areas -->
+          <area shape="poly" coords="122,364,117,371,100,399,109,417,117,425,145,422,127,364,122,364" href="../../fallback/girl2.jpg" alt="Girl - zoom=2">
+          <area shape="poly" coords="116,371,116,322,101,322,101,371,116,371" href="../../fallback/boy.jpg" alt="Boy">
+          <area shape="poly" coords="114,259,138,260,142,303,112,302,114,259" href="../../fallback/couple.jpg" alt="Parents">
+          <!-- /areas -->
+        </map>
+        <img usemap="#painting" src="../../fallback/painting.jpg" width="640" height="480" alt="Henri Rousseau, The Banks of the Bièvre near Bicêtre (detail): a family walking along a path under the trees">
+        <!-- /code -->
+      </div>
+    </main>
+  </body>
+</html>

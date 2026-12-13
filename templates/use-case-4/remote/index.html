@@ -1,0 +1,84 @@
+<!doctype html>
+<!--
+  TEMPLATE: the REMOTE content type of a four-implementation use case — the
+  same four framed maps, but each layer is a <map-layer src> pointing at a
+  MapML document that is fetched and parsed as XHTML. The fourth frame,
+  stencil/, is the Government of Canada Design System's <gcds-ext-map>.
+
+  Keep the .mapml documents beside the page that uses them (one set per
+  implementation, the same in every implementation folder unless the markup
+  really has to differ), and shared assets in ../styles/.
+
+  .examples-four lays the frames out four, two or one across (see
+  templates/experiment.css), so they never wrap three over one.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Use case — remote MapML</title>
+    <script src="../../experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../../index.html">Experiments</a></p>
+      <h1>Use case, from remote MapML</h1>
+      <p class="lede">
+        What the reader should look for in the maps below, and what is specific to
+        fetching this content as MapML documents, which are parsed as XHTML.
+      </p>
+      <p>Each implementation folder has the same MapML documents.</p>
+      <nav class="experiment-nav" aria-labelledby="content-type-label">
+        <span class="experiment-nav-label" id="content-type-label">Content type</span>
+        <a href="../inline/">Inline</a>
+        <a href="./" aria-current="page">Remote</a>
+      </nav>
+    </header>
+
+    <main class="examples examples-four">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="leaflet/" title="The use case from remote MapML, rendered by MapML.js" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>What is worth noticing in this implementation.</p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="maplibre/" title="The use case from remote MapML, rendered by MapML-MapLibre" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>What is worth noticing in this implementation.</p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="ol/" title="The use case from remote MapML, rendered by MapML-OpenLayers" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>What is worth noticing in this implementation.</p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>Stencil.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="stencil/" title="The use case from remote MapML, rendered by gcds-ext-map" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>What is worth noticing in this implementation.</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="experiment-footer">
+      <p>Notes, references or links to related experiments go here.</p>
+    </footer>
+  </body>
+</html>

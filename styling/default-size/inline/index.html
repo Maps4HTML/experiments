@@ -1,0 +1,76 @@
+<!doctype html>
+<!--
+  TEMPLATE: the INLINE content type of a use case — three framed maps, one per
+  implementation, each declaring its MapML inline in the HTML page.
+
+  Each .example is: a heading, .example-map (holding the <iframe>), then
+  .example-description. experiment.js inserts the View code / Copy code toolbar
+  and the code panel between them; the code it shows is the framed page's own
+  source, between its <!- - code - -> markers.
+
+  The grid fits as many columns as can be at least --example-min wide and
+  otherwise stacks the frames down the page.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Use case — inline MapML</title>
+    <script src="../../../templates/experiment.js"></script>
+  </head>
+  <body class="default-size">
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../../index.html">Experiments</a></p>
+      <h1>Map default size</h1>
+      <p class="lede">
+        No width or height is specified for the maps by any means (CSS, HTML attributes, or JavaScript); they rely on the default size, 300px x 150px.
+      </p>
+      <nav class="experiment-nav" aria-labelledby="content-type-label">
+        <span class="experiment-nav-label" id="content-type-label">Content type</span>
+        <a href="./" aria-current="page">Inline</a>
+        <a href="../remote/">Remote</a>
+      </nav>
+      <nav class="experiment-nav" aria-labelledby="root-element-label">
+        <span class="experiment-nav-label" id="root-element-label">Root element</span>
+        <a href="./" aria-current="page">&lt;mapml-viewer&gt;</a>
+        <a href="web-map.html">&lt;map is="web-map"&gt;</a>
+      </nav>
+    </header>
+
+    <main class="examples" style="--example-min: 24rem">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="leaflet/" title="The use case rendered by MapML.js" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p></p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="maplibre/" title="The use case rendered by MapML-MapLibre" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p></p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="ol/" title="The use case rendered by MapML-OpenLayers" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p></p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="experiment-footer">
+      <p><!-- Notes, references or links to related experiments go here. --></p>
+    </footer>
+  </body>
+</html>
