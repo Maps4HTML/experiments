@@ -23,23 +23,22 @@ one library, copy
 [templates/full-page/index.html](templates/full-page/index.html) instead.
 
 1. **Build the libraries into `dist/`.** Pages load them from there, through
-   [templates/experiment.js](templates/experiment.js). From each sibling
-   checkout:
+   [templates/experiment.js](templates/experiment.js). `dist/` is laid out as
+   a MapML.js release's: `dist/mapml-leaflet/`, `dist/mapml-openlayers/` and
+   `dist/mapml-maplibre/`, each with its `mapml.js`, and
+   `dist/mapml-loader.js`. The MapML.js repository, checked out beside this
+   one, builds and copies them all:
 
    ```sh
-   (cd ../mapml.js && npx grunt experiments)        # dist/MapML-Leaflet/
-   (cd ../MapML-MapLibre && npm run experiments)    # dist/MapML-MapLibre/
-   (cd ../MapML-OpenLayers && npm run experiments)  # dist/MapML-OpenLayers/
+   (cd ../mapml.js && npm run experiments)              # build, then copy
+   (cd ../mapml.js && npm run experiments -- ol)        # one of them
+   (cd ../mapml.js && npm run experiments:copy)         # copy existing builds
    ```
 
-   A four-implementation experiment also needs the GC Design System map
-   component, `<gcds-ext-map>`. Build it and copy its browser distribution,
-   without its tests:
-
-   ```sh
-   (cd ../gcds-ext-map && npm run build)
-   rsync -a --delete --exclude test ../gcds-ext-map/dist/gcds-ext-map/ dist/gcds-ext-map/dist/gcds-ext-map/
-   ```
+   That also builds the GC Design System map component, `<gcds-ext-map>`
+   (needed by four-implementation experiments), in a `gcds-ext-map` checkout
+   beside them, and copies it to `dist/gcds-ext-map/`; name the others
+   (`npm run experiments -- leaflet ol maplibre`) to leave it out.
 
    Then serve the site with `npm start`, which runs Vite on
    http://localhost:8080/. Use this server, not a plain static one: it serves

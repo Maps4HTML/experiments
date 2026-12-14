@@ -1,7 +1,8 @@
 /dist/*
-!/dist/MapML-Leaflet/
-!/dist/MapML-MapLibre/
-!/dist/MapML-OpenLayers/
+!/dist/mapml-leaflet/
+!/dist/mapml-maplibre/
+!/dist/mapml-openlayers/
+!/dist/mapml-loader.js
 !/dist/gcds-ext-map/
 
 # vite dev server artifacts (`npx vite` puts its cache here when there's no node_modules)

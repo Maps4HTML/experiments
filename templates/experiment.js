@@ -35,15 +35,15 @@
   const LIBRARIES = {
     leaflet: {
       label: 'MapML.js (Leaflet)',
-      src: 'dist/MapML-Leaflet/dist/mapml.js'
+      src: 'dist/mapml-leaflet/mapml.js'
     },
     openlayers: {
       label: 'MapML-OpenLayers',
-      src: 'dist/MapML-OpenLayers/dist/mapml-ol.js'
+      src: 'dist/mapml-openlayers/mapml.js'
     },
     maplibre: {
       label: 'MapML-MapLibre',
-      src: 'dist/MapML-MapLibre/dist/mapml-maplibre.js'
+      src: 'dist/mapml-maplibre/mapml.js'
     },
     // Defines <gcds-ext-map>; templates/gcds-ext-map.js also defines
     // <mapml-viewer> as a subclass of it, so pages that author <mapml-viewer>
