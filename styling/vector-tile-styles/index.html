@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Vector tile styles</title>
+    <script src="../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../index.html">Experiments</a></p>
+      <h1>Vector tile styles</h1>
+      <p class="lede">
+        One set of vector tiles, the Canada Base Map – Transportation (CBMT), and one style for
+        them, the tile service's own MapLibre style document, drawn by MapML.js, MapML-MapLibre and
+        MapML-OpenLayers. Each implementation links the style in the format its renderer reads,
+        and a <code>media="(prefers-lang: fr)"</code> stylesheet gives French readers French labels.
+      </p>
+      <p class="experiment-feature-tags" data-tags="mvt pbf locale media-queries content-negotiation">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+    </header>
+
+    <main class="experiment-body">
+      <table class="variant-matrix">
+        <caption class="visually-hidden">Content type</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col"><code>&lt;mapml-viewer&gt;</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Inline</th>
+            <td><a href="inline/">All three implementations</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Remote</th>
+            <td><a href="remote/">All three implementations</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        MapML-MapLibre and MapML-OpenLayers link the style document itself
+        (<code>type="application/vnd.maplibre-style+json"</code>). MapML.js links
+        <code>type="application/pmtiles+stylesheet"</code> modules generated from the same
+        document by <code>styles/build.mjs</code>. Vector tiles are drawn in OSMTILE only, so
+        the experiment has no other projection.
+      </p>
+      <p>
+        Both languages' stylesheets are in each layer: the French one carries
+        <code>media="(prefers-lang: fr)"</code>, and the English one, after it, carries no
+        <code>media</code>. A vector tile link uses the first enabled stylesheet in document
+        order, so English is the fallback for every language but French.
+      </p>
+      <p>
+        See the <a href="README.md">notes on this experiment</a> for how the MapML.js stylesheet is
+        made, and for the findings waiting to be raised as issues.
+      </p>
+    </main>
+  </body>
+</html>

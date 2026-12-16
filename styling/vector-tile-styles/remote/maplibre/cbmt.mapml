@@ -1,0 +1,16 @@
+<mapml- xmlns="http://www.w3.org/1999/xhtml">
+  <map-head>
+    <map-title>Canada Base Map – Transportation</map-title>
+    <map-link rel="license" href="https://open.canada.ca/en/open-government-licence-canada" title="Open Government Licence – Canada"></map-link>
+    <map-link media="(prefers-lang: fr)" rel="stylesheet" type="application/vnd.maplibre-style+json" href="../../styles/root-fr.json"></map-link>
+    <map-link rel="stylesheet" type="application/vnd.maplibre-style+json" href="../../styles/root-en.json"></map-link>
+  </map-head>
+  <map-body>
+    <map-extent units="OSMTILE" checked="checked" hidden="hidden">
+      <map-input name="zed" type="zoom" min="0" max="18"></map-input>
+      <map-input name="ex" type="location" axis="column" units="tilematrix"></map-input>
+      <map-input name="why" type="location" axis="row" units="tilematrix"></map-input>
+      <map-link rel="tile" type="application/vnd.mapbox-vector-tile" tref="https://tiles.arcgis.com/tiles/HsjBaDykC1mjhXz9/arcgis/rest/services/CBMT_CBCT_3857_V_OSM/VectorTileServer/tile/{zed}/{why}/{ex}.pbf"></map-link>
+    </map-extent>
+  </map-body>
+</mapml->

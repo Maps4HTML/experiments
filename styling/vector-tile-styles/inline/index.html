@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Vector tile styles — inline MapML</title>
+    <script src="../../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../../index.html">Experiments</a></p>
+      <h1>Vector tile styles, declared inline</h1>
+      <p class="lede">
+        The same vector tiles, Natural Resources Canada's Canada Base Map – Transportation
+        (CBMT), drawn by three renderers from one style: the tile service's own MapLibre style
+        document. MapML-MapLibre and MapML-OpenLayers read the document; MapML.js reads a
+        pmtiles stylesheet module generated from it. Zoom in and compare the roads, shields,
+        icons, patterns and labels. The labels are in French when your browser prefers French
+        (<code>media="(prefers-lang: fr)"</code> on the French stylesheet), and in English
+        otherwise.
+      </p>
+      <p class="experiment-feature-tags" data-tags="mvt pbf locale media-queries content-negotiation">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+      <nav class="experiment-nav" aria-labelledby="content-type-label">
+        <span class="experiment-nav-label" id="content-type-label">Content type</span>
+        <a href="./" aria-current="page">Inline</a>
+        <a href="../remote/">Remote</a>
+      </nav>
+      <p class="experiment-tags">
+        <span class="experiment-nav-label">Variants</span>
+        <span class="experiment-tag">&lt;mapml-viewer&gt; only</span>
+      </p>
+    </header>
+
+    <main class="examples" style="--example-min: 24rem">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="leaflet/" title="The Canada Base Map vector tiles rendered by MapML.js" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            protomaps-leaflet can't read a MapLibre style, so its stylesheet,
+            <code>type="application/pmtiles+stylesheet"</code>, is an ES module of paint and
+            label rules keyed by the tile link's <code>tref</code>. This one is generated from the
+            service's style, layer for layer. The labels are drawn in CSS fonts, not the style's
+            glyphs, and placed by protomaps' label index rather than MapLibre's collision rules.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="maplibre/" title="The Canada Base Map vector tiles rendered by MapML-MapLibre" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            The style document, <code>type="application/vnd.maplibre-style+json"</code>, is what
+            MapLibre itself draws, sprite and glyph fonts included, so this is the map as the
+            service's author designed it. It asks for 512px tiles a zoom lower than the other two,
+            so at the same zoom it draws one level less detail.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="ol/" title="The Canada Base Map vector tiles rendered by MapML-OpenLayers" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            The same style document, compiled into an OpenLayers style function by
+            ol-mapbox-style. Like MapML.js it asks for the tile matrix's own 256px tiles and
+            evaluates the style at their zoom. Its labels are in CSS fonts too.
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="experiment-footer">
+      <h2>What differs, and why</h2>
+      <p>
+        At a given zoom, MapML.js and MapML-OpenLayers show a little more than MapML-MapLibre (more
+        roads, places and icons) because they draw the tile level one deeper. The style's
+        layers are enabled per tile level, so each renderer has to evaluate the style at the
+        level it draws. Otherwise whole layers go missing. The
+        <a href="../README.md">notes on this experiment</a> explain the zoom question, what the
+        generated MapML.js stylesheet translates and what it doesn't, and what is waiting to be
+        raised as issues.
+      </p>
+      <p>
+        The styles are the ones the <a href="../../../globe/">globe experiment</a> uses, copied
+        into this experiment's <code>styles/</code> folder.
+      </p>
+      <p>
+        Each map starts <code>static</code>, so scrolling past it does not zoom it. The lock
+        button, <code>controlslist="static"</code>, releases it for panning and zooming.
+      </p>
+    </footer>
+  </body>
+</html>
