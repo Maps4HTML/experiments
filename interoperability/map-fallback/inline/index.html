@@ -1,0 +1,73 @@
+<!doctype html>
+<!--
+  The INLINE content type of the use case: three framed maps, one per
+  implementation, each a <map is="web-map"> holding a <mapml-viewer> as its
+  JavaScript fallback, with the MapML declared inline.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>JS-based map fallback — inline MapML</title>
+    <script src="../../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../../index.html">Experiments</a> / <a href="../">JS-based map fallback</a></p>
+      <h1>JS-based map fallback, declared inline</h1>
+      <p class="lede">
+        Each map is a <code>&lt;map is="web-map"&gt;</code>, standing in for a future native map
+        viewer element, with a <code>&lt;mapml-viewer&gt;</code> inside it as its JavaScript
+        fallback. Where the <code>&lt;map&gt;</code> becomes a viewer (Chromium and Firefox), it
+        draws the map and the fallback should stay out of the way. Where it doesn't (Safari and
+        every browser on iOS, which don't support customized built-in elements), the
+        <code>&lt;map&gt;</code> is a plain image map and the <code>&lt;mapml-viewer&gt;</code>
+        draws the map instead. Either way, you should see one world map.
+      </p>
+      <p class="experiment-feature-tags" data-tags="progressive-enhancement graceful-degradation map-caption">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+      <nav class="experiment-nav" aria-labelledby="content-type-label">
+        <span class="experiment-nav-label" id="content-type-label">Content type</span>
+        <a href="./" aria-current="page">Inline</a>
+        <a href="../remote/">Remote</a>
+      </nav>
+    </header>
+
+    <main class="examples" style="--example-min: 24rem">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="leaflet/" title="A map with a JavaScript fallback, rendered by MapML.js" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>The reference. Where the <code>&lt;map&gt;</code> is the viewer, the fallback builds no map, and the <code>&lt;map&gt;</code>'s <code>layers</code> are its own. Before, the fallback drew a second, hidden map, <code>layers</code> counted its layer too, and each of its <code>&lt;map-input&gt;</code>s logged a timeout after 10 seconds.</p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="maplibre/" title="A map with a JavaScript fallback, rendered by MapML-MapLibre" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>As in MapML.js, the fallback stays inert where the <code>&lt;map&gt;</code> is the viewer. Before, it drew a second, hidden map, which fetched tiles of its own and had its own layer control.</p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="ol/" title="A map with a JavaScript fallback, rendered by MapML-OpenLayers" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>As in MapML.js, the fallback stays inert where the <code>&lt;map&gt;</code> is the viewer. Before, the <code>&lt;map&gt;</code>'s layer control listed the fallback's layer as well as its own: its <code>layers</code> took every <code>&lt;map-layer&gt;</code> in it, the fallback's included.</p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="experiment-footer">
+      <p>The layer markup is written twice, once for the <code>&lt;map&gt;</code> and once for its fallback, as a <code>&lt;video&gt;</code>'s fallback content repeats what the video says. Each <code>&lt;map-caption&gt;</code> names its own map, and every running viewer hides <code>&lt;map-caption&gt;</code> elements, so in Safari the <code>&lt;map&gt;</code>'s caption isn't shown as text above the fallback. See <a href="../README.md">the notes</a> for what the implementations had to change.</p>
+    </footer>
+  </body>
+</html>

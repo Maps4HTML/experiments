@@ -1,0 +1,47 @@
+<!doctype html>
+<!--
+  One frame of the inline comparison. The <map is="web-map"> stands in for a
+  future, native map viewer element; the <mapml-viewer> inside it is its
+  JavaScript fallback, which only runs where the <map> doesn't become a viewer.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>JS-based map fallback, inline — MapML-OpenLayers</title>
+    <script src="../../../../templates/experiment.js" data-impl="openlayers"></script>
+  </head>
+  <body class="full-page">
+    <main class="example">
+      <h1 class="visually-hidden">A map with a JavaScript fallback, declared inline, rendered by MapML-OpenLayers</h1>
+      <div class="example-map">
+        <!-- code -->
+        <map is="web-map" projection="OSMTILE" zoom="2" lat="0" lon="0" controls>
+          <map-caption>The world, from OpenStreetMap, in a map element.</map-caption>
+          <map-layer label="OpenStreetMap" checked>
+            <map-link rel="license" title="© OpenStreetMap contributors CC BY-SA" href="https://www.openstreetmap.org/copyright"></map-link>
+            <map-extent units="OSMTILE" checked>
+              <map-input name="z" type="zoom" value="18" min="0" max="18"></map-input>
+              <map-input name="x" type="location" units="tilematrix" axis="column" min="0" max="262144"></map-input>
+              <map-input name="y" type="location" units="tilematrix" axis="row" min="0" max="262144"></map-input>
+              <map-link rel="tile" tref="https://tile.openstreetmap.org/{z}/{x}/{y}.png"></map-link>
+            </map-extent>
+          </map-layer>
+          <mapml-viewer projection="OSMTILE" zoom="2" lat="0" lon="0" controls>
+            <map-caption>The world, from OpenStreetMap, in the JavaScript fallback.</map-caption>
+            <map-layer label="OpenStreetMap" checked>
+              <map-link rel="license" title="© OpenStreetMap contributors CC BY-SA" href="https://www.openstreetmap.org/copyright"></map-link>
+              <map-extent units="OSMTILE" checked>
+                <map-input name="z" type="zoom" value="18" min="0" max="18"></map-input>
+                <map-input name="x" type="location" units="tilematrix" axis="column" min="0" max="262144"></map-input>
+                <map-input name="y" type="location" units="tilematrix" axis="row" min="0" max="262144"></map-input>
+                <map-link rel="tile" tref="https://tile.openstreetmap.org/{z}/{x}/{y}.png"></map-link>
+              </map-extent>
+            </map-layer>
+          </mapml-viewer>
+        </map>
+        <!-- /code -->
+      </div>
+    </main>
+  </body>
+</html>

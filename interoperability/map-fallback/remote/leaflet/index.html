@@ -1,0 +1,32 @@
+<!doctype html>
+<!--
+  One frame of the remote comparison. The <map is="web-map"> stands in for a
+  future, native map viewer element; the <mapml-viewer> inside it is its
+  JavaScript fallback, which only runs where the <map> doesn't become a viewer.
+  Both read the same osm.mapml beside this page.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>JS-based map fallback, remote — MapML.js (Leaflet)</title>
+    <script src="../../../../templates/experiment.js" data-impl="leaflet"></script>
+  </head>
+  <body class="full-page">
+    <main class="example">
+      <h1 class="visually-hidden">A map with a JavaScript fallback, from remote MapML, rendered by MapML.js</h1>
+      <div class="example-map">
+        <!-- code -->
+        <map is="web-map" projection="OSMTILE" zoom="2" lat="0" lon="0" controls>
+          <map-caption>The world, from OpenStreetMap, in a map element.</map-caption>
+          <map-layer src="osm.mapml" checked></map-layer>
+          <mapml-viewer projection="OSMTILE" zoom="2" lat="0" lon="0" controls>
+            <map-caption>The world, from OpenStreetMap, in the JavaScript fallback.</map-caption>
+            <map-layer src="osm.mapml" checked></map-layer>
+          </mapml-viewer>
+        </map>
+        <!-- /code -->
+      </div>
+    </main>
+  </body>
+</html>

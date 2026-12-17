@@ -1,0 +1,56 @@
+<!doctype html>
+<!--
+  Landing page of the use case: the variants by content type. There is no root
+  element axis: the root element, a <map is="web-map"> holding a <mapml-viewer>
+  as its fallback, is what the use case is about.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>JS-based map fallback</title>
+    <script src="../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../index.html">Experiments</a> / <a href="../">Interoperability</a></p>
+      <h1>JS-based map fallback</h1>
+      <p class="lede">
+        A <code>&lt;map is="web-map"&gt;</code> stands in for a future, native map viewer element,
+        and a <code>&lt;mapml-viewer&gt;</code> inside it is its JavaScript fallback. Browsers that
+        support customized built-in elements run the <code>&lt;map&gt;</code>; Safari, and every
+        browser on iOS, don't, and run the fallback instead. The point is not that customized
+        built-ins should be supported, but the opposite: the fallback detects whether its
+        <code>&lt;map&gt;</code> ancestor became a viewer, and only takes over when it didn't.
+      </p>
+      <p class="experiment-feature-tags" data-tags="progressive-enhancement graceful-degradation map-caption">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+    </header>
+
+    <main class="experiment-body">
+      <table class="variant-matrix">
+        <caption class="visually-hidden">Content type</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col"><code>&lt;map is="web-map"&gt;</code> with a <code>&lt;mapml-viewer&gt;</code> fallback</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Inline</th>
+            <td><a href="inline/">All three implementations</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Remote</th>
+            <td><a href="remote/">All three implementations</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        To see both sides, open the comparison in Chrome or Firefox, then in Safari.
+      </p>
+    </main>
+  </body>
+</html>
