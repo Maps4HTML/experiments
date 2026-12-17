@@ -13,8 +13,9 @@
 // Everything is drawn 3 times larger, the page and the Web Inspector alike
 // (set WEBKIT_SCALE, a whole number, for another factor).
 //
-// Playwright's WebKit doesn't open a native file dialog for <input
-// type="file">, so the script shows zenity's (sudo apt install zenity).
+// Playwright's WebKit for Linux doesn't open a native file dialog for <input
+// type="file">, so there the script shows zenity's (sudo apt install zenity).
+// Elsewhere, handling the file chooser would stop WebKit opening its own.
 import { execFile } from 'node:child_process';
 import { webkit } from 'playwright';
 
@@ -63,7 +64,7 @@ const context = await browser.newContext({ viewport: null });
 // the last of them.
 context.on('page', (page) => {
   page.on('close', closeIfNoPages);
-  page.on('filechooser', chooseFiles);
+  if (process.platform === 'linux') page.on('filechooser', chooseFiles);
 });
 function closeIfNoPages() {
   if (context.pages().length === 0) browser.close();

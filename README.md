@@ -128,8 +128,8 @@ one library, copy
     library, add `?impl=leaflet|maplibre|openlayers` to its URL. To see what
     Safari and iOS get, where `<map is="web-map">` never upgrades, open a page
     in Playwright's WebKit with `npm run webkit -- <path>` (the index without
-    a path). Its file dialogs are zenity's (`sudo apt install zenity`), as
-    Playwright's WebKit has none of its own.
+    a path). On Linux, its file dialogs are zenity's (`sudo apt install
+    zenity`), as Playwright's WebKit for Linux has none of its own.
 
 11. **Record findings.** If building the comparison turns up a defect or a
     design question, write it in a `README.md` in the use case folder, ending
