@@ -83,7 +83,15 @@ one library, copy
      `<h1>` differ. Check with
      `diff inline/leaflet/index.html inline/ol/index.html`.
    - Each frame's `web-map.html` has the same layer markup inside
-     `<map is="web-map">`.
+     `<map is="web-map">`, and again inside the `<mapml-viewer>` nested in
+     it: the `<map>` stands in for a future, native map viewer element, and
+     the `<mapml-viewer>` is its JavaScript fallback, which runs only where
+     the `<map>` doesn't become a viewer (Safari, and every browser on iOS).
+     Give the fallback the `<map>`'s attributes, except `is` and `name`, and
+     its `<map-caption>`. A script that uses the map should use whichever of
+     the two became a viewer: wait for `mapml-viewer` to be defined (after
+     `web-map`), then take the `<map>` if it has `whenReady`, else its
+     `<mapml-viewer>`.
    - Remote variant: put the layer content in `.mapml` documents beside each
      frame (one set per implementation folder, identical unless the markup
      really has to differ). Frames reference them with

@@ -67,8 +67,12 @@
 
     <footer class="experiment-footer">
       <p>
-        <code>is=</code> is a customized built-in element, which Safari does not support; in
-        WebKit these frames fall back to the element's child content rather than a map.
+        The <code>&lt;map&gt;</code> stands in for a future, native map viewer element, and
+        holds a <code>&lt;mapml-viewer&gt;</code> as its JavaScript fallback, as in the
+        <a href="../../../interoperability/map-fallback/">"native" <code>&lt;map&gt;</code> fallback</a>
+        experiment. <code>is=</code> is a customized built-in element, which Safari, and every
+        browser on iOS, does not support: there, the <code>&lt;mapml-viewer&gt;</code> is the
+        map. Elsewhere, it stays inert.
       </p>
     </footer>
   </body>
