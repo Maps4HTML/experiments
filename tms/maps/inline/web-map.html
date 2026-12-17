@@ -54,7 +54,8 @@
           <p>
             The same <code>tms</code> tile scheme on the source, and the same 404s for tiles
             outside the service's coverage. In WebKit the customized built-in never
-            upgrades, in this column as in the other two.
+            upgrades, in this column as in the other two, and the
+            <code>&lt;mapml-viewer&gt;</code> fallback inside it is the map.
           </p>
         </div>
       </article>
@@ -79,6 +80,14 @@
         Related: <a href="../../painting/inline/web-map.html">Non-geographic image map</a> puts
         a TMS painting in a <code>&lt;map&gt;</code>, which is closer to what that element has
         always been for.
+      </p>
+      <p>
+        The <code>&lt;map&gt;</code> stands in for a future, native map viewer element, and
+        holds a <code>&lt;mapml-viewer&gt;</code> as its JavaScript fallback, as in the
+        <a href="../../../interoperability/map-fallback/">"native" <code>&lt;map&gt;</code> fallback</a>
+        experiment. <code>is=</code> is a customized built-in element, which Safari, and every
+        browser on iOS, does not support: there, the <code>&lt;mapml-viewer&gt;</code> is the
+        map. Elsewhere, it stays inert.
       </p>
     </footer>
   </body>

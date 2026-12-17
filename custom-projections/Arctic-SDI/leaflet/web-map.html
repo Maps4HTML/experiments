@@ -14,6 +14,10 @@
         <map is="web-map" projection="EPSG3573" zoom="0" lat="90" lon="-100" controls controlslist="static" static>
           <map-caption>The Arctic, as each of the nations around it publishes it</map-caption>
           <map-layer src="../canada/links.mapml" checked></map-layer>
+          <mapml-viewer projection="EPSG3573" zoom="0" lat="90" lon="-100" controls controlslist="static" static>
+            <map-caption>The Arctic, as each of the nations around it publishes it</map-caption>
+            <map-layer src="../canada/links.mapml" checked></map-layer>
+          </mapml-viewer>
         </map>
         <script>
           // Six ways of looking straight down on the pole, each turned to face a
@@ -30,8 +34,17 @@
             { name: 'EPSG3576', meridian: 90 }
           ];
 
+          // The map is whichever becomes a viewer: the <map>, or, where customized
+          // built-ins aren't supported (Safari, iOS), its <mapml-viewer> fallback.
+          // Each is set up as it's defined, before its layers start.
+          const webMap = document.querySelector('map[is="web-map"]');
           customElements.whenDefined('web-map').then(() => {
-            const map = document.querySelector('map[is="web-map"]');
+            if ('whenReady' in webMap) setUpMap(webMap);
+          });
+          customElements.whenDefined('mapml-viewer').then(() => {
+            if (!('whenReady' in webMap)) setUpMap(webMap.querySelector('mapml-viewer'));
+          });
+          function setUpMap(map) {
             for (const { name, meridian, bounds } of ARCTIC) {
               map.defineCustomProjection(`{
                 "projection": "${name}",
@@ -43,7 +56,7 @@
               }`);
             }
             map.projection = 'EPSG3573';
-          });
+          }
         </script>
         <!-- /code -->
       </div>

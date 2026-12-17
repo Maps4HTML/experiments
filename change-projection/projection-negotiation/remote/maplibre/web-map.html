@@ -3,6 +3,9 @@
   One frame of the remote comparison, hosted by <map is="web-map" static controlslist="static"> instead of
   <mapml-viewer static controlslist="static">. The same documents as index.html beside it — only the root
   element differs.
+  The <mapml-viewer> inside the <map> is its JavaScript
+  fallback, the map of index.html beside it, which only runs where the <map>
+  doesn't become a viewer (Safari, and every browser on iOS).
 -->
 <html lang="en">
   <head>
@@ -64,6 +67,10 @@
           <map is="web-map" static controlslist="static" projection="OSMTILE" zoom="4" lat="60" lon="-90" controls>
             <map-caption>Canada in Web Mercator</map-caption>
             <map-layer src="../basemap-osmtile.mapml" checked></map-layer>
+            <mapml-viewer static controlslist="static" projection="OSMTILE" zoom="4" lat="60" lon="-90" controls>
+              <map-caption>Canada in Web Mercator</map-caption>
+              <map-layer src="../basemap-osmtile.mapml" checked></map-layer>
+            </mapml-viewer>
           </map>
         </figure>
         <figure class="map-pane">
@@ -71,6 +78,10 @@
           <map is="web-map" static controlslist="static" projection="CBMTILE" zoom="4" lat="60" lon="-90" controls>
             <map-caption>Canada in Lambert Conformal Conic</map-caption>
             <map-layer src="../basemap-cbmtile.mapml" checked></map-layer>
+            <mapml-viewer static controlslist="static" projection="CBMTILE" zoom="4" lat="60" lon="-90" controls>
+              <map-caption>Canada in Lambert Conformal Conic</map-caption>
+              <map-layer src="../basemap-cbmtile.mapml" checked></map-layer>
+            </mapml-viewer>
           </map>
         </figure>
       </div>
@@ -107,7 +118,11 @@
               attributeFilter: ['src', 'disabled']
             });
 
-            pane.querySelector('map[is="web-map"]').appendChild(layer);
+            // The map is whichever became a viewer: the <map>, or, where customized
+            // built-ins aren't supported (Safari, iOS), its <mapml-viewer> fallback.
+            const webMap = pane.querySelector('map[is="web-map"]');
+            const map = 'whenReady' in webMap ? webMap : webMap.querySelector('mapml-viewer');
+            map.appendChild(layer);
             show();
           });
         });

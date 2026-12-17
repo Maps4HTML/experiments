@@ -15,13 +15,27 @@
           <map-caption>British Columbia, in the province's own equal-area projection</map-caption>
           <map-layer src="bc.mapml" checked></map-layer>
           <map-layer src="bcgs.mapml" checked></map-layer>
+          <mapml-viewer projection="BCTILE" zoom="1" lat="54.72404" lon="-123.46804" controls controlslist="search static" static>
+            <map-caption>British Columbia, in the province's own equal-area projection</map-caption>
+            <map-layer src="bc.mapml" checked></map-layer>
+            <map-layer src="bcgs.mapml" checked></map-layer>
+          </mapml-viewer>
         </map>
         <script>
           // There is no markup for describing a projection, so the page hands the
           // description over instead. defineCustomProjection() stands in for the
           // browser API that would accept it.
+          // The map is whichever becomes a viewer: the <map>, or, where customized
+          // built-ins aren't supported (Safari, iOS), its <mapml-viewer> fallback.
+          // Each is set up as it's defined, before its layers start.
+          const webMap = document.querySelector('map[is="web-map"]');
           customElements.whenDefined('web-map').then(() => {
-            const map = document.querySelector('map[is="web-map"]');
+            if ('whenReady' in webMap) setUpMap(webMap);
+          });
+          customElements.whenDefined('mapml-viewer').then(() => {
+            if (!('whenReady' in webMap)) setUpMap(webMap.querySelector('mapml-viewer'));
+          });
+          function setUpMap(map) {
             map.projection = map.defineCustomProjection(`{
               "projection": "BCTILE",
               "proj4string": "+proj=aea +lat_1=50 +lat_2=58.5 +lat_0=45 +lon_0=-126 +x_0=1000000 +y_0=0 +ellps=GRS80 +datum=NAD83 +units=m +no_defs",
@@ -30,7 +44,7 @@
               "bounds": [[-219204, 93819], [2191523, 2065365]],
               "tilesize": 256
             }`);
-          });
+          }
         </script>
         <!-- /code -->
       </div>

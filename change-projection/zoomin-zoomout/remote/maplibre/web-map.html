@@ -17,6 +17,13 @@
           <map-layer label="Atlas of Canada" media="(map-projection: ATLAS_POLAR_MAP) and (4 <= map-zoom <= 5)" src="../atlas-changeProjection.mapml" checked></map-layer>
           <map-layer label="Canada Base Map" media="(map-projection: CBMTILE) and (6 <= map-zoom <= 8)" src="../cbmt-changeProjection.mapml" checked></map-layer>
           <map-layer label="Web Mercator base map" media="(map-projection: OSMTILE) and (9 <= map-zoom <= 18)" src="../osm-changeProjection.mapml" checked></map-layer>
+          <mapml-viewer projection="CBMTILE" zoom="8" lat="60" lon="-101.219978" controls>
+            <map-caption>Four maps of the same place, each drawn the way that suits how far in you are</map-caption>
+            <map-layer label="Arctic SDI" media="(map-projection: EPSG3573) and (0 <= map-zoom <= 3)" src="../asdi-changeProjection.mapml" checked></map-layer>
+            <map-layer label="Atlas of Canada" media="(map-projection: ATLAS_POLAR_MAP) and (4 <= map-zoom <= 5)" src="../atlas-changeProjection.mapml" checked></map-layer>
+            <map-layer label="Canada Base Map" media="(map-projection: CBMTILE) and (6 <= map-zoom <= 8)" src="../cbmt-changeProjection.mapml" checked></map-layer>
+            <map-layer label="Web Mercator base map" media="(map-projection: OSMTILE) and (9 <= map-zoom <= 18)" src="../osm-changeProjection.mapml" checked></map-layer>
+          </mapml-viewer>
         </map>
         <script>
           // Two of the four ways of drawing the world used here are not built in,
@@ -41,8 +48,17 @@
             }`
           ];
 
+          // The map is whichever becomes a viewer: the <map>, or, where customized
+          // built-ins aren't supported (Safari, iOS), its <mapml-viewer> fallback.
+          // Each is set up as it's defined, before its layers start.
+          const webMap = document.querySelector('map[is="web-map"]');
           customElements.whenDefined('web-map').then(() => {
-            const map = document.querySelector('map[is="web-map"]');
+            if ('whenReady' in webMap) setUpMap(webMap);
+          });
+          customElements.whenDefined('mapml-viewer').then(() => {
+            if (!('whenReady' in webMap)) setUpMap(webMap.querySelector('mapml-viewer'));
+          });
+          function setUpMap(map) {
             for (const definition of PROJECTIONS) map.defineCustomProjection(definition);
 
             // The page only chooses the projection. Which layer is drawn follows
@@ -59,7 +75,7 @@
                 map.projection = 'OSMTILE';
               }
             });
-          });
+          }
         </script>
         <!-- /code -->
       </div>

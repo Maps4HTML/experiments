@@ -55,10 +55,10 @@
         </div>
         <div class="example-description">
           <p>
-            Customized built-ins are not implemented in WebKit, so in Safari this frame stays an
-            inert <code>&lt;map&gt;</code>: no map, and no chrome to translate. Everywhere else it
-            resolves Ukrainian from its own bundle, as in the
-            <a href="./"><code>&lt;mapml-viewer&gt;</code> variant</a>.
+            Customized built-ins are not implemented in WebKit, so in Safari the <code>&lt;mapml-viewer&gt;</code> fallback inside the <code>&lt;map&gt;</code>
+            is the map, and builds its chrome as in the
+            <a href="./"><code>&lt;mapml-viewer&gt;</code> variant</a>. Everywhere else the
+            <code>&lt;map&gt;</code> resolves Ukrainian from its own bundle, as that variant does.
           </p>
         </div>
       </article>
@@ -91,6 +91,14 @@
         The <a href="../remote/web-map.html">remote variant</a> moves the layer's name out of the
         page and into the layer's own document, which is the only part of a map's text a server can
         negotiate.
+      </p>
+      <p>
+        The <code>&lt;map&gt;</code> stands in for a future, native map viewer element, and
+        holds a <code>&lt;mapml-viewer&gt;</code> as its JavaScript fallback, as in the
+        <a href="../../../interoperability/map-fallback/">"native" <code>&lt;map&gt;</code> fallback</a>
+        experiment. <code>is=</code> is a customized built-in element, which Safari, and every
+        browser on iOS, does not support: there, the <code>&lt;mapml-viewer&gt;</code> is the
+        map. Elsewhere, it stays inert.
       </p>
     </footer>
   </body>

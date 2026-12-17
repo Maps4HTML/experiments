@@ -3,6 +3,9 @@
   One frame of the GeoJSON API comparison: the markup between the code markers
   is what the framing page shows and copies. Hosted by <map is="web-map">
   instead of <mapml-viewer>; otherwise the same as index.html beside it.
+  The <mapml-viewer> inside the <map> is its JavaScript
+  fallback, the map of index.html beside it, which only runs where the <map>
+  doesn't become a viewer (Safari, and every browser on iOS).
 -->
 <html lang="en">
   <head>
@@ -30,6 +33,18 @@
               <map-link rel="tile" tref="https://server.arcgisonline.com/arcgis/rest/services/NatGeo_World_Map/MapServer/WMTS/tile/1.0.0/NatGeo_World_Map/default/default028mm/{TileMatrix}/{TileRow}/{TileCol}.jpg"></map-link>
             </map-extent>
           </map-layer>
+          <mapml-viewer projection="OSMTILE" zoom="2" lat="45" lon="-90" controls>
+            <map-caption>Population density of the United States, beside Canada's provinces and territories</map-caption>
+            <map-layer label="National Geographic World Map" checked>
+              <map-link rel="license" title="National Geographic, Esri, Garmin, HERE, UNEP-WCMC, USGS, NASA, ESA, METI, NRCAN, GEBCO, NOAA, increment P Corp." href="https://www.arcgis.com/home/item.html?id=b9b1b422198944fbbd5250b3241691b6"></map-link>
+              <map-extent units="OSMTILE" checked hidden>
+                <map-input name="TileMatrix" type="zoom" value="18" min="0" max="18"></map-input>
+                <map-input name="TileCol" type="location" units="tilematrix" axis="column" min="0" max="262144"></map-input>
+                <map-input name="TileRow" type="location" units="tilematrix" axis="row" min="0" max="262144"></map-input>
+                <map-link rel="tile" tref="https://server.arcgisonline.com/arcgis/rest/services/NatGeo_World_Map/MapServer/WMTS/tile/1.0.0/NatGeo_World_Map/default/default028mm/{TileMatrix}/{TileRow}/{TileCol}.jpg"></map-link>
+              </map-extent>
+            </map-layer>
+          </mapml-viewer>
         </map>
       </div>
       <!-- Each generated layer gets its own copy of these classes. -->
@@ -56,7 +71,7 @@
       <script src="https://leafletjs.com/examples/choropleth/us-states.js"></script>
       <script src="../canada.js"></script>
       <script>
-        const viewer = document.querySelector('map[is="web-map"]');
+        const webMap = document.querySelector('map[is="web-map"]');
 
         function densityClass(d) {
           return d > 1000 ? 'a' :
@@ -80,7 +95,16 @@
           return geometry;
         }
 
+        // The map is whichever becomes a viewer: the <map>, or, where customized
+        // built-ins aren't supported (Safari, iOS), its <mapml-viewer> fallback.
+        // Each is set up as it's defined, before its layers start.
         customElements.whenDefined('web-map').then(() => {
+          if ('whenReady' in webMap) setUpMap(webMap);
+        });
+        customElements.whenDefined('mapml-viewer').then(() => {
+          if (!('whenReady' in webMap)) setUpMap(webMap.querySelector('mapml-viewer'));
+        });
+        function setUpMap(viewer) {
           const provinces = M.geojson2mapml(provData, {
             projection: 'OSMTILE',
             label: 'Canada Provincial/Territorial Population Density',
@@ -105,7 +129,7 @@
           const provinceCount = M.mapml2geojson(provinces, { transform: false }).features.length;
           document.querySelector('output').textContent =
             `Back to GeoJSON: ${stateCount} US states and territories, ${provinceCount} Canadian provinces and territories.`;
-        });
+        }
       </script>
       <!-- /code -->
     </main>

@@ -53,8 +53,8 @@
         </div>
         <div class="example-description">
           <p>
-            Customized built-ins are not implemented in WebKit, so in Safari this frame stays an
-            inert <code>&lt;map&gt;</code> and never fetches the document at all.
+            Customized built-ins are not implemented in WebKit, so in Safari the <code>&lt;mapml-viewer&gt;</code> fallback inside the <code>&lt;map&gt;</code>
+            is the map, and fetches the document in its place.
           </p>
         </div>
       </article>
@@ -81,6 +81,14 @@
         the sub-layer's name, the opacity slider, both context menus — comes from the page's
         <code>&lt;map-options&gt;</code> table, or, in MapML-MapLibre, from its own bundled
         Ukrainian.
+      </p>
+      <p>
+        The <code>&lt;map&gt;</code> stands in for a future, native map viewer element, and
+        holds a <code>&lt;mapml-viewer&gt;</code> as its JavaScript fallback, as in the
+        <a href="../../../interoperability/map-fallback/">"native" <code>&lt;map&gt;</code> fallback</a>
+        experiment. <code>is=</code> is a customized built-in element, which Safari, and every
+        browser on iOS, does not support: there, the <code>&lt;mapml-viewer&gt;</code> is the
+        map. Elsewhere, it stays inert.
       </p>
     </footer>
   </body>

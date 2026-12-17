@@ -55,9 +55,8 @@
         </div>
         <div class="example-description">
           <p>
-            Customized built-in elements are not implemented in WebKit, so in Safari this
-            frame stays an inert <code>&lt;map&gt;</code> and the note is the only thing to
-            read. Elsewhere it is the same map as the frame beside it.
+            Customized built-in elements are not implemented in WebKit, so in Safari
+            the <code>&lt;mapml-viewer&gt;</code> fallback inside the <code>&lt;map&gt;</code> is the map. Either way, it is the same map as the frame beside it.
           </p>
         </div>
       </article>
@@ -85,6 +84,14 @@
         <a href="../../../progressive-enhancement/">Progressive enhancement / graceful
         degradation</a>. Here the point is narrower: the accessibility of the map must not
         depend on which element hosts it.
+      </p>
+      <p>
+        The <code>&lt;map&gt;</code> stands in for a future, native map viewer element, and
+        holds a <code>&lt;mapml-viewer&gt;</code> as its JavaScript fallback, as in the
+        <a href="../../../interoperability/map-fallback/">"native" <code>&lt;map&gt;</code> fallback</a>
+        experiment. <code>is=</code> is a customized built-in element, which Safari, and every
+        browser on iOS, does not support: there, the <code>&lt;mapml-viewer&gt;</code> is the
+        map. Elsewhere, it stays inert.
       </p>
     </footer>
   </body>

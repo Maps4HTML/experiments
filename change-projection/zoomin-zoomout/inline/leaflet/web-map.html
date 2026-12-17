@@ -51,6 +51,47 @@
               <map-link rel="tile" tref="https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBMT_TXT_3857/MapServer/tile/{z}/{y}/{x}?m4h=t"></map-link>
             </map-extent>
           </map-layer>
+          <mapml-viewer projection="CBMTILE" zoom="8" lat="60" lon="-101.219978" controls>
+            <map-caption>Four maps of the same place, each drawn the way that suits how far in you are</map-caption>
+            <map-layer label="Arctic SDI" media="(map-projection: EPSG3573) and (0 <= map-zoom <= 3)" checked>
+              <map-link rel="license" title="&copy; Arctic Council" href="https://catalogue.arctic-sdi.org/geonetwork/srv/eng/catalog.search"></map-link>
+              <map-extent units="EPSG3573" checked hidden>
+                <map-input name="TileMatrix" type="zoom" min="0" max="12" value="0"></map-input>
+                <map-input name="TileCol" type="location" units="tilematrix" axis="column" min="0" max="1"></map-input>
+                <map-input name="TileRow" type="location" units="tilematrix" axis="row" min="0" max="1"></map-input>
+                <map-link rel="tile" tref="https://basemap.arctic-sdi.org/mapcache/wmts/1.0.0/arctic_cascading/default/3573/{TileMatrix}/{TileRow}/{TileCol}.png"></map-link>
+              </map-extent>
+            </map-layer>
+            <map-layer label="Atlas of Canada" media="(map-projection: ATLAS_POLAR_MAP) and (4 <= map-zoom <= 5)" checked>
+              <map-link rel="license" title="Canadian Federal Geospatial Platform" href="https://geoappext.nrcan.gc.ca/arcgis/rest/services/FGP/NCR_RCN/MapServer/"></map-link>
+              <map-extent units="ATLAS_POLAR_MAP" checked hidden>
+                <map-input name="z" type="zoom" min="0" max="6" value="6"></map-input>
+                <map-input name="x" type="location" units="tilematrix" axis="column" min="116" max="186"></map-input>
+                <map-input name="y" type="location" units="tilematrix" axis="row" min="125" max="184"></map-input>
+                <map-link rel="tile" tref="https://geoappext.nrcan.gc.ca/arcgis/rest/services/FGP/NCR_RCN/MapServer/tile/{z}/{y}/{x}/"></map-link>
+                <map-link rel="tile" tref="https://geoappext.nrcan.gc.ca/arcgis/rest/services/FGP/NCR_RCN_A/MapServer/tile/{z}/{y}/{x}/"></map-link>
+              </map-extent>
+            </map-layer>
+            <map-layer label="Canada Base Map" media="(map-projection: CBMTILE) and (6 <= map-zoom <= 8)" checked>
+              <map-link rel="license" title="Canada Base Map &copy; Natural Resources Canada" href="https://www.nrcan.gc.ca/earth-sciences/geography/topographic-information/free-data-geogratis/licence/17285"></map-link>
+              <map-extent units="CBMTILE" checked hidden>
+                <map-input name="z" type="zoom" min="0" max="22"></map-input>
+                <map-input name="y" type="location" units="tilematrix" axis="row"></map-input>
+                <map-input name="x" type="location" units="tilematrix" axis="column"></map-input>
+                <map-link rel="tile" tref="https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBMT3978/MapServer/tile/{z}/{y}/{x}?m4h=t"></map-link>
+              </map-extent>
+            </map-layer>
+            <map-layer label="Web Mercator base map" media="(map-projection: OSMTILE) and (9 <= map-zoom <= 18)" checked>
+              <map-link rel="license" title="Canada Base Map &copy; Natural Resources Canada" href="https://www.nrcan.gc.ca/earth-sciences/geography/topographic-information/free-data-geogratis/licence/17285"></map-link>
+              <map-extent units="OSMTILE" checked hidden>
+                <map-input name="z" type="zoom" min="0" max="18"></map-input>
+                <map-input name="y" type="location" units="tilematrix" axis="row"></map-input>
+                <map-input name="x" type="location" units="tilematrix" axis="column"></map-input>
+                <map-link rel="tile" tref="https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBMT_CBCT_GEOM_3857/MapServer/tile/{z}/{y}/{x}?m4h=t"></map-link>
+                <map-link rel="tile" tref="https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBMT_TXT_3857/MapServer/tile/{z}/{y}/{x}?m4h=t"></map-link>
+              </map-extent>
+            </map-layer>
+          </mapml-viewer>
         </map>
         <script>
           // Two of the four ways of drawing the world used here are not built in,
@@ -75,8 +116,17 @@
             }`
           ];
 
+          // The map is whichever becomes a viewer: the <map>, or, where customized
+          // built-ins aren't supported (Safari, iOS), its <mapml-viewer> fallback.
+          // Each is set up as it's defined, before its layers start.
+          const webMap = document.querySelector('map[is="web-map"]');
           customElements.whenDefined('web-map').then(() => {
-            const map = document.querySelector('map[is="web-map"]');
+            if ('whenReady' in webMap) setUpMap(webMap);
+          });
+          customElements.whenDefined('mapml-viewer').then(() => {
+            if (!('whenReady' in webMap)) setUpMap(webMap.querySelector('mapml-viewer'));
+          });
+          function setUpMap(map) {
             for (const definition of PROJECTIONS) map.defineCustomProjection(definition);
 
             // The page only chooses the projection. Which layer is drawn follows
@@ -93,7 +143,7 @@
                 map.projection = 'OSMTILE';
               }
             });
-          });
+          }
         </script>
         <!-- /code -->
       </div>

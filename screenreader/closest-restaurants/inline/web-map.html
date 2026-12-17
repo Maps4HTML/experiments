@@ -60,8 +60,8 @@
         <div class="example-description">
           <p>
             In WebKit, where customized built-ins are not implemented, the
-            <code>&lt;map&gt;</code> never upgrades: the search box is still there and still
-            works, but it has nothing to talk to.
+            <code>&lt;map&gt;</code> never upgrades, and the search box talks to the
+            <code>&lt;mapml-viewer&gt;</code> fallback inside it instead.
           </p>
         </div>
       </article>
@@ -84,8 +84,18 @@
     <footer class="experiment-footer">
       <p>
         A script that drives a map should not have to know how the map was declared. The
-        selector <code>mapml-viewer, map[is="web-map"]</code> is the whole of this page's
-        accommodation for two root elements; everything after it is the same DOM API.
+        selector <code>mapml-viewer, map[is="web-map"]</code>, and taking the
+        <code>&lt;mapml-viewer&gt;</code> inside a <code>&lt;map&gt;</code> that didn't become a
+        viewer, are the whole of this page's accommodation for two root elements; everything
+        after them is the same DOM API.
+      </p>
+      <p>
+        The <code>&lt;map&gt;</code> stands in for a future, native map viewer element, and
+        holds a <code>&lt;mapml-viewer&gt;</code> as its JavaScript fallback, as in the
+        <a href="../../../interoperability/map-fallback/">"native" <code>&lt;map&gt;</code> fallback</a>
+        experiment. <code>is=</code> is a customized built-in element, which Safari, and every
+        browser on iOS, does not support: there, the <code>&lt;mapml-viewer&gt;</code> is the
+        map. Elsewhere, it stays inert.
       </p>
     </footer>
   </body>

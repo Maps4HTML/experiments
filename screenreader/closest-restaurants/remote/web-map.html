@@ -59,8 +59,8 @@
         </div>
         <div class="example-description">
           <p>
-            No customized built-ins in WebKit, and no inline markup to fall back to — the most
-            fragile of the four cells, and the one worth knowing about before shipping it.
+            No customized built-ins in WebKit: there, the <code>&lt;mapml-viewer&gt;</code> fallback inside the <code>&lt;map&gt;</code> fetches the same
+            documents, and the search box talks to it instead.
           </p>
         </div>
       </article>
@@ -85,6 +85,14 @@
         Related: <a href="../../restaurants/inline/">Restaurant locations in Ottawa</a> is the
         same restaurant data without the search, where the cuisine
         <code>&lt;map-select&gt;</code> is offered in the layer control instead of hidden.
+      </p>
+      <p>
+        The <code>&lt;map&gt;</code> stands in for a future, native map viewer element, and
+        holds a <code>&lt;mapml-viewer&gt;</code> as its JavaScript fallback, as in the
+        <a href="../../../interoperability/map-fallback/">"native" <code>&lt;map&gt;</code> fallback</a>
+        experiment. <code>is=</code> is a customized built-in element, which Safari, and every
+        browser on iOS, does not support: there, the <code>&lt;mapml-viewer&gt;</code> is the
+        map. Elsewhere, it stays inert.
       </p>
     </footer>
   </body>

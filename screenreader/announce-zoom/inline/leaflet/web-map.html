@@ -31,6 +31,20 @@
               <map-link rel="tile" type="image/png" tref="https://tile.openstreetmap.org/{z}/{x}/{y}.png"></map-link>
             </map-extent>
           </map-layer>
+          <mapml-viewer projection="OSMTILE" zoom="11" lat="48.8566" lon="2.3522" controls controlslist="nofullscreen nolayer noreload search static" static>
+            <map-caption>Paris, the City of Light</map-caption>
+            <map-layer label="OpenStreetMap" checked>
+              <map-link rel="suggestions" tref="https://photon.komoot.io/api?q={searchTerms}"></map-link>
+              <map-link rel="search" tref="https://photon.komoot.io/api?q={searchTerms}"></map-link>
+              <map-link rel="license" href="https://www.openstreetmap.org/copyright" title="© OpenStreetMap contributors CC BY-SA"></map-link>
+              <map-extent units="OSMTILE" checked hidden>
+                <map-input name="z" type="zoom" value="18" min="0" max="18"></map-input>
+                <map-input name="x" type="location" units="tilematrix" axis="column" min="0" max="262144"></map-input>
+                <map-input name="y" type="location" units="tilematrix" axis="row" min="0" max="262144"></map-input>
+                <map-link rel="tile" type="image/png" tref="https://tile.openstreetmap.org/{z}/{x}/{y}.png"></map-link>
+              </map-extent>
+            </map-layer>
+          </mapml-viewer>
         </map>
       </div>
       <!-- /code -->

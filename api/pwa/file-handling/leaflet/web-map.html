@@ -94,13 +94,15 @@
         }
 
         // A file can arrive from the launch queue before the viewer is defined.
-        // web-map is defined before mapml-viewer, and never where customized
-        // built-ins aren't supported, so wait for mapml-viewer: by then the
-        // <map> is a viewer, or never will be and its fallback is the map.
         let viewer;
-        const viewerReady = customElements.whenDefined('mapml-viewer').then(() => {
-          const map = root.querySelector('map[is="web-map"]');
-          viewer = 'whenReady' in map ? map : map.querySelector('mapml-viewer');
+        const viewerReady = customElements.whenDefined('web-map').then(async () => {
+          // Where customized built-ins aren't supported (Safari, iOS), the <map>
+          // doesn't become a viewer, and the map is its <mapml-viewer> fallback.
+          viewer = root.querySelector('map[is="web-map"]');
+          if (!('whenReady' in viewer)) {
+            await customElements.whenDefined('mapml-viewer');
+            viewer = viewer.querySelector('mapml-viewer');
+          }
           addToLog(`Map viewer: <${viewer.localName}>`);
           return viewer.whenReady();
         });

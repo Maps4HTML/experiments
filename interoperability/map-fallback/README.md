@@ -61,3 +61,14 @@ building the `<map>` with a script, setting `is` after the element was created.
    later (a library that defines `web-map` loaded after the one that defined
    `mapml-viewer`), the fallback would already be running. With one library on
    the page, `web-map` is defined first and this can't happen.
+4. **A page script has to know about both elements, and when each is
+   defined.** WebKit defines `web-map` too, but doesn't upgrade the `<map>`.
+   A script that sets up the map before its layers start, as
+   `defineCustomProjection()` must, has to set up the `<map>` as `web-map` is
+   defined, or its `<mapml-viewer>` as `mapml-viewer` is: waiting for one and
+   then the other is too late for the second, and throws in
+   MapML-OpenLayers (`change-projection/zoomin-zoomout`). The experiments'
+   `<map is="web-map">` frames now carry the fallback and this pattern (see the
+   README's authoring step), except those whose fallback is an image map
+   (`progressive-enhancement`, `tms/painting`); a viewer that took up its
+   `<map>`'s role (issue 1) would spare page scripts the choice.

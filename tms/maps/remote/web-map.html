@@ -51,9 +51,9 @@
         </div>
         <div class="example-description">
           <p>
-            Remote documents in a <code>&lt;map&gt;</code> root: the most fragile of the
-            four cells, because in WebKit the customized built-in does not upgrade and there
-            is nothing in the page to fall back to.
+            Remote documents in a <code>&lt;map&gt;</code> root. In WebKit the customized
+            built-in does not upgrade, and the <code>&lt;mapml-viewer&gt;</code> fallback
+            inside it fetches the same documents.
           </p>
         </div>
       </article>
@@ -77,6 +77,14 @@
       <p>
         Related: <a href="../../painting/remote/web-map.html">Non-geographic image map</a> does
         the same with a TMS painting and the figures found in it, split across two documents.
+      </p>
+      <p>
+        The <code>&lt;map&gt;</code> stands in for a future, native map viewer element, and
+        holds a <code>&lt;mapml-viewer&gt;</code> as its JavaScript fallback, as in the
+        <a href="../../../interoperability/map-fallback/">"native" <code>&lt;map&gt;</code> fallback</a>
+        experiment. <code>is=</code> is a customized built-in element, which Safari, and every
+        browser on iOS, does not support: there, the <code>&lt;mapml-viewer&gt;</code> is the
+        map. Elsewhere, it stays inert.
       </p>
     </footer>
   </body>

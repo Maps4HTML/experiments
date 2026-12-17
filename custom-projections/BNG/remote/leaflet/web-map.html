@@ -16,13 +16,28 @@
           <map-layer src="os-roads.mapml" label="Ordnance Survey roads" checked></map-layer>
           <map-layer src="bgs-surficial-geology.mapml" label="Surficial geology" checked></map-layer>
           <map-layer src="shrink-swell.mapml" label="Shrink/swell"></map-layer>
+          <mapml-viewer projection="BNG" zoom="0" lat="54.41338" lon="-3.19995" controls controlslist="search static" static>
+            <map-caption>Great Britain, on the national grid its own mapping agencies publish in</map-caption>
+            <map-layer src="os-roads.mapml" label="Ordnance Survey roads" checked></map-layer>
+            <map-layer src="bgs-surficial-geology.mapml" label="Surficial geology" checked></map-layer>
+            <map-layer src="shrink-swell.mapml" label="Shrink/swell"></map-layer>
+          </mapml-viewer>
         </map>
         <script>
           // There is no markup for describing a projection, so the page hands the
           // description over instead. defineCustomProjection() stands in for the
           // browser API that would accept it.
+          // The map is whichever becomes a viewer: the <map>, or, where customized
+          // built-ins aren't supported (Safari, iOS), its <mapml-viewer> fallback.
+          // Each is set up as it's defined, before its layers start.
+          const webMap = document.querySelector('map[is="web-map"]');
           customElements.whenDefined('web-map').then(() => {
-            const map = document.querySelector('map[is="web-map"]');
+            if ('whenReady' in webMap) setUpMap(webMap);
+          });
+          customElements.whenDefined('mapml-viewer').then(() => {
+            if (!('whenReady' in webMap)) setUpMap(webMap.querySelector('mapml-viewer'));
+          });
+          function setUpMap(map) {
             map.projection = map.defineCustomProjection(`{
               "projection": "BNG",
               "proj4string": "+proj=tmerc +lat_0=49 +lon_0=-2 +k=0.999601 +x_0=400000 +y_0=-100000 +ellps=airy +towgs84=446.448,-125.157,542.060,0.1502,0.2470,0.8421,-20.4894 +datum=OSGB36 +units=m +no_defs",
@@ -31,7 +46,7 @@
               "bounds": [[-238375, 0], [900000, 1376256]],
               "tilesize": 256
             }`);
-          });
+          }
         </script>
         <!-- /code -->
       </div>

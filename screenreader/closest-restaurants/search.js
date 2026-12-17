@@ -6,7 +6,9 @@
  * it does through the DOM: it builds a <map-layer> from GeoJSON with
  * M.geojson2mapml, appends it, and asks it to zoom to itself. The map element
  * is found by the selector that matches both root elements, so the same script
- * drives <mapml-viewer> and <map is="web-map">.
+ * drives <mapml-viewer> and <map is="web-map">, or, where the <map> doesn't
+ * become a viewer (no customized built-ins: Safari, iOS), the <mapml-viewer>
+ * fallback inside it.
  */
 (function () {
   'use strict';
@@ -15,7 +17,6 @@
   const LICENSE =
     'https://www.nrcan.gc.ca/maps-tools-and-publications/maps/geographical-names-canada/application-programming-interface-api/9249';
 
-  const map = document.querySelector('mapml-viewer, map[is="web-map"]');
   const form = document.querySelector('.place-search');
   const input = document.getElementById('query');
   const results = document.getElementById('results');
@@ -25,12 +26,22 @@
 
   let places = [];
 
+  // Looked up when it's needed: the elements may not be defined yet when this
+  // script runs, and until they are, the <map> can't say whether it's a viewer.
+  function getMap() {
+    const map = document.querySelector('mapml-viewer, map[is="web-map"]');
+    return map.localName === 'map' && !('whenReady' in map)
+      ? map.querySelector('mapml-viewer')
+      : map;
+  }
+
   form.addEventListener('submit', function (event) {
     event.preventDefault();
     search(input.value.trim());
   });
 
   addRestaurants.addEventListener('click', function () {
+    const map = getMap();
     if (map.querySelector('#restaurants')) return;
     map.appendChild(template.content.cloneNode(true));
     addRestaurants.disabled = true;
@@ -78,6 +89,7 @@
 
     results.replaceChildren();
 
+    const map = getMap();
     const previous = map.querySelector('#place');
     if (previous) previous.remove();
 
