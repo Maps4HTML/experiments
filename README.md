@@ -19,7 +19,7 @@ own `<mapml-viewer>`. Pick the template folder to copy:
   [the fourth implementation](#the-fourth-implementation-gcds-ext-map) below).
 
 Each template's `index.html` comment describes its layout. For a single map in
-one library, copy
+one library, a `<map is="web-map">` with a `<mapml-viewer>` fallback, copy
 [templates/full-page/index.html](templates/full-page/index.html) instead.
 
 1. **Build the libraries into `dist/`.** Pages load them from there, through
