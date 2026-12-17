@@ -10,19 +10,20 @@
 // server than http://localhost:8080/. The window stays open until you close
 // it, or all its tabs.
 //
-// Pages are drawn 3 times larger (a device scale factor of 3; set
-// WEBKIT_SCALE for another), in a window that fills a 3840x2160 screen (set
-// WEBKIT_SCREEN, e.g. 2560x1440, for another; Playwright can't read it).
+// Everything is drawn 3 times larger, the page and the Web Inspector alike
+// (set WEBKIT_SCALE, a whole number, for another factor).
 import { webkit } from 'playwright';
 
 const base = process.env.EXPERIMENTS_URL || 'http://localhost:8080/';
 const url = new URL(process.argv[2] || '', base).href;
-const scale = Number(process.env.WEBKIT_SCALE) || 3;
-const [screenWidth, screenHeight] = (process.env.WEBKIT_SCREEN || '3840x2160')
-  .split('x')
-  .map(Number);
-// Room for the window's title bar, in screen pixels.
-const TITLE_BAR = 60;
+const scale = Math.max(1, Math.round(Number(process.env.WEBKIT_SCALE) || 3));
+// GTK draws the cursor GDK_SCALE times larger too, and a remote desktop can't
+// show one that large: it vanishes over the window. So ask for one that much
+// smaller, which is drawn at the usual size (XCURSOR_SIZE, else 24px).
+const cursorSize = Math.max(
+  1,
+  Math.round((Number(process.env.XCURSOR_SIZE) || 24) / scale)
+);
 
 try {
   await fetch(base);
@@ -33,7 +34,17 @@ try {
 
 let browser;
 try {
-  browser = await webkit.launch({ headless: false });
+  // Playwright's WebKit is a GTK application, which GDK_SCALE scales, window
+  // and inspector, but only on X11: under Wayland, GTK ignores it.
+  browser = await webkit.launch({
+    headless: false,
+    env: {
+      ...process.env,
+      GDK_BACKEND: 'x11',
+      GDK_SCALE: String(scale),
+      XCURSOR_SIZE: String(cursorSize)
+    }
+  });
 } catch (error) {
   if (/Executable doesn't exist/.test(error.message)) {
     console.error('WebKit is not installed: run npx playwright install webkit');
@@ -42,15 +53,8 @@ try {
   throw error;
 }
 
-// A scaled page can't follow the window's size, so it is given the screen's,
-// as far as it goes at this scale.
-const context = await browser.newContext({
-  viewport: {
-    width: Math.floor(screenWidth / scale),
-    height: Math.floor((screenHeight - TITLE_BAR) / scale)
-  },
-  deviceScaleFactor: scale
-});
+// The page follows the window's size.
+const context = await browser.newContext({ viewport: null });
 // Links that open a tab ("Open full page") get one; the browser closes with
 // the last of them.
 context.on('page', (page) => page.on('close', closeIfNoPages));
