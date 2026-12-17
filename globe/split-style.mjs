@@ -1,13 +1,18 @@
 // Refresh this folder's MapLibre styles from the tile service's own style.
 //
 //   node globe/split-style.mjs            (from the experiments folder)
+//   node globe/split-style.mjs <VectorTileServer URL> <folder>
 //
 // Writes root.json (the service's style, URLs made absolute), and
 // root-en.json / root-fr.json (the same, keeping only one language's label
-// layers). See README.md.
-import { writeFileSync } from 'node:fs';
+// layers). See README.md. With arguments, it does the same for another CBMT
+// service into another folder (styling/vector-tile-styles uses it for the
+// EPSG:3978 service).
+import { mkdirSync, writeFileSync } from 'node:fs';
+import { pathToFileURL } from 'node:url';
 
 const SERVICE =
+  process.argv[2] ??
   'https://tiles.arcgis.com/tiles/HsjBaDykC1mjhXz9/arcgis/rest/services/CBMT_CBCT_3857_V_OSM/VectorTileServer';
 const STYLE_URL = `${SERVICE}/resources/styles/root.json`;
 
@@ -42,7 +47,10 @@ for (const source of Object.values(style.sources)) {
   if (source.url) source.url = absolute(source.url);
 }
 
-const folder = new URL('./', import.meta.url);
+const folder = process.argv[3]
+  ? pathToFileURL(process.argv[3].replace(/\/?$/, '/'))
+  : new URL('./', import.meta.url);
+mkdirSync(folder, { recursive: true });
 const write = (name, s) => {
   writeFileSync(new URL(name, folder), JSON.stringify(s, null, 2) + '\n');
   console.log(`${name}: ${s.layers.length} layers`);

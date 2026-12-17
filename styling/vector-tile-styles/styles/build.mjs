@@ -1,6 +1,7 @@
 // Generates the MapML.js (Leaflet) pmtiles stylesheet modules, cbmt-en.js and
 // cbmt-fr.js, from the MapLibre style documents beside this script,
-// root-en.json and root-fr.json (copies of ../../../globe/root-*.json).
+// root-en.json and root-fr.json (copies of ../../../globe/root-*.json), and
+// the same in lambert/ from the EPSG:3978 service's styles there.
 //
 //   cd experiments
 //   node styling/vector-tile-styles/styles/build.mjs
@@ -11,10 +12,15 @@ import { readFileSync, writeFileSync } from 'node:fs';
 
 const here = new URL('./', import.meta.url);
 
-// The tile template the pages use. MapML.js looks the rules up by it, so it
-// must match the <map-link rel="tile"> tref character for character.
-const TREF =
-  'https://tiles.arcgis.com/tiles/HsjBaDykC1mjhXz9/arcgis/rest/services/CBMT_CBCT_3857_V_OSM/VectorTileServer/tile/{zed}/{why}/{ex}.pbf';
+// Each folder's styles, and the tile template the pages use them with.
+// MapML.js looks the rules up by it, so it must match the
+// <map-link rel="tile"> tref character for character.
+const SERVICES =
+  'https://tiles.arcgis.com/tiles/HsjBaDykC1mjhXz9/arcgis/rest/services';
+const FOLDERS = {
+  '': `${SERVICES}/CBMT_CBCT_3857_V_OSM/VectorTileServer/tile/{zed}/{why}/{ex}.pbf`,
+  'lambert/': `${SERVICES}/CBMT_CBCT_3978_V_OSM/VectorTileServer/tile/{zed}/{why}/{ex}.pbf`
+};
 
 
 // The style's glyph fonts are signed-distance-field PBFs that only MapLibre
@@ -234,9 +240,10 @@ function zooms(layer) {
   return { min, max };
 }
 
-function build(lang) {
+function build(folder, lang) {
+  const dir = new URL(folder, here);
   const file = `root-${lang}.json`;
-  const style = JSON.parse(readFileSync(new URL(file, here), 'utf8'));
+  const style = JSON.parse(readFileSync(new URL(file, dir), 'utf8'));
   ignored.clear();
   const paintRules = [];
   const labelRules = [];
@@ -281,9 +288,9 @@ function build(lang) {
 ${skipped.map((s) => `//   skipped: ${s}`).join('\n')}
 // Ignored properties: ${[...ignored].map(([p, n]) => `${p} (${n})`).join(', ') || 'none'}.
 
-import { Sprite, zoom, prop, match, font, Fill, Line, circle, LineIcons, PointSymbol, lineText } from './symbolizers.js';
+import { Sprite, zoom, prop, match, font, Fill, Line, circle, LineIcons, PointSymbol, lineText } from '${folder ? '../' : './'}symbolizers.js';
 
-const TREF = ${js(TREF)};
+const TREF = ${js(FOLDERS[folder])};
 const sprite = new Sprite(${js(style.sprite)});
 
 const PAINT_RULES = [
@@ -304,11 +311,13 @@ const pmtilesRulesReady = Promise.resolve(pmtilesRules);
 
 export { pmtilesRules, pmtilesRulesReady };
 `;
-  writeFileSync(new URL(`cbmt-${lang}.js`, here), out);
+  writeFileSync(new URL(`cbmt-${lang}.js`, dir), out);
   console.log(
-    `cbmt-${lang}.js: ${paintRules.length} paint rules, ${labelRules.length} label rules, ${skipped.length} skipped`
+    `${folder}cbmt-${lang}.js: ${paintRules.length} paint rules, ${labelRules.length} label rules, ${skipped.length} skipped`
   );
 }
 
-build('en');
-build('fr');
+for (const folder of Object.keys(FOLDERS)) {
+  build(folder, 'en');
+  build(folder, 'fr');
+}

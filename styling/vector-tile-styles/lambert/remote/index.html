@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Vector tile styles in Canada Lambert — remote MapML</title>
+    <script src="../../../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../../../index.html">Experiments</a></p>
+      <h1>Vector tile styles in Canada Lambert, from remote MapML</h1>
+      <p class="lede">
+        The Canada Base Map – Transportation again, but from the same service's EPSG:3978
+        (Canada Lambert Conformal Conic) vector tiles, styled by that service's own MapLibre
+        style. The map is in a custom projection that describes the service's tile grid,
+        defined with <code>defineCustomProjection()</code>. Vector tiles in a projection other
+        than Web Mercator are a capability not every implementation has. Here each layer is a
+        <code>&lt;map-layer src&gt;</code>, and the stylesheet links are in the fetched
+        document's <code>&lt;map-head&gt;</code>.
+      </p>
+      <p class="experiment-feature-tags" data-tags="mvt pbf projections locale media-queries">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+      <nav class="experiment-nav" aria-labelledby="content-type-label">
+        <span class="experiment-nav-label" id="content-type-label">Content type</span>
+        <a href="../inline/">Inline</a>
+        <a href="./" aria-current="page">Remote</a>
+      </nav>
+      <nav class="experiment-nav" aria-labelledby="projection-label">
+        <span class="experiment-nav-label" id="projection-label">Projection</span>
+        <a href="../../remote/">Web Mercator (OSMTILE)</a>
+        <a href="./" aria-current="page">Canada Lambert (custom)</a>
+      </nav>
+      <p class="experiment-tags">
+        <span class="experiment-nav-label">Variants</span>
+        <span class="experiment-tag">&lt;mapml-viewer&gt; only</span>
+      </p>
+    </header>
+
+    <main class="examples" style="--example-min: 24rem">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="leaflet/" title="The Canada Base Map vector tiles in Canada Lambert, rendered by MapML.js" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            MapML.js draws vector tiles in OSMTILE only, so here it fetches no tiles, and the
+            layer is disabled: greyed out in the layer menu. Its stylesheet modules are generated
+            for this service too, so only the projection stands in the way.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="maplibre/" title="The Canada Base Map vector tiles in Canada Lambert, rendered by MapML-MapLibre" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            MapML-MapLibre draws a custom projection on MapLibre's own tile grid, laid over the
+            projection's. Here that is the service's grid, so it draws the 512px tiles the
+            service and its style were made for, a zoom lower than the tile matrix's, as it does
+            in Web Mercator.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="ol/" title="The Canada Base Map vector tiles in Canada Lambert, rendered by MapML-OpenLayers" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            OpenLayers draws vector tiles in any projection it has a tile grid for. MapML-OpenLayers
+            asks for the tile matrix's own tiles and evaluates the style at their zoom, as it does
+            in Web Mercator.
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="experiment-footer">
+      <h2>Why a custom projection, not CBMTILE</h2>
+      <p>
+        CBMTILE is in the same projection, EPSG:3978, but on a different tile grid: its own
+        origin, and zoom levels that are cartographic scales rather than halvings. A MapML
+        <code>tref</code> names tiles of its extent's tile matrix, so no CBMTILE
+        <code>tref</code> can name this service's tiles. The custom projection here is the
+        service's grid: its origin, and its resolutions.
+      </p>
+      <p>
+        The service's tiles are 512px. A custom projection can say <code>"tilesize": 512</code>,
+        but MapML.js and MapML-OpenLayers ignore that for tile links, so the projection
+        describes them as 256px tiles at twice the service's resolutions, which cover the same
+        ground. The <a href="../../README.md">notes on this experiment</a> say more.
+      </p>
+      <p>
+        Each map starts <code>static</code>, so scrolling past it does not zoom it. The lock
+        button, <code>controlslist="static"</code>, releases it for panning and zooming.
+      </p>
+    </footer>
+  </body>
+</html>

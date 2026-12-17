@@ -54666,9 +54666,9 @@ class hk extends HTMLElement {
     const e = this._viewer;
     if (await e.whenReady(), !this.isConnected)
       return;
-    if (e.projection !== "OSMTILE") {
+    if (t === "pmtiles" && e.projection !== "OSMTILE") {
       console.warn(
-        '<map-link rel="tile"> vector tiles are only supported in the OSMTILE projection.'
+        '<map-link rel="tile" type="application/pmtiles"> archives are only supported in the OSMTILE projection.'
       );
       return;
     }

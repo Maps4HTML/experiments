@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Vector tile styles, Canada Lambert, remote — MapML-OpenLayers</title>
+    <script src="../../../../../templates/experiment.js" data-impl="openlayers"></script>
+  </head>
+  <body class="full-page">
+    <main class="example">
+      <h1 class="visually-hidden">The Canada Base Map vector tiles in Canada Lambert, from remote MapML, styled and rendered by MapML-OpenLayers</h1>
+      <div class="example-map">
+        <!-- code -->
+        <mapml-viewer projection="CBMT3978" zoom="4" lat="58" lon="-96" controls controlslist="static" static>
+          <map-caption>Canada Base Map – Transportation in the Canada Lambert projection, drawn from vector tiles in the reader's language</map-caption>
+          <map-layer src="cbmt.mapml" checked></map-layer>
+        </mapml-viewer>
+        <script>
+          // There is no markup for describing a projection, so the page hands
+          // the description over instead: the tile service's own grid, in
+          // Canada Lambert (EPSG:3978). Its tiles are 512px, described as 256px
+          // tiles at twice its resolutions, which cover the same ground.
+          customElements.whenDefined('mapml-viewer').then(() => {
+            const map = document.querySelector('mapml-viewer');
+            map.projection = map.defineCustomProjection(`{
+              "projection": "CBMT3978",
+              "proj4string": "+proj=lcc +lat_0=49 +lon_0=-95 +lat_1=49 +lat_2=77 +x_0=0 +y_0=0 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs",
+              "origin": [-34655613.47869982, 38474944.64475933],
+              "resolutions": [270746.98030234233, 135373.49015117117, 67686.74507558558, 33843.37253779279, 16921.686268896396, 8460.843134448198, 4230.421567224099, 2115.2107836120495, 1057.6053918060247, 528.8026959030124, 264.4013479515062, 132.2006739757531, 66.10033698787655, 33.05016849393827, 16.525084246969136, 8.262542123484568, 4.131271061742284, 2.065635530871142, 1.032817765435571, 0.5164088827177855, 0.25820444135889276, 0.12910222067944638, 0.06455111033972319, 0.032275555169861594],
+              "bounds": [[-34655613.4786, -30001471.16378328], [34655613.47869982, 37640131.723900005]],
+              "tilesize": 256
+            }`);
+          });
+        </script>
+        <!-- /code -->
+      </div>
+    </main>
+  </body>
+</html>

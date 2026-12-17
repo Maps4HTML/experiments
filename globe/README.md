@@ -35,7 +35,9 @@ cd experiments
 node globe/split-style.mjs
 ```
 
-It prints how many layers each file got (in November 2026: 1004, 826 and
+With a VectorTileServer URL and a folder as arguments, it does the same for
+another CBMT service (`styling/vector-tile-styles` uses it for the EPSG:3978
+one). It prints how many layers each file got (in November 2026: 1004, 826 and
 831). Reload the page and check the oceans are blue and the labels appear in
 one language.
 

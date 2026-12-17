@@ -16,28 +16,31 @@
         MapML-OpenLayers. Each implementation links the style in the format its renderer reads,
         and a <code>media="(prefers-lang: fr)"</code> stylesheet gives French readers French labels.
       </p>
-      <p class="experiment-feature-tags" data-tags="mvt pbf locale media-queries content-negotiation">
+      <p class="experiment-feature-tags" data-tags="mvt pbf projections locale media-queries content-negotiation">
         <span class="experiment-nav-label">Feature tags</span>
       </p>
     </header>
 
     <main class="experiment-body">
       <table class="variant-matrix">
-        <caption class="visually-hidden">Content type</caption>
+        <caption class="visually-hidden">Content type by projection, all in &lt;mapml-viewer&gt;</caption>
         <thead>
           <tr>
             <td></td>
-            <th scope="col"><code>&lt;mapml-viewer&gt;</code></th>
+            <th scope="col">Web Mercator (OSMTILE)</th>
+            <th scope="col">Canada Lambert (custom projection)</th>
           </tr>
         </thead>
         <tbody>
           <tr>
             <th scope="row">Inline</th>
             <td><a href="inline/">All three implementations</a></td>
+            <td><a href="lambert/inline/">All three implementations</a></td>
           </tr>
           <tr>
             <th scope="row">Remote</th>
             <td><a href="remote/">All three implementations</a></td>
+            <td><a href="lambert/remote/">All three implementations</a></td>
           </tr>
         </tbody>
       </table>
@@ -45,8 +48,12 @@
         MapML-MapLibre and MapML-OpenLayers link the style document itself
         (<code>type="application/vnd.maplibre-style+json"</code>). MapML.js links
         <code>type="application/pmtiles+stylesheet"</code> modules generated from the same
-        document by <code>styles/build.mjs</code>. Vector tiles are drawn in OSMTILE only, so
-        the experiment has no other projection.
+        document by <code>styles/build.mjs</code>. Every page is a <code>&lt;mapml-viewer&gt;</code>.
+      </p>
+      <p>
+        The Canada Lambert column uses the same service's EPSG:3978 tiles and style, in a custom
+        projection that describes the service's tile grid. MapML.js draws vector tiles in OSMTILE
+        only, so its maps there are empty. MapML-MapLibre and MapML-OpenLayers draw them.
       </p>
       <p>
         Both languages' stylesheets are in each layer: the French one carries

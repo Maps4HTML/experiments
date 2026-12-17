@@ -11,6 +11,14 @@ https://tiles.arcgis.com/tiles/HsjBaDykC1mjhXz9/arcgis/rest/services/CBMT_CBCT_3
 
 The style is the one the [globe experiment](../../globe/README.md) uses.
 
+A second set of pages, in `lambert/`, draws the same service's EPSG:3978
+(Canada Lambert) tiles with that service's style, in a custom projection
+([Canada Lambert](#canada-lambert) below):
+
+```
+https://tiles.arcgis.com/tiles/HsjBaDykC1mjhXz9/arcgis/rest/services/CBMT_CBCT_3978_V_OSM/VectorTileServer
+```
+
 ## Files
 
 | File                     | What it is                                                                                           |
@@ -22,6 +30,8 @@ The style is the one the [globe experiment](../../globe/README.md) uses.
 | `styles/cbmt-fr.js`      | GENERATED: the same for `root-fr.json`                                                               |
 | `styles/symbolizers.js`  | hand-written runtime support for the generated modules: the sprite and custom protomaps symbolizers |
 | `inline/`, `remote/`     | the two comparison pages, one frame per implementation; `remote/*/cbmt.mapml` are the layer documents |
+| `styles/lambert/`        | the same for the EPSG:3978 service: `root.json` (its style), `root-en.json`, `root-fr.json`, and the GENERATED `cbmt-en.js`, `cbmt-fr.js` |
+| `lambert/inline/`, `lambert/remote/` | the Canada Lambert comparison pages                                                        |
 
 MapML-MapLibre and MapML-OpenLayers link `root-*.json` as
 `type="application/vnd.maplibre-style+json"`. MapML.js links `cbmt-*.js` as
@@ -36,11 +46,13 @@ globe's styles, copy them here and regenerate the modules:
 cd experiments
 node globe/split-style.mjs
 cp globe/root-en.json globe/root-fr.json styling/vector-tile-styles/styles/
+node globe/split-style.mjs https://tiles.arcgis.com/tiles/HsjBaDykC1mjhXz9/arcgis/rest/services/CBMT_CBCT_3978_V_OSM/VectorTileServer styling/vector-tile-styles/styles/lambert
 node styling/vector-tile-styles/styles/build.mjs
 ```
 
-The script prints how many paint and label rules each module got (in December
-2026: 524 paint rules, and 298 label rules in English or 303 in French). The
+`build.mjs` prints how many paint and label rules each module got (in December
+2026: 524 paint rules, and 298 label rules in English or 303 in French; for
+the EPSG:3978 service, 403 paint rules and 244 or 246 label rules). The
 head of each generated module lists the layers it skipped and the properties it
 ignored.
 
@@ -141,6 +153,42 @@ MapML-OpenLayers drew nothing with this style. Three changes in
   attempt above, that lost the layers whose tile level didn't match. It now
   evaluates the style at the tile matrix's zooms, as MapML.js does.
 
+## Canada Lambert
+
+The service is also published in EPSG:3978, Canada Lambert Conformal Conic,
+which is CBMTILE's projection. CBMTILE's tile grid is not the service's,
+though: CBMTILE has its own origin and zoom levels that are cartographic
+scales, while the service's levels halve, from an origin of its own. A MapML
+`tref` names tiles of its `<map-extent>`'s tile matrix, so no CBMTILE extent
+can name these tiles. The pages therefore define a custom projection,
+`CBMT3978`, that is the service's grid, with `defineCustomProjection()`.
+
+- **The service's tiles are 512px, described as 256px.** A custom projection
+  can say `"tilesize": 512`, but MapML.js and MapML-OpenLayers ignore that for
+  tile links. With it, MapML-OpenLayers asked for tiles that don't exist. A
+  512px tile at resolution r covers the same ground as a 256px tile at 2r,
+  which is also how OSMTILE lines up with the Web Mercator service, so
+  `CBMT3978`'s resolutions are twice the service's.
+- **What each implementation does.** Vector tiles in a projection other than
+  OSMTILE are a capability, `vector-tile-projections` (MapML.js
+  `test/docs/CONTRACT.md`, "Vector tile projections"):
+  - MapML.js doesn't have it. Its vector tile layer is never in view outside
+    OSMTILE, so its layer is disabled and nothing is fetched. Its stylesheet
+    modules are generated for this service anyway (`styles/lambert/cbmt-*.js`),
+    so only the projection stands in the way.
+  - MapML-MapLibre has it: it draws a custom projection on MapLibre's own tile
+    grid, which for this projection is the service's, and asks for the 512px
+    tiles a zoom lower, as it does in OSMTILE. That is what the service and its
+    style were made for.
+  - MapML-OpenLayers drew vector tiles in OSMTILE only, like MapML.js. With
+    only that check lifted, in its `vector tile projections` commit, it
+    draws them on the tile matrix's grid and evaluates the style at its zoom.
+    pmtiles archives stay OSMTILE-only everywhere: the PMTiles format is Web
+    Mercator only.
+- The pages define the projection from a script after the map, in a
+  `customElements.whenDefined('mapml-viewer')` callback, as the
+  [custom projection experiments](../../custom-projections/) do.
+
 ## Candidate issues
 
 1. **MapML-MapLibre: a stylesheet link disabled by its `media` while loading
@@ -188,3 +236,16 @@ MapML-OpenLayers drew nothing with this style. Three changes in
    importing a stylesheet module when its `<map-link>` connects, before its
    `media` query is evaluated, so English readers here download the French
    module as well.
+7. **MapML.js and MapML-OpenLayers: a custom projection's `tilesize` is
+   ignored by tile links.** `defineCustomProjection()` accepts
+   `"tilesize": 512` (or 1024, 2048, 4096) and records it in the projection's
+   `tile` coordinate system, but MapML.js's `TemplatedTileLayer` uses
+   Leaflet's default 256px tiles, and MapML-OpenLayers' `getTileGrid` always
+   uses 256. A 512px tile service then needs the 256px-at-twice-the-resolution
+   description used here. Either honour `tilesize`, or say in the
+   specification that tile links are always 256px.
+8. **MapML.js: vector tiles in OSMTILE only.** MapML-MapLibre and
+   MapML-OpenLayers draw `{z}/{x}/{y}` vector tiles in a custom projection
+   (the Canada Lambert pages). MapML.js's `TemplatedPMTilesLayer.isVisible`
+   rules it out; whether protomaps-leaflet can draw in a Proj4Leaflet CRS
+   hasn't been tried.
