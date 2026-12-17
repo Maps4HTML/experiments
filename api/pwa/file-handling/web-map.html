@@ -13,11 +13,15 @@
       <p class="lede">
         The same apps as the <a href="./"><code>&lt;mapml-viewer&gt;</code> version</a>, with
         the map hosted by the customized built-in <code>&lt;map is="web-map"&gt;</code>, still
-        inside a shadow root. Each frame is installed as a separate app from its
-        <code>&lt;mapml-viewer&gt;</code> counterpart, with its own <code>.geojson</code>
-        file handler.
+        inside a shadow root. As in the
+        <a href="../../../interoperability/map-fallback/">"native" <code>&lt;map&gt;</code> fallback</a>
+        experiment, the <code>&lt;map&gt;</code> stands in for a future, native map viewer
+        element, and holds a <code>&lt;mapml-viewer&gt;</code> as its JavaScript fallback, which
+        only runs where the <code>&lt;map&gt;</code> doesn't become a viewer. Each frame is
+        installed as a separate app from its <code>&lt;mapml-viewer&gt;</code> counterpart, with
+        its own <code>.geojson</code> file handler.
       </p>
-      <p class="experiment-feature-tags" data-tags="pwa shadow-root fullscreen default-search-handler">
+      <p class="experiment-feature-tags" data-tags="pwa shadow-root fullscreen default-search-handler progressive-enhancement graceful-degradation">
         <span class="experiment-nav-label">Feature tags</span>
       </p>
       <p class="experiment-tags">
@@ -60,8 +64,13 @@
         <a href="./"><code>&lt;mapml-viewer&gt;</code> page</a>.
       </p>
       <p>
-        <code>is=</code> is a customized built-in element, which Safari does not support; in
-        WebKit these frames fall back to the element's child content rather than a map.
+        <code>is=</code> is a customized built-in element, which Safari, and every browser on
+        iOS, does not support. There, the <code>&lt;map&gt;</code> stays a plain
+        <code>&lt;map&gt;</code> and the <code>&lt;mapml-viewer&gt;</code> inside it is the map;
+        elsewhere, the <code>&lt;mapml-viewer&gt;</code> stays inert. The page script waits for
+        <code>mapml-viewer</code> to be defined, which happens after <code>web-map</code>, and
+        then loads files into whichever of the two became a viewer. With
+        <code>?log=y</code>, the activity log names it.
       </p>
     </footer>
   </body>

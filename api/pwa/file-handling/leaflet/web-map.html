@@ -3,8 +3,10 @@
   One frame of the GeoJSON file handling comparison, and an installable app in
   its own right: launchQueue hands files only to the top-level page of an
   installed app, never to an iframe, so each frame links its own manifest.
-  The map markup is the same as index.html beside it; only the root element
-  differs. Open it on its own page to install it.
+  The <map is="web-map"> stands in for a future, native map viewer element;
+  the <mapml-viewer> inside it, the map of index.html beside it, is its
+  JavaScript fallback, which only runs where the <map> doesn't become a viewer
+  (Safari, and every browser on iOS). Open it on its own page to install it.
 -->
 <html lang="en">
   <head>
@@ -41,7 +43,9 @@
             <style>
               :host { display: block; height: 100%; }
               /* The page's styles stop at the shadow root, box-sizing included. */
-              map[is="web-map"] { display: block; box-sizing: border-box; width: 100%; height: 100%; }
+              map[is="web-map"] { display: block; }
+              /* The fallback viewer, where it doesn't run, stays an empty inline element. */
+              map[is="web-map"], mapml-viewer { box-sizing: border-box; width: 100%; height: 100%; }
               map-layer { display: none; }
             </style>
             <map is="web-map" projection="OSMTILE" zoom="2" lat="0" lon="0" controls controlslist="geolocation search static" static>
@@ -57,13 +61,27 @@
                   <map-link rel="tile" tref="https://tile.openstreetmap.org/{z}/{x}/{y}.png"></map-link>
                 </map-extent>
               </map-layer>
+              <mapml-viewer projection="OSMTILE" zoom="2" lat="0" lon="0" controls controlslist="geolocation search static" static>
+                <map-caption>A map to show GeoJSON files on, in the JavaScript fallback</map-caption>
+                <map-layer label="OpenStreetMap" checked>
+                  <map-link rel="license" href="https://www.openstreetmap.org/copyright" title="© OpenStreetMap contributors CC BY-SA"></map-link>
+                  <map-link rel="suggestions" tref="https://photon.komoot.io/api?q={searchTerms}"></map-link>
+                  <map-link rel="search" tref="https://photon.komoot.io/api?q={searchTerms}"></map-link>
+                  <map-extent units="OSMTILE" checked hidden>
+                    <map-input name="z" type="zoom" value="18" min="0" max="18"></map-input>
+                    <map-input name="x" type="location" units="tilematrix" axis="column" min="0" max="262144"></map-input>
+                    <map-input name="y" type="location" units="tilematrix" axis="row" min="0" max="262144"></map-input>
+                    <map-link rel="tile" tref="https://tile.openstreetmap.org/{z}/{x}/{y}.png"></map-link>
+                  </map-extent>
+                </map-layer>
+              </mapml-viewer>
             </map>
           </template>
         </main-app>
       </div>
       <pre class="activity-log" hidden></pre>
       <script>
-        const viewer = document.querySelector('main-app').shadowRoot.querySelector('map[is="web-map"]');
+        const root = document.querySelector('main-app').shadowRoot;
         const input = document.querySelector('input[type="file"]');
         const log = document.querySelector('.activity-log');
         // The manifest's file handler opens this page with ?log=y.
@@ -76,9 +94,16 @@
         }
 
         // A file can arrive from the launch queue before the viewer is defined.
-        const viewerReady = customElements
-          .whenDefined('web-map')
-          .then(() => viewer.whenReady());
+        // web-map is defined before mapml-viewer, and never where customized
+        // built-ins aren't supported, so wait for mapml-viewer: by then the
+        // <map> is a viewer, or never will be and its fallback is the map.
+        let viewer;
+        const viewerReady = customElements.whenDefined('mapml-viewer').then(() => {
+          const map = root.querySelector('map[is="web-map"]');
+          viewer = 'whenReady' in map ? map : map.querySelector('mapml-viewer');
+          addToLog(`Map viewer: <${viewer.localName}>`);
+          return viewer.whenReady();
+        });
 
         async function loadGeoJSONFile(file) {
           try {
