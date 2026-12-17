@@ -125,7 +125,10 @@ one library, copy
 10. **Check every page** at http://localhost:8080/. Each frame should render
     with no console errors. **View code** should show the authored markup, and
     **Open full page** should open the frame. To try a frame with another
-    library, add `?impl=leaflet|maplibre|openlayers` to its URL.
+    library, add `?impl=leaflet|maplibre|openlayers` to its URL. To see what
+    Safari and iOS get, where `<map is="web-map">` never upgrades, open a page
+    in Playwright's WebKit with `npm run webkit -- <path>` (the index without
+    a path).
 
 11. **Record findings.** If building the comparison turns up a defect or a
     design question, write it in a `README.md` in the use case folder, ending

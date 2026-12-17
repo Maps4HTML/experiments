@@ -7,9 +7,11 @@
   "scripts": {
     "start": "vite",
     "dev": "vite",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "webkit": "node scripts/webkit.mjs"
   },
   "devDependencies": {
+    "playwright": "1.66.0",
     "vite": "^6.0.0"
   },
   "allowScripts": {
