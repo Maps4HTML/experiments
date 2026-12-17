@@ -12,6 +12,10 @@
 //
 // Everything is drawn 3 times larger, the page and the Web Inspector alike
 // (set WEBKIT_SCALE, a whole number, for another factor).
+//
+// Playwright's WebKit doesn't open a native file dialog for <input
+// type="file">, so the script shows zenity's (sudo apt install zenity).
+import { execFile } from 'node:child_process';
 import { webkit } from 'playwright';
 
 const base = process.env.EXPERIMENTS_URL || 'http://localhost:8080/';
@@ -57,9 +61,43 @@ try {
 const context = await browser.newContext({ viewport: null });
 // Links that open a tab ("Open full page") get one; the browser closes with
 // the last of them.
-context.on('page', (page) => page.on('close', closeIfNoPages));
+context.on('page', (page) => {
+  page.on('close', closeIfNoPages);
+  page.on('filechooser', chooseFiles);
+});
 function closeIfNoPages() {
   if (context.pages().length === 0) browser.close();
+}
+
+// Shows zenity's file dialog for the input, filtered by the extensions in its
+// accept attribute, and gives the input the files chosen. Cancelling chooses
+// none, as with a native dialog.
+async function chooseFiles(chooser) {
+  const accept = (await chooser.element().getAttribute('accept')) || '';
+  const patterns = accept
+    .split(',')
+    .map((type) => type.trim())
+    .filter((type) => type.startsWith('.'))
+    .map((ext) => `*${ext}`);
+  const args = ['--file-selection', '--separator=\n'];
+  if (chooser.isMultiple()) args.push('--multiple');
+  if (patterns.length) {
+    args.push(`--file-filter=${patterns.join(' ')} | ${patterns.join(' ')}`);
+    args.push('--file-filter=All files | *');
+  }
+  execFile(
+    'zenity',
+    args,
+    { env: { ...process.env, GDK_BACKEND: 'x11', GDK_SCALE: String(scale) } },
+    (error, stdout) => {
+      if (error?.code === 'ENOENT') {
+        console.error('No file dialog: run sudo apt install zenity');
+        return;
+      }
+      const files = stdout.split('\n').filter(Boolean);
+      if (files.length) chooser.setFiles(files).catch(() => {});
+    }
+  );
 }
 browser.on('disconnected', () => process.exit(0));
 
