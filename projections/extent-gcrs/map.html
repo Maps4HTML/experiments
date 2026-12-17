@@ -2,6 +2,9 @@
 <!--
   One frame of the extent-gcrs comparison, built from
   templates/full-page/index.html. ?impl= picks the implementation.
+  The <map is="web-map"> stands in for a future, native map viewer element;
+  the <mapml-viewer> inside it is its JavaScript fallback, which only runs
+  where the <map> doesn't become a viewer (Safari, and every browser on iOS).
 -->
 <html lang="en">
   <head>
@@ -33,7 +36,7 @@
         <output id="result" for="capture read"></output>
       </div>
       <div class="example-map">
-        <mapml-viewer projection="CBMTILE" zoom="4" lat="48" lon="-55" controls>
+        <map is="web-map" projection="CBMTILE" zoom="4" lat="48" lon="-55" controls>
           <map-caption>A box, and the box read back from its extent in gcrs</map-caption>
           <map-layer label="Canada Base Map - Transportation" checked>
             <map-extent units="CBMTILE" checked hidden>
@@ -50,11 +53,28 @@
               .read { stroke: #06c; stroke-width: 3; stroke-dasharray: 10 8; fill: none; }
             </map-style>
           </map-layer>
-        </mapml-viewer>
+          <mapml-viewer projection="CBMTILE" zoom="4" lat="48" lon="-55" controls>
+            <map-caption>A box, and the box read back from its extent in gcrs</map-caption>
+            <map-layer label="Canada Base Map - Transportation" checked>
+              <map-extent units="CBMTILE" checked hidden>
+                <map-input name="z" type="zoom" min="0" max="18"></map-input>
+                <map-input name="y" type="location" units="tilematrix" axis="row"></map-input>
+                <map-input name="x" type="location" units="tilematrix" axis="column"></map-input>
+                <map-link rel="tile" tref="https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBMT3978/MapServer/tile/{z}/{y}/{x}"></map-link>
+              </map-extent>
+            </map-layer>
+            <map-layer id="boxes" label="Boxes" checked>
+              <map-meta name="cs" content="pcrs"></map-meta>
+              <map-style>
+                .drawn { stroke: #c00; stroke-width: 4; fill: none; }
+                .read { stroke: #06c; stroke-width: 3; stroke-dasharray: 10 8; fill: none; }
+              </map-style>
+            </map-layer>
+          </mapml-viewer>
+        </map>
       </div>
       <script>
-        const map = document.querySelector('mapml-viewer');
-        const boxes = document.querySelector('#boxes');
+        let map, boxes;
         const metaField = document.querySelector('#meta');
         const result = document.querySelector('#result');
 
@@ -122,12 +142,25 @@
         document.querySelector('#read').addEventListener('click', () =>
           draw(null, metaField.value)
         );
-        customElements.whenDefined('mapml-viewer').then(async () => {
+
+        // The map is whichever becomes a viewer: the <map>, or, where customized
+        // built-ins aren't supported (Safari, iOS), its <mapml-viewer> fallback.
+        // Each is set up as it's defined.
+        const webMap = document.querySelector('map[is="web-map"]');
+        customElements.whenDefined('web-map').then(() => {
+          if ('whenReady' in webMap) setUpMap(webMap);
+        });
+        customElements.whenDefined('mapml-viewer').then(() => {
+          if (!('whenReady' in webMap)) setUpMap(webMap.querySelector('mapml-viewer'));
+        });
+        async function setUpMap(viewer) {
+          map = viewer;
+          boxes = map.querySelector('#boxes');
           // Copy > Extent, in the map's context menu, copies in gcrs
           M.options.defaultExtCoor = 'gcrs';
           await map.whenLayersReady();
           document.querySelector('#capture').click();
-        });
+        }
       </script>
       <!-- /code -->
     </main>

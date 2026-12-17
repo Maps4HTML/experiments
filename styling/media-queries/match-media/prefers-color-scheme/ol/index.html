@@ -29,39 +29,50 @@
           </map-layer>
         </template>
 
-        <mapml-viewer projection="OSMTILE" zoom="11" lat="44.436108753775116" lon="-103.75024795532228" controls controlslist="static" static>
+        <map is="web-map" projection="OSMTILE" zoom="11" lat="44.436108753775116" lon="-103.75024795532228" controls controlslist="static" static>
           <map-caption>Spearfish, South Dakota, in the colour scheme the user prefers</map-caption>
-        </mapml-viewer>
+          <mapml-viewer projection="OSMTILE" zoom="11" lat="44.436108753775116" lon="-103.75024795532228" controls controlslist="static" static>
+            <map-caption>Spearfish, South Dakota, in the colour scheme the user prefers</map-caption>
+          </mapml-viewer>
+        </map>
 
         <script>
-          const map = document.querySelector('mapml-viewer');
           const themes = document.querySelector('#themes').content;
           const light = themes.querySelector('#light').cloneNode(true);
           const dark = themes.querySelector('#dark').cloneNode(true);
           [light, dark].forEach((layer) => layer.removeAttribute('id'));
 
-          customElements
-            .whenDefined('mapml-viewer')
+          // The map is whichever becomes a viewer: the <map>, or, where customized
+          // built-ins aren't supported (Safari, iOS), its <mapml-viewer> fallback.
+          // Each is set up as it's defined.
+          const webMap = document.querySelector('map[is="web-map"]');
+          customElements.whenDefined('web-map').then(() => {
+            if ('whenReady' in webMap) setUpMap(webMap);
+          });
+          customElements.whenDefined('mapml-viewer').then(() => {
+            if (!('whenReady' in webMap)) setUpMap(webMap.querySelector('mapml-viewer'));
+          });
+          function setUpMap(map) {
             // whenReady() does not settle in every implementation, so the handler
             // is not allowed to wait on it indefinitely.
-            .then(() => Promise.race([map.whenReady(), new Promise((go) => setTimeout(go, 1500))]))
-            .then(() => {
-            const prefersDark = map.matchMedia('(prefers-color-scheme: dark)');
+            Promise.race([map.whenReady(), new Promise((go) => setTimeout(go, 1500))]).then(() => {
+              const prefersDark = map.matchMedia('(prefers-color-scheme: dark)');
 
-            // Only one layer is ever in the document, so the other's tiles and
-            // stylesheet are never fetched — the same end the media attribute
-            // reaches by declaring both and letting the user agent choose.
-            function applyTheme() {
-              const wanted = prefersDark.matches ? dark : light;
-              const current = map.querySelector('map-layer');
-              if (current === wanted) return;
-              map.appendChild(wanted);
-              if (current) current.remove();
-            }
+              // Only one layer is ever in the document, so the other's tiles and
+              // stylesheet are never fetched — the same end the media attribute
+              // reaches by declaring both and letting the user agent choose.
+              function applyTheme() {
+                const wanted = prefersDark.matches ? dark : light;
+                const current = map.querySelector(':scope > map-layer');
+                if (current === wanted) return;
+                map.appendChild(wanted);
+                if (current) current.remove();
+              }
 
-            prefersDark.addEventListener('change', applyTheme);
-            applyTheme();
-          });
+              prefersDark.addEventListener('change', applyTheme);
+              applyTheme();
+            });
+          }
         </script>
         <!-- /code -->
       </div>

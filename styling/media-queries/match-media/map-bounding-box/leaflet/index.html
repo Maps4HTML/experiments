@@ -2,6 +2,9 @@
 <!--
   One frame of the map-bounding-box matchMedia comparison, built from
   templates/full-page/index.html.
+  The <map is="web-map"> stands in for a future, native map viewer element;
+  the <mapml-viewer> inside it is its JavaScript fallback, which only runs
+  where the <map> doesn't become a viewer (Safari, and every browser on iOS).
 -->
 <html lang="en">
   <head>
@@ -19,7 +22,7 @@
         <output>Capture a view, then zoom out past 14 and pan away from it.</output>
       </div>
       <div class="example-map">
-        <mapml-viewer projection="OSMTILE" zoom="14" lat="45.406314" lon="-75.6883335" controls controlslist="static">
+        <map is="web-map" projection="OSMTILE" zoom="14" lat="45.406314" lon="-75.6883335" controls controlslist="static">
           <map-caption>A captured rectangle that appears only while it overlaps the map</map-caption>
           <map-layer label="OpenStreetMap" checked>
             <map-link rel="license" title="© OpenStreetMap contributors CC BY-SA" href="https://www.openstreetmap.org/copyright"></map-link>
@@ -30,15 +33,34 @@
               <map-link rel="tile" tref="https://tile.openstreetmap.org/{z}/{x}/{y}.png"></map-link>
             </map-extent>
           </map-layer>
-        </mapml-viewer>
+          <mapml-viewer projection="OSMTILE" zoom="14" lat="45.406314" lon="-75.6883335" controls controlslist="static">
+            <map-caption>A captured rectangle that appears only while it overlaps the map</map-caption>
+            <map-layer label="OpenStreetMap" checked>
+              <map-link rel="license" title="© OpenStreetMap contributors CC BY-SA" href="https://www.openstreetmap.org/copyright"></map-link>
+              <map-extent units="OSMTILE" checked hidden>
+                <map-input name="z" type="zoom" value="18" min="0" max="18"></map-input>
+                <map-input name="x" type="location" units="tilematrix" axis="column" min="0" max="262144"></map-input>
+                <map-input name="y" type="location" units="tilematrix" axis="row" min="0" max="262144"></map-input>
+                <map-link rel="tile" tref="https://tile.openstreetmap.org/{z}/{x}/{y}.png"></map-link>
+              </map-extent>
+            </map-layer>
+          </mapml-viewer>
+        </map>
       </div>
       <script>
-        const map = document.querySelector('mapml-viewer');
+        // The map is whichever became a viewer: the <map>, or, where customized
+        // built-ins aren't supported (Safari, iOS), its <mapml-viewer> fallback.
+        function getMap() {
+          const map = document.querySelector('map[is="web-map"]');
+          return 'whenReady' in map ? map : map.querySelector('mapml-viewer');
+        }
+
         const capture = document.querySelector('.capture');
         const status = document.querySelector('output');
 
         capture.addEventListener('click', () => {
           capture.disabled = true;
+          const map = getMap();
 
           // The map's own extent, in projected coordinates — the same units the
           // map-top-left-* / map-bottom-right-* media features are expressed in.

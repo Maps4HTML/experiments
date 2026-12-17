@@ -11,17 +11,31 @@
       <h1 class="visually-hidden">The Canada Base Map vector tiles in Canada Lambert, from remote MapML, styled and rendered by MapML.js</h1>
       <div class="example-map">
         <!-- code -->
-        <mapml-viewer projection="CBMT3978" zoom="4" lat="58" lon="-96" controls controlslist="static" static>
+        <map is="web-map" projection="CBMT3978" zoom="4" lat="58" lon="-96" controls controlslist="static" static>
           <map-caption>Canada Base Map – Transportation in the Canada Lambert projection, drawn from vector tiles in the reader's language</map-caption>
           <map-layer src="cbmt.mapml" checked></map-layer>
-        </mapml-viewer>
+          <mapml-viewer projection="CBMT3978" zoom="4" lat="58" lon="-96" controls controlslist="static" static>
+            <map-caption>Canada Base Map – Transportation in the Canada Lambert projection, drawn from vector tiles in the reader's language</map-caption>
+            <map-layer src="cbmt.mapml" checked></map-layer>
+          </mapml-viewer>
+        </map>
         <script>
+          // The map is whichever becomes a viewer: the <map>, or, where customized
+          // built-ins aren't supported (Safari, iOS), its <mapml-viewer> fallback.
+          // Each is set up as it's defined.
+          const webMap = document.querySelector('map[is="web-map"]');
+          customElements.whenDefined('web-map').then(() => {
+            if ('whenReady' in webMap) setUpMap(webMap);
+          });
+          customElements.whenDefined('mapml-viewer').then(() => {
+            if (!('whenReady' in webMap)) setUpMap(webMap.querySelector('mapml-viewer'));
+          });
+
           // There is no markup for describing a projection, so the page hands
           // the description over instead: the tile service's own grid, in
           // Canada Lambert (EPSG:3978). Its tiles are 512px, described as 256px
           // tiles at twice its resolutions, which cover the same ground.
-          customElements.whenDefined('mapml-viewer').then(() => {
-            const map = document.querySelector('mapml-viewer');
+          function setUpMap(map) {
             map.projection = map.defineCustomProjection(`{
               "projection": "CBMT3978",
               "proj4string": "+proj=lcc +lat_0=49 +lon_0=-95 +lat_1=49 +lat_2=77 +x_0=0 +y_0=0 +ellps=GRS80 +towgs84=0,0,0,0,0,0,0 +units=m +no_defs",
@@ -30,7 +44,7 @@
               "bounds": [[-34655613.4786, -30001471.16378328], [34655613.47869982, 37640131.723900005]],
               "tilesize": 256
             }`);
-          });
+          }
         </script>
         <!-- /code -->
       </div>

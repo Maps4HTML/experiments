@@ -11,7 +11,7 @@
       <h1 class="visually-hidden">The Canada Base Map vector tiles, declared inline, styled and rendered by MapML-MapLibre</h1>
       <div class="example-map">
         <!-- code -->
-        <mapml-viewer projection="OSMTILE" zoom="4" lat="58" lon="-96" controls controlslist="static" static>
+        <map is="web-map" projection="OSMTILE" zoom="4" lat="58" lon="-96" controls controlslist="static" static>
           <map-caption>Canada Base Map – Transportation, drawn from vector tiles in the reader's language</map-caption>
           <map-layer label="Canada Base Map – Transportation" checked>
             <map-link rel="license" href="https://open.canada.ca/en/open-government-licence-canada" title="Open Government Licence – Canada"></map-link>
@@ -24,7 +24,21 @@
               <map-link rel="tile" type="application/vnd.mapbox-vector-tile" tref="https://tiles.arcgis.com/tiles/HsjBaDykC1mjhXz9/arcgis/rest/services/CBMT_CBCT_3857_V_OSM/VectorTileServer/tile/{zed}/{why}/{ex}.pbf"></map-link>
             </map-extent>
           </map-layer>
-        </mapml-viewer>
+          <mapml-viewer projection="OSMTILE" zoom="4" lat="58" lon="-96" controls controlslist="static" static>
+            <map-caption>Canada Base Map – Transportation, drawn from vector tiles in the reader's language</map-caption>
+            <map-layer label="Canada Base Map – Transportation" checked>
+              <map-link rel="license" href="https://open.canada.ca/en/open-government-licence-canada" title="Open Government Licence – Canada"></map-link>
+              <map-link media="(prefers-lang: fr)" rel="stylesheet" type="application/vnd.maplibre-style+json" href="../../styles/root-fr.json"></map-link>
+              <map-link rel="stylesheet" type="application/vnd.maplibre-style+json" href="../../styles/root-en.json"></map-link>
+              <map-extent units="OSMTILE" checked hidden>
+                <map-input name="zed" type="zoom" min="0" max="18"></map-input>
+                <map-input name="ex" type="location" axis="column" units="tilematrix"></map-input>
+                <map-input name="why" type="location" axis="row" units="tilematrix"></map-input>
+                <map-link rel="tile" type="application/vnd.mapbox-vector-tile" tref="https://tiles.arcgis.com/tiles/HsjBaDykC1mjhXz9/arcgis/rest/services/CBMT_CBCT_3857_V_OSM/VectorTileServer/tile/{zed}/{why}/{ex}.pbf"></map-link>
+              </map-extent>
+            </map-layer>
+          </mapml-viewer>
+        </map>
         <!-- /code -->
       </div>
     </main>

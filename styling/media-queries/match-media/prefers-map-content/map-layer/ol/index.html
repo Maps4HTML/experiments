@@ -3,6 +3,9 @@
   One frame of the prefers-map-content matchMedia comparison, built from
   templates/full-page/index.html. The layer documents (msi.mapml and friends)
   live one folder up, shared by all three implementations.
+  The <map is="web-map"> stands in for a future, native map viewer element;
+  the <mapml-viewer> inside it is its JavaScript fallback, which only runs
+  where the <map> doesn't become a viewer (Safari, and every browser on iOS).
 -->
 <html lang="en">
   <head>
@@ -39,7 +42,7 @@
         <output>No preference expressed.</output>
       </div>
       <div class="example-map">
-        <mapml-viewer projection="CBMTILE" zoom="4" lat="60" lon="-90" controls controlslist="static" static>
+        <map is="web-map" projection="CBMTILE" zoom="4" lat="60" lon="-90" controls controlslist="static" static>
           <map-caption>Minimum annual snow and ice over Canada, in whichever form the reader prefers</map-caption>
           <map-layer label="Minimum snow and ice — WMS GetMap" src="../msi.mapml" checked
             data-media="((prefers-map-content: image) and (not (prefers-map-content: tile))) or (not ((prefers-map-content: tile) or (prefers-map-content: feature) or (prefers-map-content: table) or (prefers-map-content: image)))"></map-layer>
@@ -51,19 +54,35 @@
             data-media="(prefers-map-content: tile)"></map-layer>
           <map-layer label="Provinces and territories of Canada" src="../features.mapml" checked
             data-media="(prefers-map-content: feature)"></map-layer>
-        </mapml-viewer>
+          <mapml-viewer projection="CBMTILE" zoom="4" lat="60" lon="-90" controls controlslist="static" static>
+            <map-caption>Minimum annual snow and ice over Canada, in whichever form the reader prefers</map-caption>
+            <map-layer label="Minimum snow and ice — WMS GetMap" src="../msi.mapml" checked
+              data-media="((prefers-map-content: image) and (not (prefers-map-content: tile))) or (not ((prefers-map-content: tile) or (prefers-map-content: feature) or (prefers-map-content: table) or (prefers-map-content: image)))"></map-layer>
+            <map-layer label="Permanent snow and ice (94% or more) — WMS GetMap" src="../msi-94-plus.mapml" checked
+              data-media="((prefers-map-content: image) and (not (prefers-map-content: tile))) or (not ((prefers-map-content: tile) or (prefers-map-content: feature) or (prefers-map-content: table) or (prefers-map-content: image)))"></map-layer>
+            <map-layer label="Minimum snow and ice — tiled WMS GetMap" src="../msi-tiles.mapml" checked
+              data-media="(prefers-map-content: tile)"></map-layer>
+            <map-layer label="Permanent snow and ice (94% or more) — tiled WMS GetMap" src="../msi-94-plus-tiles.mapml" checked
+              data-media="(prefers-map-content: tile)"></map-layer>
+            <map-layer label="Provinces and territories of Canada" src="../features.mapml" checked
+              data-media="(prefers-map-content: feature)"></map-layer>
+          </mapml-viewer>
+        </map>
       </div>
       <iframe class="table-view" src="../../msi-tables/2000/map-features-2000-08-15.html"
         title="Minimum snow and ice described by province and territory" hidden></iframe>
       <script>
-        const map = document.querySelector('mapml-viewer');
+        let map;
+        // The map's own elements, not those of the fallback inside it.
+        const own = (root, selector) =>
+          [...root.querySelectorAll(selector)].filter((el) => el.closest('map, mapml-viewer') === root);
         const mapView = document.querySelector('.example-map');
         const buttons = [...document.querySelectorAll('[data-type]')];
         const report = document.querySelector('output');
         const tableView = document.querySelector('.table-view');
         // data-media, not media: on this page nothing is declarative, so the
         // query is inert markup until the handler reads it.
-        const layers = [...map.querySelectorAll('map-layer[data-media]')];
+        let layers;
 
         function applyPreferences() {
           const preferences = M.options.contentPreference;
@@ -84,27 +103,39 @@
           tableView.hidden = !prefersTable;
         }
 
-        customElements
-          .whenDefined('mapml-viewer')
+        // The map is whichever becomes a viewer: the <map>, or, where customized
+        // built-ins aren't supported (Safari, iOS), its <mapml-viewer> fallback.
+        // Each is set up as it's defined.
+        const webMap = document.querySelector('map[is="web-map"]');
+        customElements.whenDefined('web-map').then(() => {
+          if ('whenReady' in webMap) setUpMap(webMap);
+        });
+        customElements.whenDefined('mapml-viewer').then(() => {
+          if (!('whenReady' in webMap)) setUpMap(webMap.querySelector('mapml-viewer'));
+        });
+        function setUpMap(viewer) {
+          map = viewer;
+          layers = own(map, 'map-layer[data-media]');
+
           // whenReady() does not settle in every implementation, so the handler
           // is not allowed to wait on it indefinitely.
-          .then(() => Promise.race([map.whenReady(), new Promise((go) => setTimeout(go, 1500))]))
-          .then(() => {
-          M.options.contentPreference = M.options.contentPreference || [];
+          Promise.race([map.whenReady(), new Promise((go) => setTimeout(go, 1500))]).then(() => {
+            M.options.contentPreference = M.options.contentPreference || [];
 
-          buttons.forEach((button) => {
-            button.addEventListener('click', () => {
-              const preferences = M.options.contentPreference;
-              const at = preferences.indexOf(button.dataset.type);
-              if (at === -1) preferences.push(button.dataset.type);
-              else preferences.splice(at, 1);
-              button.setAttribute('aria-pressed', String(at === -1));
-              applyPreferences();
+            buttons.forEach((button) => {
+              button.addEventListener('click', () => {
+                const preferences = M.options.contentPreference;
+                const at = preferences.indexOf(button.dataset.type);
+                if (at === -1) preferences.push(button.dataset.type);
+                else preferences.splice(at, 1);
+                button.setAttribute('aria-pressed', String(at === -1));
+                applyPreferences();
+              });
             });
-          });
 
-          applyPreferences();
-        });
+            applyPreferences();
+          });
+        }
       </script>
       <!-- /code -->
     </main>

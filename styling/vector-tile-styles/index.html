@@ -23,7 +23,7 @@
 
     <main class="experiment-body">
       <table class="variant-matrix">
-        <caption class="visually-hidden">Content type by projection, all in &lt;mapml-viewer&gt;</caption>
+        <caption class="visually-hidden">Content type by projection, all in &lt;map&gt; with a &lt;mapml-viewer&gt; fallback</caption>
         <thead>
           <tr>
             <td></td>
@@ -48,7 +48,8 @@
         MapML-MapLibre and MapML-OpenLayers link the style document itself
         (<code>type="application/vnd.maplibre-style+json"</code>). MapML.js links
         <code>type="application/pmtiles+stylesheet"</code> modules generated from the same
-        document by <code>styles/build.mjs</code>. Every page is a <code>&lt;mapml-viewer&gt;</code>.
+        document by <code>styles/build.mjs</code>. Every page is a <code>&lt;map is="web-map"&gt;</code>
+        with a <code>&lt;mapml-viewer&gt;</code> fallback.
       </p>
       <p>
         The Canada Lambert column uses the same service's EPSG:3978 tiles and style, in a custom

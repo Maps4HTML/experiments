@@ -185,8 +185,10 @@ can name these tiles. The pages therefore define a custom projection,
     draws them on the tile matrix's grid and evaluates the style at its zoom.
     pmtiles archives stay OSMTILE-only everywhere: the PMTiles format is Web
     Mercator only.
-- The pages define the projection from a script after the map, in a
-  `customElements.whenDefined('mapml-viewer')` callback, as the
+- The pages define the projection from a script after the map, as the map
+  becomes a viewer: the `<map is="web-map">` as `web-map` is defined, or,
+  where it doesn't become one, its `<mapml-viewer>` fallback as
+  `mapml-viewer` is, as the
   [custom projection experiments](../../custom-projections/) do.
 
 ## Candidate issues

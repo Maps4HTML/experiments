@@ -3,6 +3,9 @@
   One frame of the <map-feature> API comparison, built from
   templates/full-page/index.html: the markup between the code markers is what
   the framing page shows and copies.
+  The <map is="web-map"> stands in for a future, native map viewer element;
+  the <mapml-viewer> inside it is its JavaScript fallback, which only runs
+  where the <map> doesn't become a viewer (Safari, and every browser on iOS).
 -->
 <html lang="en">
   <head>
@@ -43,7 +46,7 @@
         <button type="button" id="remove" disabled onclick="_doMan('remove')">Remove feature</button>
       </div>
       <div class="example-map">
-        <mapml-viewer projection="OSMTILE" zoom="1" lat="45.397778" lon="-75.705278" controls>
+        <map is="web-map" projection="OSMTILE" zoom="1" lat="45.397778" lon="-75.705278" controls>
           <map-layer label="OpenStreetMap" checked>
             <map-link rel="license" title="© OpenStreetMap contributors CC BY-SA" href="https://www.openstreetmap.org/copyright"></map-link>
             <map-extent units="OSMTILE" checked hidden>
@@ -53,7 +56,18 @@
               <map-link rel="tile" tref="https://tile.openstreetmap.org/{z}/{x}/{y}.png"></map-link>
             </map-extent>
           </map-layer>
-        </mapml-viewer>
+          <mapml-viewer projection="OSMTILE" zoom="1" lat="45.397778" lon="-75.705278" controls>
+            <map-layer label="OpenStreetMap" checked>
+              <map-link rel="license" title="© OpenStreetMap contributors CC BY-SA" href="https://www.openstreetmap.org/copyright"></map-link>
+              <map-extent units="OSMTILE" checked hidden>
+                <map-input name="z" type="zoom" value="18" min="0" max="18"></map-input>
+                <map-input name="x" type="location" units="tilematrix" axis="column" min="0" max="262144"></map-input>
+                <map-input name="y" type="location" units="tilematrix" axis="row" min="0" max="262144"></map-input>
+                <map-link rel="tile" tref="https://tile.openstreetmap.org/{z}/{x}/{y}.png"></map-link>
+              </map-extent>
+            </map-layer>
+          </mapml-viewer>
+        </map>
       </div>
       <textarea id="txt" readonly wrap="off" aria-label="Source of the last action"></textarea>
       <template id="empty-layer">
@@ -84,7 +98,10 @@
       </template>
       <script>
         function addMan() {
-          let map = document.querySelector('mapml-viewer');
+          // The <map>, or, where customized built-ins aren't supported (Safari,
+          // iOS), its <mapml-viewer> fallback.
+          let map = document.querySelector('map[is="web-map"]');
+          if (!('whenReady' in map)) map = map.querySelector('mapml-viewer');
           let man = document.querySelector('#hatman').content.firstElementChild.cloneNode(true);
           let layer = document.querySelector('#empty-layer').content.firstElementChild.cloneNode(true);
           map.appendChild(layer);
