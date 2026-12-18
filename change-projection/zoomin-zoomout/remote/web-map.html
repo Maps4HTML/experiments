@@ -38,7 +38,7 @@
         <div class="example-description">
           <p>
             The reference implementation. Zoom all the way out and in again to pass
-            through all four maps &mdash; but crossing between the Atlas of Canada map
+            through all three maps &mdash; but crossing between the Atlas of Canada map
             and the Canada Base Map, at zoom 5 to 6, it never settles. Changing the
             projection also moves the zoom by one, which puts the map back in the range
             of the map it just left, so the two keep swapping and nothing is drawn.
@@ -54,9 +54,7 @@
         <div class="example-description">
           <p>
             As in MapML-OpenLayers, the zoom survives the projection change, so every
-            boundary settles. The Arctic SDI map, at zoom 0 to 3, stays blank: MapLibre
-            fetches its tiles rather than loading them as images, and the Arctic
-            SDI's tile server does not allow cross-origin requests.
+            boundary settles.
           </p>
         </div>
       </article>
@@ -68,7 +66,7 @@
         </div>
         <div class="example-description">
           <p>
-            The same four documents and the same four <code>media</code> attributes,
+            The same three documents and the same three <code>media</code> attributes,
             drawn by OpenLayers. Here the zoom survives the projection change, so every
             boundary settles.
           </p>

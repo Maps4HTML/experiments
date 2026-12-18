@@ -1,0 +1,24 @@
+<mapml- lang="en" xmlns="http://www.w3.org/1999/xhtml">
+  <map-head>
+    <map-meta charset="utf-8"></map-meta>
+    <map-meta http-equiv="Content-Type" content="text/mapml"></map-meta>
+    <map-title>Canada Base Map - Transportation</map-title>
+    <!-- The projection is named, not described. What EPSG3573 is comes
+         from the page viewing this document. -->
+    <map-meta name="projection" content="EPSG3573"></map-meta>
+    <map-meta name="zoom" content="min=0,max=10"></map-meta>
+    <map-link rel="license" title="Canada Base Map © Natural Resources Canada" href="https://www.nrcan.gc.ca/earth-sciences/geography/topographic-information/free-data-geogratis/licence/17285"></map-link>
+  </map-head>
+  <map-body>
+    <map-extent units="EPSG3573" checked="checked" hidden="hidden">
+      <map-input name="z" type="zoom" min="0" max="10"></map-input>
+      <map-input name="w" type="width"></map-input>
+      <map-input name="h" type="height"></map-input>
+      <map-input name="xmin" type="location" units="pcrs" position="top-left" axis="easting"></map-input>
+      <map-input name="ymin" type="location" units="pcrs" position="bottom-left" axis="northing"></map-input>
+      <map-input name="xmax" type="location" units="pcrs" position="top-right" axis="easting"></map-input>
+      <map-input name="ymax" type="location" units="pcrs" position="top-left" axis="northing"></map-input>
+      <map-link rel="image" tref="https://maps.geogratis.gc.ca/wms/CBMT?SERVICE=WMS&amp;REQUEST=GetMap&amp;FORMAT=image/png&amp;TRANSPARENT=FALSE&amp;STYLES=&amp;VERSION=1.1.1&amp;LAYERS=CBMT&amp;WIDTH={w}&amp;HEIGHT={h}&amp;SRS=EPSG:3573&amp;BBOX={xmin},{ymin},{xmax},{ymax}"></map-link>
+    </map-extent>
+  </map-body>
+</mapml->

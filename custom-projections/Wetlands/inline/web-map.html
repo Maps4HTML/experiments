@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Pan-Arctic Wetlands &mdash; inline MapML in &lt;map is="web-map"&gt;</title>
+    <script src="../../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../../index.html">Experiments</a></p>
+      <h1>Pan-Arctic Wetlands, declared inline, in a <code>&lt;map is="web-map"&gt;</code></h1>
+      <p class="lede">
+        The same markup as the <a href="./"><code>&lt;mapml-viewer&gt;</code> version</a>, hosted
+        by the customized built-in <code>&lt;map is="web-map"&gt;</code>.
+      </p>
+      <p class="experiment-feature-tags" data-tags="projections api rel-query legends">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+      <nav class="experiment-nav" aria-labelledby="content-type-label">
+        <span class="experiment-nav-label" id="content-type-label">Content type</span>
+        <a href="web-map.html" aria-current="page">Inline</a>
+        <a href="../remote/web-map.html">Remote</a>
+      </nav>
+      <nav class="experiment-nav" aria-labelledby="root-element-label">
+        <span class="experiment-nav-label" id="root-element-label">Root element</span>
+        <a href="./">&lt;mapml-viewer&gt;</a>
+        <a href="web-map.html" aria-current="page">&lt;map&gt; with &lt;mapml-viewer&gt; fallback</a>
+      </nav>
+    </header>
+
+    <main class="examples" style="--example-min: 24rem">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="leaflet/web-map.html" title="The Pan-Arctic wetlands, declared inline in a web-map element, rendered by MapML.js" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="maplibre/web-map.html" title="The Pan-Arctic wetlands, declared inline in a web-map element, rendered by MapML-MapLibre" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="ol/web-map.html" title="The Pan-Arctic wetlands, declared inline in a web-map element, rendered by MapML-OpenLayers" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </article>
+    </main>
+
+    <footer class="experiment-footer">
+      <p>
+        The <code>&lt;map&gt;</code> stands in for a future, native map viewer element, and
+        holds a <code>&lt;mapml-viewer&gt;</code> as its JavaScript fallback, as in the
+        <a href="../../../interoperability/map-fallback/">"native" <code>&lt;map&gt;</code> fallback</a>
+        experiment. <code>is=</code> is a customized built-in element, which Safari, and every
+        browser on iOS, does not support: there, the <code>&lt;mapml-viewer&gt;</code> is the
+        map. Elsewhere, it stays inert.
+      </p>
+    </footer>
+
+  </body>
+</html>

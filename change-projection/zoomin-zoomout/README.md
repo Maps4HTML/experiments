@@ -7,15 +7,18 @@ the MapML.js column of the comparison pages.
 
 ## What the experiment does
 
-Four layers, each good for a different projection and a different band of zoom
+Three layers, each good for a different projection and a different band of zoom
 levels, declared in the layer's `media` attribute:
 
 | layer | projection | zoom band |
 |---|---|---|
-| Arctic SDI | EPSG3573 | 0–3 |
-| Atlas of Canada | ATLAS_POLAR_MAP | 4–5 |
+| Atlas of Canada | ATLAS_POLAR_MAP | 0–5 |
 | Canada Base Map | CBMTILE | 6–8 |
 | Web Mercator base map | OSMTILE | 9–18 |
+
+Until 17 December 2026 there was a fourth, the Arctic SDI base map in EPSG3573
+at zoom 0–3; the Arctic SDI geoportal shut down for good that day, and the
+Atlas of Canada map took over its zoom levels.
 
 The page itself only picks the projection, in a `zoomend` handler keyed on the
 zoom number. Which layer draws then follows from the `media` attributes.
@@ -33,7 +36,7 @@ root elements):
 | zoomend | 6 | ATLAS_POLAR_MAP | handler sets CBMTILE |
 | … | | | forever |
 
-No layer is enabled at any point during the spin (`disabled` on all four), so
+No layer is enabled at any point during the spin (`disabled` on every layer), so
 the map is blank while it thrashes, and the zoom-in button goes disabled at 6.
 
 **Root cause.** The projection change does not preserve the zoom number: it
@@ -81,7 +84,7 @@ leaves the range of the projection *currently in use*:
 
 ```js
 const RANGES = {
-  EPSG3573: [0, 4], ATLAS_POLAR_MAP: [3, 6], CBMTILE: [5, 9], OSMTILE: [8, 18]
+  ATLAS_POLAR_MAP: [0, 6], CBMTILE: [5, 9], OSMTILE: [8, 18]
 };
 map.addEventListener('zoomend', () => {
   const [lo, hi] = RANGES[map.projection];
@@ -110,7 +113,6 @@ projection whose resolution is nearest the current one. Measured resolutions
 (m/px) from the live page:
 
 ```
-EPSG3573        38197.9  19099.0  9549.5  4774.7  2387.4  1193.7   596.8
 ATLAS_POLAR_MAP 33073.0  16536.5  8268.2  4134.1  2067.1  1033.5   516.8
 CBMTILE         38364.7  22489.6 13229.2  7937.5  4630.2  2645.8  1587.5  926.0  529.2  317.5 …
 OSMTILE        156543.0  78271.5 39135.8 19567.9  9783.9  4892.0  2446.0 1223.0  611.5  305.7 …
@@ -122,7 +124,6 @@ Nearest-level landings at this experiment's boundaries:
 |---|---|---|---|
 | ATLAS z5 | 1033.5 | CBMTILE z7 (926.0) | 10% |
 | ATLAS z6 | 516.8 | CBMTILE z8 (529.2) | 2% |
-| EPSG3573 z3 | 4774.7 | ATLAS z3 (4134.1) | 13% |
 | CBMTILE z8 | 529.2 | OSMTILE z8 (611.5) | 16% |
 
 Today MapML.js sends ATLAS z6 → CBMTILE z5 and OpenLayers sends it → CBMTILE z6

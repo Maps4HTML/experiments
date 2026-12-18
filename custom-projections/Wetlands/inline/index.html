@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Pan-Arctic Wetlands &mdash; inline MapML</title>
+    <script src="../../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../../index.html">Experiments</a></p>
+      <h1>Pan-Arctic Wetlands, declared inline</h1>
+      <p class="lede">
+        Wetlands across the Arctic &mdash; bog, fen, swamp, marsh, open water and snow and
+        ice &mdash; from the Pan-Arctic Wetland Inventory, over the Canada Base Map. Both
+        come from WMS servers that draw them in EPSG:3573, a Lambert azimuthal equal-area
+        projection centred on 100&deg;W, which the page describes with
+        <code>defineCustomProjection()</code>. The base map is one image of the whole
+        viewport; the wetlands are requested as 256-pixel tiles. Click the map to ask the
+        server what wetland class is there; the answer comes with the legend, which
+        explains the class number.
+      </p>
+      <p class="experiment-feature-tags" data-tags="projections api rel-query legends">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+      <nav class="experiment-nav" aria-labelledby="content-type-label">
+        <span class="experiment-nav-label" id="content-type-label">Content type</span>
+        <a href="./" aria-current="page">Inline</a>
+        <a href="../remote/">Remote</a>
+      </nav>
+      <nav class="experiment-nav" aria-labelledby="root-element-label">
+        <span class="experiment-nav-label" id="root-element-label">Root element</span>
+        <a href="./" aria-current="page">&lt;mapml-viewer&gt;</a>
+        <a href="web-map.html">&lt;map&gt; with &lt;mapml-viewer&gt; fallback</a>
+      </nav>
+    </header>
+
+    <main class="examples" style="--example-min: 24rem">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="leaflet/" title="The Pan-Arctic wetlands, declared inline, rendered by MapML.js" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="maplibre/" title="The Pan-Arctic wetlands, declared inline, rendered by MapML-MapLibre" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="ol/" title="The Pan-Arctic wetlands, declared inline, rendered by MapML-OpenLayers" loading="lazy" allowfullscreen></iframe>
+        </div>
+      </article>
+    </main>
+
+  </body>
+</html>

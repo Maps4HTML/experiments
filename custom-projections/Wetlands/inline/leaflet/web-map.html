@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Pan-Arctic Wetlands, inline web-map &mdash; MapML.js</title>
+    <script src="../../../../templates/experiment.js" data-impl="leaflet"></script>
+  </head>
+  <body class="full-page">
+    <main class="example">
+      <h1 class="visually-hidden">The Pan-Arctic wetlands, declared inline in a web-map element, rendered by MapML.js</h1>
+      <div class="example-map">
+        <!-- code -->
+        <map is="web-map" projection="EPSG3573" zoom="3" lat="64.094243" lon="-103.246" controls>
+          <map-caption>Wetlands across the Arctic, over the Canada Base Map, in a Lambert azimuthal equal-area projection centred on 100°W</map-caption>
+          <map-layer label="Canada Base Map - Transportation" checked>
+            <map-link rel="license" title="Canada Base Map &copy; Natural Resources Canada" href="https://www.nrcan.gc.ca/earth-sciences/geography/topographic-information/free-data-geogratis/licence/17285"></map-link>
+            <map-extent units="EPSG3573" checked hidden>
+              <map-input name="z" type="zoom" min="0" max="10"></map-input>
+              <map-input name="w" type="width"></map-input>
+              <map-input name="h" type="height"></map-input>
+              <map-input name="xmin" type="location" units="pcrs" position="top-left" axis="easting"></map-input>
+              <map-input name="ymin" type="location" units="pcrs" position="bottom-left" axis="northing"></map-input>
+              <map-input name="xmax" type="location" units="pcrs" position="top-right" axis="easting"></map-input>
+              <map-input name="ymax" type="location" units="pcrs" position="top-left" axis="northing"></map-input>
+              <map-link rel="image" tref="https://maps.geogratis.gc.ca/wms/CBMT?SERVICE=WMS&REQUEST=GetMap&FORMAT=image/png&TRANSPARENT=FALSE&STYLES=&VERSION=1.1.1&LAYERS=CBMT&WIDTH={w}&HEIGHT={h}&SRS=EPSG:3573&BBOX={xmin},{ymin},{xmax},{ymax}"></map-link>
+            </map-extent>
+          </map-layer>
+          <map-layer label="Pan-Arctic Wetland Inventory" checked opacity="0.5">
+            <map-link rel="legend" href="../../legend.html"></map-link>
+            <map-link rel="license" title="Wetland Inventory Dataset &copy; His Majesty the King in Right of Canada" href="https://app.geo.ca/en-ca/map-browser/record/8b83fd58-5953-4b80-8009-94d44ff89844"></map-link>
+            <map-extent units="EPSG3573" checked hidden>
+              <map-input name="z" type="zoom" min="0" max="10"></map-input>
+              <map-input name="txmin" type="location" rel="tile" units="tilematrix" position="top-left" axis="easting"></map-input>
+              <map-input name="tymin" type="location" rel="tile" units="tilematrix" position="bottom-left" axis="northing"></map-input>
+              <map-input name="txmax" type="location" rel="tile" units="tilematrix" position="top-right" axis="easting"></map-input>
+              <map-input name="tymax" type="location" rel="tile" units="tilematrix" position="top-left" axis="northing"></map-input>
+              <map-link rel="tile" tref="https://datacube.services.geo.ca/wrapper/ogc/pan-arctic-wetland-inventory?REQUEST=GetMap&SERVICE=WMS&VERSION=1.3.0&FORMAT=image/png&STYLES=official&TRANSPARENT=TRUE&LAYERS=pan-arctic-wetland-inventory&WIDTH=256&HEIGHT=256&CRS=EPSG:3573&BBOX={txmin},{tymin},{txmax},{tymax}"></map-link>
+              <map-input name="w" type="width"></map-input>
+              <map-input name="h" type="height"></map-input>
+              <map-input name="xmin" type="location" units="pcrs" position="top-left" axis="easting"></map-input>
+              <map-input name="ymin" type="location" units="pcrs" position="bottom-left" axis="northing"></map-input>
+              <map-input name="xmax" type="location" units="pcrs" position="top-right" axis="easting"></map-input>
+              <map-input name="ymax" type="location" units="pcrs" position="top-left" axis="northing"></map-input>
+              <map-input name="i" type="location" units="map" axis="i"></map-input>
+              <map-input name="j" type="location" units="map" axis="j"></map-input>
+              <map-link rel="query" tref="https://datacube.services.geo.ca/wrapper/ogc/pan-arctic-wetland-inventory?REQUEST=GetFeatureInfo&SERVICE=WMS&VERSION=1.3.0&INFO_FORMAT=application/json&FORMAT=image/png&STYLES=official&TRANSPARENT=TRUE&LAYERS=pan-arctic-wetland-inventory&QUERY_LAYERS=pan-arctic-wetland-inventory&WIDTH={w}&HEIGHT={h}&CRS=EPSG:3573&BBOX={xmin},{ymin},{xmax},{ymax}&I={i}&J={j}"></map-link>
+              <map-link rel="query" tref="../../legend.html?W={w}&H={h}"></map-link>
+            </map-extent>
+          </map-layer>
+          <mapml-viewer projection="EPSG3573" zoom="3" lat="64.094243" lon="-103.246" controls>
+            <map-caption>Wetlands across the Arctic, over the Canada Base Map, in a Lambert azimuthal equal-area projection centred on 100°W</map-caption>
+            <map-layer label="Canada Base Map - Transportation" checked>
+              <map-link rel="license" title="Canada Base Map &copy; Natural Resources Canada" href="https://www.nrcan.gc.ca/earth-sciences/geography/topographic-information/free-data-geogratis/licence/17285"></map-link>
+              <map-extent units="EPSG3573" checked hidden>
+                <map-input name="z" type="zoom" min="0" max="10"></map-input>
+                <map-input name="w" type="width"></map-input>
+                <map-input name="h" type="height"></map-input>
+                <map-input name="xmin" type="location" units="pcrs" position="top-left" axis="easting"></map-input>
+                <map-input name="ymin" type="location" units="pcrs" position="bottom-left" axis="northing"></map-input>
+                <map-input name="xmax" type="location" units="pcrs" position="top-right" axis="easting"></map-input>
+                <map-input name="ymax" type="location" units="pcrs" position="top-left" axis="northing"></map-input>
+                <map-link rel="image" tref="https://maps.geogratis.gc.ca/wms/CBMT?SERVICE=WMS&REQUEST=GetMap&FORMAT=image/png&TRANSPARENT=FALSE&STYLES=&VERSION=1.1.1&LAYERS=CBMT&WIDTH={w}&HEIGHT={h}&SRS=EPSG:3573&BBOX={xmin},{ymin},{xmax},{ymax}"></map-link>
+              </map-extent>
+            </map-layer>
+            <map-layer label="Pan-Arctic Wetland Inventory" checked opacity="0.5">
+              <map-link rel="legend" href="../../legend.html"></map-link>
+              <map-link rel="license" title="Wetland Inventory Dataset &copy; His Majesty the King in Right of Canada" href="https://app.geo.ca/en-ca/map-browser/record/8b83fd58-5953-4b80-8009-94d44ff89844"></map-link>
+              <map-extent units="EPSG3573" checked hidden>
+                <map-input name="z" type="zoom" min="0" max="10"></map-input>
+                <map-input name="txmin" type="location" rel="tile" units="tilematrix" position="top-left" axis="easting"></map-input>
+                <map-input name="tymin" type="location" rel="tile" units="tilematrix" position="bottom-left" axis="northing"></map-input>
+                <map-input name="txmax" type="location" rel="tile" units="tilematrix" position="top-right" axis="easting"></map-input>
+                <map-input name="tymax" type="location" rel="tile" units="tilematrix" position="top-left" axis="northing"></map-input>
+                <map-link rel="tile" tref="https://datacube.services.geo.ca/wrapper/ogc/pan-arctic-wetland-inventory?REQUEST=GetMap&SERVICE=WMS&VERSION=1.3.0&FORMAT=image/png&STYLES=official&TRANSPARENT=TRUE&LAYERS=pan-arctic-wetland-inventory&WIDTH=256&HEIGHT=256&CRS=EPSG:3573&BBOX={txmin},{tymin},{txmax},{tymax}"></map-link>
+                <map-input name="w" type="width"></map-input>
+                <map-input name="h" type="height"></map-input>
+                <map-input name="xmin" type="location" units="pcrs" position="top-left" axis="easting"></map-input>
+                <map-input name="ymin" type="location" units="pcrs" position="bottom-left" axis="northing"></map-input>
+                <map-input name="xmax" type="location" units="pcrs" position="top-right" axis="easting"></map-input>
+                <map-input name="ymax" type="location" units="pcrs" position="top-left" axis="northing"></map-input>
+                <map-input name="i" type="location" units="map" axis="i"></map-input>
+                <map-input name="j" type="location" units="map" axis="j"></map-input>
+                <map-link rel="query" tref="https://datacube.services.geo.ca/wrapper/ogc/pan-arctic-wetland-inventory?REQUEST=GetFeatureInfo&SERVICE=WMS&VERSION=1.3.0&INFO_FORMAT=application/json&FORMAT=image/png&STYLES=official&TRANSPARENT=TRUE&LAYERS=pan-arctic-wetland-inventory&QUERY_LAYERS=pan-arctic-wetland-inventory&WIDTH={w}&HEIGHT={h}&CRS=EPSG:3573&BBOX={xmin},{ymin},{xmax},{ymax}&I={i}&J={j}"></map-link>
+                <map-link rel="query" tref="../../legend.html?W={w}&H={h}"></map-link>
+              </map-extent>
+            </map-layer>
+          </mapml-viewer>
+        </map>
+        <script>
+          // EPSG:3573 is not a built-in projection, and there is no markup for
+          // describing one, so the page hands the description over instead.
+          // defineCustomProjection() stands in for the browser API that would accept it.
+          // The map is whichever becomes a viewer: the <map>, or, where customized
+          // built-ins aren't supported (Safari, iOS), its <mapml-viewer> fallback.
+          // Each is set up as it's defined, before its layers start.
+          const webMap = document.querySelector('map[is="web-map"]');
+          customElements.whenDefined('web-map').then(() => {
+            if ('whenReady' in webMap) setUpMap(webMap);
+          });
+          customElements.whenDefined('mapml-viewer').then(() => {
+            if (!('whenReady' in webMap)) setUpMap(webMap.querySelector('mapml-viewer'));
+          });
+          function setUpMap(map) {
+            map.projection = map.defineCustomProjection(`{
+              "projection": "EPSG3573",
+              "proj4string": "+proj=laea +lat_0=90 +lon_0=-100 +x_0=0 +y_0=0 +ellps=WGS84 +datum=WGS84 +units=m +no_defs",
+              "origin": [-4889334.802955, 4889334.802955],
+              "resolutions": [38197.92815, 19098.96407, 9549.482037, 4774.741019, 2387.370509, 1193.685255, 596.8426273, 298.4213137, 149.2106568, 74.60532841, 37.30266421],
+              "bounds": [[-4594983, 4507258], [4655569, -4562485]],
+              "tilesize": 256
+            }`);
+          }
+        </script>
+        <!-- /code -->
+      </div>
+    </main>
+  </body>
+</html>
