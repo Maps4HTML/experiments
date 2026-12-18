@@ -63021,6 +63021,8 @@ var uue = "data:image/x-icon;base64,AAABAAEAEBAAAAEAIABoBAAAFgAAACgAAAAQAAAAIAAA
 :host(mapml-viewer[frameborder="0"]) { border-width: 0; }
 :host(mapml-viewer[hidden]) { display: none !important; }
 .container { position: absolute; inset: 0; }
+.maplibregl-canvas-container.maplibregl-interactive.mapml-static,
+.maplibregl-canvas-container.maplibregl-interactive.mapml-static:active { cursor: auto; }
 ${cH}
 ${uH}
 ${mH}
@@ -63857,7 +63859,7 @@ ${rle}`, e.appendChild(t), this.#i = document.createElement("style"), this.#i.te
 			e.dragRotate
 		];
 		for (let e of n) e && (t ? e.disable() : e.enable());
-		this.#f.nav?._updateZoomButtons(), this.dispatchEvent(new CustomEvent("mapml:staticchanged"));
+		e.getCanvasContainer().classList.toggle("mapml-static", t), this.#f.nav?._updateZoomButtons(), this.dispatchEvent(new CustomEvent("mapml:staticchanged"));
 	}
 	#Ze() {
 		this.#r && this.matches(":fullscreen") ? (this.#B ??= this.static, this.static = !1) : this.#B !== void 0 && (this.static = this.#B, this.#B = void 0);

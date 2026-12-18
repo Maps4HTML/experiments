@@ -21616,9 +21616,11 @@ class bT extends e_ {
 const ET = (
   /* css */
   `
+/* ol.css right-aligns the text; MapML.js and MapLibre start-align it. */
 .ol-attribution {
   font-family: 'Helvetica Neue', Arial, Helvetica, sans-serif;
   font-size: 12px;
+  text-align: start;
 }
 
 /* Collapsed: the whole control is just the circular button — strip OL's
@@ -21714,8 +21716,9 @@ img.mapml-cg-logo {
    ported from MapML.js mapml.css (.shortcuts-button / .shortcuts-dialog).
    The compound selector outranks OL's own .ol-control button sizing rule
    (block, 1.375em square, white text), which would otherwise squash the
-   label into a tiny circle. */
-.ol-attribution .shortcuts-button {
+   label into a tiny circle, and its .ol-touch .ol-control button rule
+   (font-size: 1.5em), which would enlarge the label on touch devices. */
+.ol-control.ol-attribution .shortcuts-button {
   display: inline-block;
   width: auto;
   height: auto;
@@ -31305,15 +31308,14 @@ class ZL {
     return a;
   }
   _onPointerMove(t) {
-    var s;
+    var r;
     if (t.dragging) return;
-    const n = this._map.getOverlayContainerStopEvent().contains(t.originalEvent.target) ? null : this._featureAtPixel(t.pixel), r = this._map.getTargetElement();
-    if (n) {
-      r && (r.style.cursor = "pointer");
-      const o = ((s = this._subRingAt(n, t.pixel)) == null ? void 0 : s.link) ?? n._featureLink;
-      o ? (this._tooltipEl.hidden = !0, this._tooltip.setPosition(void 0), this.showLinkPreview(o)) : (this.hideLinkPreview(), this._tooltipEl.textContent = this._featureCaption(n._featureEl), this._tooltipEl.hidden = !1, this._tooltip.setPosition(t.coordinate));
+    const n = this._map.getOverlayContainerStopEvent().contains(t.originalEvent.target) ? null : this._featureAtPixel(t.pixel);
+    if (this._map.getViewport().classList.toggle("mapml-interactive", !!n), n) {
+      const s = ((r = this._subRingAt(n, t.pixel)) == null ? void 0 : r.link) ?? n._featureLink;
+      s ? (this._tooltipEl.hidden = !0, this._tooltip.setPosition(void 0), this.showLinkPreview(s)) : (this.hideLinkPreview(), this._tooltipEl.textContent = this._featureCaption(n._featureEl), this._tooltipEl.hidden = !1, this._tooltip.setPosition(t.coordinate));
     } else
-      r && (r.style.cursor = ""), this._tooltipEl.hidden = !0, this._tooltip.setPosition(void 0), this.hideLinkPreview();
+      this._tooltipEl.hidden = !0, this._tooltip.setPosition(void 0), this.hideLinkPreview();
   }
   // Keyboard focus on a feature shows its caption at `coordinate`, as
   // MapML.js geometry.js `_handleFocus` opens the feature's Leaflet tooltip
@@ -39267,6 +39269,14 @@ const o1 = (i) => class extends i {
       "@media (forced-colors: active) { :host { --mapml-focus-ring-color: Highlight; } }",
       // The map's own focus ring is the crosshair's `.mapml-outline`.
       ":host(:focus) { outline: none; }",
+      // Map cursors, as Leaflet's: grab over a map that can be dragged
+      // (.leaflet-grab, see _toggleStatic), pointer over a feature
+      // (.leaflet-interactive, see FeatureInteraction), and auto over the
+      // controls and popups (.leaflet-control, .leaflet-popup-pane).
+      ".ol-viewport.mapml-grab { cursor: grab; }",
+      ".ol-viewport.mapml-grab:active { cursor: grabbing; }",
+      ".ol-viewport.mapml-interactive, .ol-viewport.mapml-interactive:active { cursor: pointer; }",
+      ".ol-overlaycontainer, .ol-overlaycontainer-stopevent { cursor: auto; }",
       ".mapml-container { position: relative; width: 100%; height: 100%; }"
     ].join(`
 `);
@@ -39422,7 +39432,7 @@ const o1 = (i) => class extends i {
     const t = !this.hasAttribute("static");
     this._map.getInteractions().forEach((e) => {
       e.setActive(t);
-    }), this._updateZoomButtons();
+    }), this._map.getViewport().classList.toggle("mapml-grab", t), this._updateZoomButtons();
   }
   // Fullscreen is for using the map, so a static map isn't static while it
   // is fullscreen. Leaving fullscreen brings back the state from before.
