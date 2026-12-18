@@ -27,7 +27,7 @@
             </map-extent>
           </map-layer>
           <map-layer label="Pan-Arctic Wetland Inventory" checked opacity="0.5">
-            <map-link rel="legend" href="../../legend.html"></map-link>
+            <map-link rel="legend" href="../../legend.png"></map-link>
             <map-link rel="license" title="Wetland Inventory Dataset &copy; His Majesty the King in Right of Canada" href="https://app.geo.ca/en-ca/map-browser/record/8b83fd58-5953-4b80-8009-94d44ff89844"></map-link>
             <map-extent units="EPSG3573" checked hidden>
               <map-input name="z" type="zoom" min="0" max="10"></map-input>
@@ -45,7 +45,6 @@
               <map-input name="i" type="location" units="map" axis="i"></map-input>
               <map-input name="j" type="location" units="map" axis="j"></map-input>
               <map-link rel="query" tref="https://datacube.services.geo.ca/wrapper/ogc/pan-arctic-wetland-inventory?REQUEST=GetFeatureInfo&SERVICE=WMS&VERSION=1.3.0&INFO_FORMAT=application/json&FORMAT=image/png&STYLES=official&TRANSPARENT=TRUE&LAYERS=pan-arctic-wetland-inventory&QUERY_LAYERS=pan-arctic-wetland-inventory&WIDTH={w}&HEIGHT={h}&CRS=EPSG:3573&BBOX={xmin},{ymin},{xmax},{ymax}&I={i}&J={j}"></map-link>
-              <map-link rel="query" tref="../../legend.html?W={w}&H={h}"></map-link>
             </map-extent>
           </map-layer>
         </mapml-viewer>
