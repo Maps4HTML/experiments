@@ -1,0 +1,49 @@
+<!doctype html>
+<!--
+  One frame of the inline hreflang comparison, built from the use-case
+  template: the markup between the code markers is what the framing page
+  shows and copies.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Choosing content by language, inline — MapML.js (Leaflet)</title>
+    <script src="../../../../templates/experiment.js" data-impl="leaflet"></script>
+  </head>
+  <body class="full-page">
+    <main class="example">
+      <h1 class="visually-hidden">A basemap in the map's language, chosen with hreflang, declared inline, rendered by MapML.js</h1>
+      <div class="example-map">
+        <!-- code -->
+        <mapml-viewer projection="OSMTILE" zoom="4" lat="52.07950600379697" lon="-85.61090083272045" controls controlslist="static" static>
+          <map-caption>A basemap labelled in the map's language</map-caption>
+          <map-layer label="CBMT / CBCT" checked>
+            <!-- One licence and one set of labels per language, told apart by
+                 hreflang: only those in the map's language are used, and the
+                 other labels' tiles are never requested. The roads and places
+                 have no hreflang: every map draws them. -->
+            <map-link rel="license" hreflang="en" title="Open Government Licence – Canada" href="https://open.canada.ca/en/open-government-licence-canada"></map-link>
+            <map-link rel="license" hreflang="fr" title="Licence du gouvernement ouvert – Canada" href="https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada"></map-link>
+            <map-extent units="OSMTILE" checked hidden>
+              <map-input name="z" type="zoom" value="15" min="0" max="15"></map-input>
+              <map-input name="y" type="location" units="tilematrix" axis="row" min="0" max="32768"></map-input>
+              <map-input name="x" type="location" units="tilematrix" axis="column" min="0" max="32768"></map-input>
+              <map-link rel="tile" tref="https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBMT_CBCT_GEOM_3857/MapServer/tile/{z}/{y}/{x}?m4h=t"></map-link>
+              <map-link rel="tile" hreflang="en" tref="https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBMT_TXT_3857/MapServer/tile/{z}/{y}/{x}?m4h=t"></map-link>
+              <map-link rel="tile" hreflang="fr" tref="https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBCT_TXT_3857/MapServer/tile/{z}/{y}/{x}?m4h=t"></map-link>
+            </map-extent>
+          </map-layer>
+        </mapml-viewer>
+        <!-- /code -->
+      </div>
+    </main>
+    <script>
+      // The comparison page's language switch: ?lang=en or ?lang=fr is the
+      // map's lang; without it, the map's language is unknown (lang=""), so
+      // it is the browser's (mapml-extension provides it), else English.
+      document.querySelector('mapml-viewer').lang =
+        new URLSearchParams(location.search).get('lang') || '';
+    </script>
+  </body>
+</html>

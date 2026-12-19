@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Choosing content by language — from remote MapML</title>
+    <script src="../../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb">
+        <a data-home href="../../../index.html">Experiments</a> ›
+        <a href="../">Choosing content by language</a>
+      </p>
+      <h1>Choosing content by language with <code>hreflang</code>, from remote MapML</h1>
+      <p class="lede">
+        The layer is a <code>&lt;map-layer src&gt;</code>, and the basemap's English and French
+        versions are two documents that link each other with
+        <code>&lt;map-link rel="alternate" hreflang&gt;</code>. The layer loads the one in the map's
+        language.
+      </p>
+      <p class="experiment-feature-tags" data-tags="content-negotiation locale">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+      <nav class="experiment-nav" aria-labelledby="content-type-label">
+        <span class="experiment-nav-label" id="content-type-label">Content type</span>
+        <a href="../inline/">Inline</a>
+        <a href="./" aria-current="page">Remote</a>
+      </nav>
+      <nav class="experiment-nav" aria-labelledby="language-label" data-language-switch>
+        <span class="experiment-nav-label" id="language-label">Map language</span>
+        <a href="?lang=en" hreflang="en" lang="en">English</a>
+        <a href="?lang=fr" hreflang="fr" lang="fr">Français</a>
+        <a href="./">Unknown: the browser's</a>
+      </nav>
+    </header>
+
+    <main class="examples" style="--example-min: 24rem">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="leaflet/" title="A basemap in the map's language, chosen with hreflang, from remote MapML, rendered by MapML.js" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            The layer starts at <code>cbmt-en.mapml</code>. In French, it follows that document's <code>rel="alternate" hreflang="fr"</code> link to <code>cbmt-fr.mapml</code>, as it would follow an alternate in the map's projection: watch the layer's name in the layer control.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="maplibre/" title="A basemap in the map's language, chosen with hreflang, from remote MapML, rendered by MapML-MapLibre" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            Each document lists itself among its alternates, as HTML pages do, so the layer knows the language of the one it has and loads another only when that is not the map's.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="ol/" title="A basemap in the map's language, chosen with hreflang, from remote MapML, rendered by MapML-OpenLayers" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>
+            The licence is in each document's own language, so it changes with the document: no <code>hreflang</code> is needed on it here.
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="experiment-footer">
+      <p>
+        The map's language is its <code>lang</code>: <code>lang="en"</code> or
+        <code>lang="fr"</code> on the viewer or an ancestor, the languages the map's controls
+        come in. These frames are English pages, so the language switch above sets the
+        viewer's own <code>lang</code>. Left unknown (<code>lang=""</code>), the map takes your
+        browser's language, which the
+        <a href="https://maps4html.org/web-map-doc/docs/extension/features">MapML extension</a>
+        provides, and without it, English. With no alternative in that language, the map uses
+        <code>hreflang="x-default"</code>, then English.
+      </p>
+    </footer>
+    <script>
+      // The map language switch: pass ?lang= on to the frames, and mark the
+      // current choice.
+      const lang = new URLSearchParams(location.search).get('lang');
+      if (lang) {
+        for (const frame of document.querySelectorAll('.example-map iframe')) {
+          frame.src = frame.getAttribute('src') + '?lang=' + encodeURIComponent(lang);
+        }
+      }
+      for (const a of document.querySelectorAll('[data-language-switch] a')) {
+        if (new URL(a.href).searchParams.get('lang') === lang) {
+          a.setAttribute('aria-current', 'page');
+        }
+      }
+    </script>
+  </body>
+</html>

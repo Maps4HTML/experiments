@@ -7,12 +7,12 @@ from Natural Resources Canada's ArcGIS tile service:
 https://tiles.arcgis.com/tiles/HsjBaDykC1mjhXz9/arcgis/rest/services/CBMT_CBCT_3857_V_OSM/VectorTileServer
 ```
 
-It paints them with a MapLibre style in this folder, chosen by the reader's
-language:
+It paints them with a MapLibre style in this folder, chosen by the map's
+language with `hreflang` (see the [hreflang experiment](../i18n/hreflang/)):
 
 ```html
-<map-link media="(prefers-lang: fr)" rel="stylesheet" type="application/vnd.maplibre-style+json" href="./root-fr.json"></map-link>
-<map-link media="(prefers-lang: en)" rel="stylesheet" type="application/vnd.maplibre-style+json" href="./root-en.json"></map-link>
+<map-link rel="stylesheet" hreflang="fr" type="application/vnd.maplibre-style+json" href="./root-fr.json"></map-link>
+<map-link rel="stylesheet" hreflang="en" type="application/vnd.maplibre-style+json" href="./root-en.json"></map-link>
 ```
 
 | File               | What it is                                                                     |

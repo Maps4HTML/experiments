@@ -15,11 +15,11 @@
         (CBMT), drawn by three renderers from one style: the tile service's own MapLibre style
         document. MapML-MapLibre and MapML-OpenLayers read the document; MapML.js reads a
         pmtiles stylesheet module generated from it. Zoom in and compare the roads, shields,
-        icons, patterns and labels. The labels are in French when your browser prefers French
-        (<code>media="(prefers-lang: fr)"</code> on the French stylesheet), and in English
-        otherwise.
+        icons, patterns and labels. The labels are in the map's language, which
+        <code>hreflang</code> on the English and French stylesheets chooses between: English
+        here, as the page is in English.
       </p>
-      <p class="experiment-feature-tags" data-tags="mvt pbf locale media-queries content-negotiation">
+      <p class="experiment-feature-tags" data-tags="mvt pbf locale content-negotiation">
         <span class="experiment-nav-label">Feature tags</span>
       </p>
       <nav class="experiment-nav" aria-labelledby="content-type-label">

@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Choosing content by language</title>
+    <script src="../../templates/experiment.js"></script>
+    <style>
+      .shots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin: 0.75rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .shots img {
+        max-width: 14rem;
+        height: auto;
+        border: 1px solid var(--experiment-border);
+        border-radius: 6px;
+      }
+      .shots figcaption {
+        font-size: 0.875rem;
+        color: var(--experiment-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../index.html">Experiments</a></p>
+      <h1>Choosing content by language with <code>hreflang</code></h1>
+      <p class="lede">
+        A bilingual basemap: the Canada Base Map – Transportation, labelled in English or in
+        French, with its licence in the same language. The author offers both, marking each
+        <code>&lt;map-link&gt;</code> with the language of what it links to, and the map uses the
+        one in its own language. This is content negotiation done by the client, the way HTML
+        and HTTP already choose a representation by language.
+      </p>
+      <p class="experiment-feature-tags" data-tags="content-negotiation locale">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+    </header>
+
+    <main class="experiment-body">
+      <table class="variant-matrix">
+        <caption class="visually-hidden">Content type</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col"><code>&lt;mapml-viewer&gt;</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Inline</th>
+            <td><a href="inline/">All three implementations</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Remote</th>
+            <td><a href="remote/">All three implementations</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        The two content types use the two things <code>hreflang</code> does. Inline, links of the
+        same <code>rel</code> with <code>hreflang</code> are alternatives to one another: label
+        tiles and licences here, stylesheets in the
+        <a href="../../styling/vector-tile-styles/">vector tile styles</a> experiment, and only
+        those in the map's language are enabled. Remote, <code>rel="alternate"</code> links with
+        <code>hreflang</code> name whole documents in other languages, and the layer loads the
+        one in the map's language, as it loads one in the map's projection.
+      </p>
+      <p>
+        The map's language is <code>en</code> or <code>fr</code> when the viewer or an ancestor
+        says so with <code>lang</code>, the languages the map's controls are available in.
+        Otherwise it is the browser's, when the MapML extension provides it, else English. The
+        best match is the same language tag, its prefix (<code>fr</code> for <code>fr-CA</code>),
+        or another tag of the same language; then <code>x-default</code>; then English.
+      </p>
+
+      <h2>The two outcomes</h2>
+      <div class="shots">
+        <figure>
+          <img src="en.png" alt="The Canada Base Map with English labels.">
+          <figcaption>In English</figcaption>
+        </figure>
+        <figure>
+          <img src="fr.png" alt="The Canada Base Map with French labels.">
+          <figcaption>En français</figcaption>
+        </figure>
+      </div>
+    </main>
+
+    <footer class="experiment-footer">
+      <p>
+        This replaces the <code>prefers-lang</code> media feature, which is deprecated: a
+        language is not a property of the medium, and a media query had to spell out every
+        outcome, the fallback included. <code>hreflang</code> says only what each link is, and the
+        fallback to English is built in.
+      </p>
+      <p>
+        Related: <a href="../map-chrome-i18n/">Localization of map UI</a>, where the same
+        <code>lang</code> chooses the language of the map's controls.
+      </p>
+    </footer>
+  </body>
+</html>

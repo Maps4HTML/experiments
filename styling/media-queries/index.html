@@ -15,8 +15,8 @@
         box, and the reader may prefer one kind of map content over another. These experiments
         query that environment the way CSS queries the viewport — with media features named
         <code>map-projection</code>, <code>map-zoom</code>, <code>map-top-left-easting</code>
-        and friends, plus the preference features <code>prefers-map-content</code>,
-        <code>prefers-color-scheme</code> and <code>prefers-lang</code>.
+        and friends, plus the preference features <code>prefers-map-content</code> and
+        <code>prefers-color-scheme</code>.
       </p>
       <p class="experiment-feature-tags" data-tags="media-queries content-negotiation projections css map-select">
         <span class="experiment-nav-label">Feature tags</span>
@@ -84,11 +84,6 @@
             <td><a href="media-attribute/prefers-color-scheme/">All three implementations</a></td>
             <td><a href="match-media/prefers-color-scheme/">All three implementations</a></td>
           </tr>
-          <tr>
-            <th scope="row"><code>prefers-lang</code></th>
-            <td><a href="media-attribute/prefers-lang/">All three implementations</a></td>
-            <td><a href="match-media/prefers-lang/">All three implementations</a></td>
-          </tr>
         </tbody>
       </table>
 
@@ -117,9 +112,10 @@
 
     <footer class="experiment-footer">
       <p>
-        <code>prefers-lang</code> is under review: language selection is what
-        <code>hreflang</code> is for, and a language is arguably not a media feature at all.
-        The two <code>prefers-lang</code> pages are kept as the record of that experiment.
+        The <code>prefers-lang</code> media feature is deprecated: a language is not a property
+        of the medium, and choosing between alternatives in different languages is what
+        <code>hreflang</code> is for. See
+        <a href="../../i18n/hreflang/">Choosing content by language</a>.
       </p>
       <p>
         See the

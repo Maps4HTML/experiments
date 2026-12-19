@@ -120,19 +120,21 @@ in the module's header.
 
 ## Choosing the language
 
-Each layer has two stylesheet links, the French one first:
+Each layer has two stylesheet links, one per language:
 
 ```html
-<map-link media="(prefers-lang: fr)" rel="stylesheet" … href="…fr…"></map-link>
-<map-link rel="stylesheet" … href="…en…"></map-link>
+<map-link rel="stylesheet" hreflang="fr" … href="…fr…"></map-link>
+<map-link rel="stylesheet" hreflang="en" … href="…en…"></map-link>
 ```
 
-A vector tile link uses the first enabled stylesheet in document order
-(CONTRACT.md "Vector tile stylesheets"), so French readers get French labels
-and everyone else English. The globe experiment puts
-`media="(prefers-lang: en)"` on the English link as well, so a reader whose
-language is neither gets no style and a blank map. In French it also hits the
-MapML-MapLibre defect below.
+Links of the same `rel` with `hreflang` are alternatives: only the one in the
+map's language is enabled, the other is `disabled` from the start, and a
+vector tile link uses the first enabled stylesheet (CONTRACT.md "Vector tile
+stylesheets"). The map's language is the page's here (`<html lang="en">`), so
+the labels are English; a `lang="fr"` viewer would get French ones, and a
+viewer in neither language the browser's, else English. See the
+[hreflang experiment](../../i18n/hreflang/). (These pages used the
+`prefers-lang` media feature before; it is deprecated.)
 
 ## MapML-OpenLayers changes this experiment needed
 
@@ -194,12 +196,13 @@ can name these tiles. The pages therefore define a custom projection,
 ## Candidate issues
 
 1. **MapML-MapLibre: a stylesheet link disabled by its `media` while loading
-   throws an unhandled rejection.** With the globe's markup (both links
-   media-gated) in a French browser, the page throws
+   throws an unhandled rejection.** With the globe's former markup (both
+   links gated by `prefers-lang` media) in a French browser, the page threw
    `<map-link> was torn down before stylesheet loaded`, every time. It comes
    from `packages/mapml-maplibre/src/elements/map-link.ts`, which rejects
    `#pmtilesStyleReady` on teardown when nothing is awaiting it. The map draws
-   correctly. The globe page itself shows the error in French.
+   correctly. The globe now chooses with `hreflang`, which disables the
+   other link before it loads, so it no longer shows the error.
 2. **The implementations draw different tiles at the same zoom.** MapML-MapLibre
    asks for MapLibre's 512px tiles a zoom lower than the tile matrix's
    (prushforth/MapML-MapLibre#3, CONTRACT.md "Vector tile zooms"), so here it
@@ -234,10 +237,9 @@ can name these tiles. The pages therefore define a custom projection,
    inline MapML.js frame here misses about half the time when the three maps
    load together. From a static server it loads in under 200 ms. The modules
    already avoid waiting for the sprite: it's handed over as the rules'
-   `sheet`, which protomaps awaits before drawing. Also, MapML.js starts
-   importing a stylesheet module when its `<map-link>` connects, before its
-   `media` query is evaluated, so English readers here download the French
-   module as well.
+   `sheet`, which protomaps awaits before drawing. (MapML.js used to import
+   the French module here as well, as a stylesheet's `media` query is
+   evaluated after it starts loading; `hreflang` disables it first.)
 7. **MapML.js and MapML-OpenLayers: a custom projection's `tilesize` is
    ignored by tile links.** `defineCustomProjection()` accepts
    `"tilesize": 512` (or 1024, 2048, 4096) and records it in the projection's

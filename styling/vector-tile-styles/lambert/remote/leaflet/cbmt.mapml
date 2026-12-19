@@ -2,8 +2,8 @@
   <map-head>
     <map-title>Canada Base Map – Transportation (Canada Lambert)</map-title>
     <map-link rel="license" href="https://open.canada.ca/en/open-government-licence-canada" title="Open Government Licence – Canada"></map-link>
-    <map-link media="(prefers-lang: fr)" rel="stylesheet" type="application/pmtiles+stylesheet" href="../../../styles/lambert/cbmt-fr.js"></map-link>
-    <map-link rel="stylesheet" type="application/pmtiles+stylesheet" href="../../../styles/lambert/cbmt-en.js"></map-link>
+    <map-link rel="stylesheet" hreflang="fr" type="application/pmtiles+stylesheet" href="../../../styles/lambert/cbmt-fr.js"></map-link>
+    <map-link rel="stylesheet" hreflang="en" type="application/pmtiles+stylesheet" href="../../../styles/lambert/cbmt-en.js"></map-link>
   </map-head>
   <map-body>
     <map-extent units="CBMT3978" checked="checked" hidden="hidden">

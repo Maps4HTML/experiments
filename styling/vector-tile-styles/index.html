@@ -14,9 +14,10 @@
         One set of vector tiles, the Canada Base Map – Transportation (CBMT), and one style for
         them, the tile service's own MapLibre style document, drawn by MapML.js, MapML-MapLibre and
         MapML-OpenLayers. Each implementation links the style in the format its renderer reads,
-        and a <code>media="(prefers-lang: fr)"</code> stylesheet gives French readers French labels.
+        with English and French stylesheets, of which <code>hreflang</code> chooses the one in
+        the map's language.
       </p>
-      <p class="experiment-feature-tags" data-tags="mvt pbf projections locale media-queries">
+      <p class="experiment-feature-tags" data-tags="mvt pbf projections locale content-negotiation">
         <span class="experiment-nav-label">Feature tags</span>
       </p>
     </header>
@@ -57,10 +58,10 @@
         only, so its maps there are empty. MapML-MapLibre and MapML-OpenLayers draw them.
       </p>
       <p>
-        Both languages' stylesheets are in each layer: the French one carries
-        <code>media="(prefers-lang: fr)"</code>, and the English one, after it, carries no
-        <code>media</code>. A vector tile link uses the first enabled stylesheet in document
-        order, so English is the fallback for every language but French.
+        Both languages' stylesheets are in each layer, with <code>hreflang="fr"</code> and
+        <code>hreflang="en"</code>: only the one in the map's language is enabled, and a vector
+        tile link uses the first enabled stylesheet. These pages are in English, so their maps
+        are; see the <a href="../../i18n/hreflang/">hreflang experiment</a> for the choice.
       </p>
       <p>
         See the <a href="README.md">notes on this experiment</a> for how the MapML.js stylesheet is
