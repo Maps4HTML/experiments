@@ -41,7 +41,8 @@
     <script>
       // The comparison page's language switch: ?lang=en or ?lang=fr is the
       // map's lang; without it, the map's language is unknown (lang=""), so
-      // it is the browser's (mapml-extension provides it), else English.
+      // it is the browser's: mapml-extension's, else navigator.language,
+      // else English.
       document.querySelector('mapml-viewer').lang =
         new URLSearchParams(location.search).get('lang') || '';
     </script>

@@ -42707,7 +42707,8 @@ var PF = Object.freeze({
 	en: PF
 }), LF = PF;
 function RF(e) {
-	return { ...e };
+	let { lang: t, ...n } = e;
+	return n;
 }
 var zF = {
 	implementation: "maplibre",
@@ -42741,7 +42742,7 @@ function BF() {
 	if (typeof n != "object" || !n) return;
 	let r = n;
 	r.locale &&= {
-		...PF,
+		...RF(PF),
 		...r.locale
 	}, Object.assign(zF.options, r);
 	let i = zF.options.featureIndexOverlayOption;
@@ -49385,7 +49386,7 @@ function JH(e, t) {
 // src/core/hreflang.ts
 var YH = (e) => (e ?? "").trim().toLowerCase(), XH = (e) => (e ?? "").toLowerCase().split(/\s+/).filter(Boolean).sort().join(" ");
 function ZH(e) {
-	return VF(e).lang || "en";
+	return e.matches(":lang(fr)") ? "fr" : e.matches(":lang(en)") ? "en" : zF.options.locale.lang || (typeof navigator < "u" ? navigator.language : "") || "en";
 }
 function QH(e, t, n = !0) {
 	let r = (e) => e.split("-")[0] ?? "", i = e.map(YH).filter((e) => e), a = YH(t).split("-"), o = a[0] ?? "";

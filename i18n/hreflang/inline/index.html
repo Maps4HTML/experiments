@@ -79,9 +79,11 @@
         <code>lang="fr"</code> on the viewer or an ancestor, the languages the map's controls
         come in. These frames are English pages, so the language switch above sets the
         viewer's own <code>lang</code>. Left unknown (<code>lang=""</code>), the map takes your
-        browser's language, which the
+        browser's language: the one the
         <a href="https://maps4html.org/web-map-doc/docs/extension/features">MapML extension</a>
-        provides, and without it, English. With no alternative in that language, the map uses
+        provides, else your browser's preferred language (Chrome:
+        <code>chrome://settings/languages</code>; Firefox: Settings › Language), else
+        English. With no alternative in that language, the map uses
         <code>hreflang="x-default"</code>, then English.
       </p>
     </footer>
