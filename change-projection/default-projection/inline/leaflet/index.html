@@ -11,7 +11,7 @@
       <h1 class="visually-hidden">A map of Canada with no projection declared, declared inline, rendered by MapML.js</h1>
       <div class="example-map">
         <!-- code -->
-        <mapml-viewer zoom="4" lat="47.5" lon="-80" controls controlslist="search static" static>
+        <mapml-viewer lang="" zoom="4" lat="47.5" lon="-80" controls controlslist="search static" static>
           <map-caption>Topographic map of Canada</map-caption>
           <map-layer label="Topo base" checked>
             <map-meta name="extent" content="top-left-easting=-19959237, top-left-northing=13854059, bottom-right-easting=-1174073, bottom-right-northing=4647371"></map-meta>
@@ -26,6 +26,8 @@
               <map-input name="xmax" type="location" units="pcrs" position="top-right" axis="easting"></map-input>
               <map-input name="ymax" type="location" units="pcrs" position="top-left" axis="northing"></map-input>
               <map-link rel="image" tref="https://maps.geogratis.gc.ca/wms/toporama_en?SERVICE=WMS&REQUEST=GetMap&FORMAT=image/jpeg&TRANSPARENT=FALSE&STYLES=&VERSION=1.3.0&LAYERS=WMS-Toporama&WIDTH={w}&HEIGHT={h}&CRS=EPSG:3857&BBOX={xmin},{ymin},{xmax},{ymax}&m4h=t"></map-link>
+              <map-link rel="image" hreflang="en" tref="https://maps.geogratis.gc.ca/wms/toporama_en?SERVICE=WMS&REQUEST=GetMap&FORMAT=image/jpeg&TRANSPARENT=FALSE&STYLES=&VERSION=1.3.0&LAYERS=WMS-Toporama&WIDTH={w}&HEIGHT={h}&CRS=EPSG:3857&BBOX={xmin},{ymin},{xmax},{ymax}&m4h=t"></map-link>
+              <map-link rel="image" hreflang="fr" tref="https://maps.geogratis.gc.ca/wms/toporama_fr?SERVICE=WMS&REQUEST=GetMap&FORMAT=image/jpeg&TRANSPARENT=FALSE&STYLES=&VERSION=1.3.0&LAYERS=SCW-Toporama&WIDTH={w}&HEIGHT={h}&CRS=EPSG:3857&BBOX={xmin},{ymin},{xmax},{ymax}&m4h=t"></map-link>
             </map-extent>
             <map-extent units="CBMTILE" label="CBMT - Lambert" checked>
               <map-input name="z" type="zoom" min="0" max="18"></map-input>
