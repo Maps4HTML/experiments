@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Content in the map's language</title>
+    <script src="../../templates/experiment.js"></script>
+    <style>
+      .shots {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 0.75rem;
+        margin: 0.75rem 0 0;
+        padding: 0;
+        list-style: none;
+      }
+      .shots img {
+        max-width: 14rem;
+        height: auto;
+        border: 1px solid var(--experiment-border);
+        border-radius: 6px;
+      }
+      .shots figcaption {
+        font-size: 0.875rem;
+        color: var(--experiment-muted);
+      }
+    </style>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../index.html">Experiments</a></p>
+      <h1>Content in the map's language with <code>lang</code> and <code>hreflang</code></h1>
+      <p class="lede">
+        A bilingual map of Canada's provincial and territorial capitals, on the Canada Base Map –
+        Transportation, labelled in English or in French, with its licence in the same language. The
+        author offers both, and the map uses the ones in its own language. Links are marked with the
+        language of what they link to, <code>&lt;map-link hreflang&gt;</code>: this is content
+        negotiation done by the client, the way HTML and HTTP already choose a representation by
+        language. Names are marked with the language they're written in, <code>lang</code>: a layer
+        may have several <code>&lt;map-title&gt;</code>s, a map several
+        <code>&lt;map-caption&gt;</code>s, and a feature several
+        <code>&lt;map-featurecaption&gt;</code>s, and the one whose language best matches the map's
+        names the layer in the layer control, the map for assistive technology (its
+        <code>aria-label</code>), or the feature (its tooltip, and its name as a keyboard focus
+        stop). This follows SVG 2, where sibling <code>&lt;title&gt;</code> elements in different
+        languages are alternatives, and the user agent uses the one that best matches the user's
+        language.
+      </p>
+      <p class="experiment-feature-tags" data-tags="content-negotiation locale">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+    </header>
+
+    <main class="experiment-body">
+      <table class="variant-matrix">
+        <caption class="visually-hidden">Content type</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col"><code>&lt;mapml-viewer&gt;</code> / <code>&lt;gcds-ext-map&gt;</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Inline</th>
+            <td><a href="inline/">All four implementations</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Remote</th>
+            <td><a href="remote/">All four implementations</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        There is no <code>&lt;map is="web-map"&gt;</code> variant: the GC Design System component
+        has no counterpart to it.
+      </p>
+      <p>
+        The two content types use the two things <code>hreflang</code> does. Inline, links of the
+        same <code>rel</code> with <code>hreflang</code> are alternatives to one another: label
+        tiles and licences here, stylesheets in the
+        <a href="../../styling/vector-tile-styles/">vector tile styles</a> experiment, and only
+        those in the map's language are enabled. Remote, <code>rel="alternate"</code> links with
+        <code>hreflang</code> name whole documents in other languages, and the layer loads the
+        one in the map's language, as it loads one in the map's projection.
+      </p>
+      <p>
+        A title's language is, as in HTML, that of its <code>lang</code> attribute or, without one,
+        of its nearest ancestor's. Inline, that is the layer, the viewer or the page; in a remote
+        document, its <code>&lt;mapml-&gt;</code> element, never the page that shows it. A title in
+        no language at all is the default, as <code>x-default</code> is for <code>hreflang</code>.
+        The two content types show the consequence. Inline, an untagged title takes the viewer's or
+        the page's language, which may not be the one it is written in: the capitals layer's English
+        title is French in a French map. Remote, it takes its document's language, or none, and
+        either way it works.
+      </p>
+      <p>
+        The map's language is <code>en</code> or <code>fr</code> when the viewer or an ancestor
+        says so with <code>lang</code>, the languages the map's controls are available in.
+        Otherwise it is the browser's: the one the MapML extension provides, else the
+        browser's preferred language, else English. Links and titles are chosen the same way: the
+        same language tag, its prefix (<code>fr</code> for <code>fr-CA</code>), or another tag of
+        the same language; then <code>x-default</code> or a title in no language; then English;
+        then the first.
+      </p>
+
+      <h2>The basemap's two outcomes</h2>
+      <div class="shots">
+        <figure>
+          <img src="en.png" alt="The Canada Base Map with English labels.">
+          <figcaption>In English</figcaption>
+        </figure>
+        <figure>
+          <img src="fr.png" alt="The Canada Base Map with French labels.">
+          <figcaption>En français</figcaption>
+        </figure>
+      </div>
+    </main>
+
+    <footer class="experiment-footer">
+      <p>
+        <code>hreflang</code> replaces the <code>prefers-lang</code> media feature, which is
+        deprecated: a language is not a property of the medium, and a media query had to spell out
+        every outcome, the fallback included. <code>hreflang</code> says only what each link is,
+        and the fallback to English is built in.
+      </p>
+      <p>
+        A <code>&lt;map-title&gt;</code> names its layer over the layer's <code>label</code>
+        attribute, whatever its language: <code>label</code> is used only when there is no title.
+      </p>
+      <p>
+        Each capital has a small popup (<code>&lt;map-properties&gt;</code>), so that it responds to
+        the pointer: hovering a feature with neither a popup nor a link shows nothing, as the pointer
+        goes through it to the map. Its two paragraphs, in English and French, each have their own
+        <code>lang</code>: a popup isn't chosen by language.
+      </p>
+      <p>
+        Related: <a href="../map-chrome-i18n/">Localization of map UI</a>, where the same
+        <code>lang</code> chooses the language of the map's controls.
+      </p>
+    </footer>
+  </body>
+</html>

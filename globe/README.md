@@ -8,7 +8,7 @@ https://tiles.arcgis.com/tiles/HsjBaDykC1mjhXz9/arcgis/rest/services/CBMT_CBCT_3
 ```
 
 It paints them with a MapLibre style in this folder, chosen by the map's
-language with `hreflang` (see the [hreflang experiment](../i18n/hreflang/)):
+language with `hreflang` (see the [hreflang experiment](../i18n/lang-hreflang/)):
 
 ```html
 <map-link rel="stylesheet" hreflang="fr" type="application/vnd.maplibre-style+json" href="./root-fr.json"></map-link>

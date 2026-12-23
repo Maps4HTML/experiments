@@ -1,0 +1,138 @@
+<!doctype html>
+<!--
+  One frame of the inline lang and hreflang comparison, built from the use-case
+  template: the markup between the code markers is what the framing page
+  shows and copies.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Content in the map's language, inline — MapML-OpenLayers</title>
+    <script src="../../../../templates/experiment.js" data-impl="openlayers"></script>
+  </head>
+  <body class="full-page">
+    <main class="example">
+      <h1 class="visually-hidden">A map named, labelled and licensed in the map's language, chosen by lang and hreflang, declared inline, rendered by MapML-OpenLayers</h1>
+      <div class="example-map">
+        <!-- code -->
+        <mapml-viewer static controlslist="static" projection="OSMTILE" zoom="3" lat="56.156955" lon="-65.572001" controls>
+          <map-caption lang="en">Canada's provincial and territorial capitals</map-caption>
+          <map-caption lang="fr">Les capitales provinciales et territoriales du Canada</map-caption>
+          <map-layer checked>
+            <!-- Every title has its own lang: the one in the map's language
+                 names the layer in the layer control. -->
+            <map-title lang="en">Canada Base Map – Transportation</map-title>
+            <map-title lang="fr">Carte de base du Canada – Transport</map-title>
+            <map-link rel="license" hreflang="en" title="Open Government Licence – Canada" href="https://open.canada.ca/en/open-government-licence-canada"></map-link>
+            <map-link rel="license" hreflang="fr" title="Licence du gouvernement ouvert – Canada" href="https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada"></map-link>
+            <map-extent units="OSMTILE" checked hidden>
+              <map-input name="z" type="zoom" value="15" min="0" max="15"></map-input>
+              <map-input name="y" type="location" units="tilematrix" axis="row" min="0" max="32768"></map-input>
+              <map-input name="x" type="location" units="tilematrix" axis="column" min="0" max="32768"></map-input>
+              <map-link rel="tile" tref="https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBMT_CBCT_GEOM_3857/MapServer/tile/{z}/{y}/{x}?m4h=t"></map-link>
+              <map-link rel="tile" hreflang="en" tref="https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBMT_TXT_3857/MapServer/tile/{z}/{y}/{x}?m4h=t"></map-link>
+              <map-link rel="tile" hreflang="fr" tref="https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBCT_TXT_3857/MapServer/tile/{z}/{y}/{x}?m4h=t"></map-link>
+            </map-extent>
+          </map-layer>
+          <map-layer checked>
+            <!-- The English title has no lang, so it is in the language of
+                 its ancestors: the viewer's, or the page's. In a French map,
+                 both titles are French, and the first one is used. -->
+            <map-title>Provincial and territorial capitals</map-title>
+            <map-title lang="fr">Capitales provinciales et territoriales</map-title>
+            <map-meta name="projection" content="OSMTILE"></map-meta>
+            <map-meta name="cs" content="gcrs"></map-meta>
+            <map-feature>
+              <map-featurecaption lang="en">Victoria, British Columbia</map-featurecaption>
+              <map-featurecaption lang="fr">Victoria (Colombie-Britannique)</map-featurecaption>
+              <map-properties><p lang="en">Capital of British Columbia</p><p lang="fr">Capitale de la Colombie-Britannique</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-123.3656 48.4284</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption lang="en">Edmonton, Alberta</map-featurecaption>
+              <map-featurecaption lang="fr">Edmonton (Alberta)</map-featurecaption>
+              <map-properties><p lang="en">Capital of Alberta</p><p lang="fr">Capitale de l'Alberta</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-113.4909 53.5461</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption lang="en">Regina, Saskatchewan</map-featurecaption>
+              <map-featurecaption lang="fr">Regina (Saskatchewan)</map-featurecaption>
+              <map-properties><p lang="en">Capital of Saskatchewan</p><p lang="fr">Capitale de la Saskatchewan</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-104.6189 50.4452</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption lang="en">Winnipeg, Manitoba</map-featurecaption>
+              <map-featurecaption lang="fr">Winnipeg (Manitoba)</map-featurecaption>
+              <map-properties><p lang="en">Capital of Manitoba</p><p lang="fr">Capitale du Manitoba</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-97.1384 49.8951</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption lang="en">Toronto, Ontario</map-featurecaption>
+              <map-featurecaption lang="fr">Toronto (Ontario)</map-featurecaption>
+              <map-properties><p lang="en">Capital of Ontario</p><p lang="fr">Capitale de l'Ontario</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-79.3832 43.6532</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption lang="en">Quebec City, Quebec</map-featurecaption>
+              <map-featurecaption lang="fr">Québec (Québec)</map-featurecaption>
+              <map-properties><p lang="en">Capital of Quebec</p><p lang="fr">Capitale du Québec</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-71.2080 46.8139</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption lang="en">Fredericton, New Brunswick</map-featurecaption>
+              <map-featurecaption lang="fr">Fredericton (Nouveau-Brunswick)</map-featurecaption>
+              <map-properties><p lang="en">Capital of New Brunswick</p><p lang="fr">Capitale du Nouveau-Brunswick</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-66.6431 45.9636</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption lang="en">Halifax, Nova Scotia</map-featurecaption>
+              <map-featurecaption lang="fr">Halifax (Nouvelle-Écosse)</map-featurecaption>
+              <map-properties><p lang="en">Capital of Nova Scotia</p><p lang="fr">Capitale de la Nouvelle-Écosse</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-63.5752 44.6488</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption lang="en">Charlottetown, Prince Edward Island</map-featurecaption>
+              <map-featurecaption lang="fr">Charlottetown (Île-du-Prince-Édouard)</map-featurecaption>
+              <map-properties><p lang="en">Capital of Prince Edward Island</p><p lang="fr">Capitale de l'Île-du-Prince-Édouard</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-63.1311 46.2382</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption lang="en">St. John's, Newfoundland and Labrador</map-featurecaption>
+              <map-featurecaption lang="fr">St. John's (Terre-Neuve-et-Labrador)</map-featurecaption>
+              <map-properties><p lang="en">Capital of Newfoundland and Labrador</p><p lang="fr">Capitale de Terre-Neuve-et-Labrador</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-52.7126 47.5615</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption lang="en">Whitehorse, Yukon</map-featurecaption>
+              <map-featurecaption lang="fr">Whitehorse (Yukon)</map-featurecaption>
+              <map-properties><p lang="en">Capital of Yukon</p><p lang="fr">Capitale du Yukon</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-135.0568 60.7212</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption lang="en">Yellowknife, Northwest Territories</map-featurecaption>
+              <map-featurecaption lang="fr">Yellowknife (Territoires du Nord-Ouest)</map-featurecaption>
+              <map-properties><p lang="en">Capital of the Northwest Territories</p><p lang="fr">Capitale des Territoires du Nord-Ouest</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-114.3718 62.4540</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption lang="en">Iqaluit, Nunavut</map-featurecaption>
+              <map-featurecaption lang="fr">Iqaluit (Nunavut)</map-featurecaption>
+              <map-properties><p lang="en">Capital of Nunavut</p><p lang="fr">Capitale du Nunavut</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-68.5170 63.7467</map-coordinates></map-point></map-geometry>
+            </map-feature>
+          </map-layer>
+        </mapml-viewer>
+        <!-- /code -->
+      </div>
+    </main>
+    <script>
+      // The comparison page's language switch: ?lang=en or ?lang=fr is the
+      // map's lang; without it, the map's language is unknown (lang=""), so
+      // it is the browser's: mapml-extension's, else navigator.language,
+      // else English.
+      document.querySelector('mapml-viewer').lang =
+        new URLSearchParams(location.search).get('lang') || '';
+    </script>
+  </body>
+</html>

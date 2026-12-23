@@ -133,7 +133,7 @@ vector tile link uses the first enabled stylesheet (CONTRACT.md "Vector tile
 stylesheets"). The map's language is the page's here (`<html lang="en">`), so
 the labels are English; a `lang="fr"` viewer would get French ones, and a
 viewer in neither language the browser's, else English. See the
-[hreflang experiment](../../i18n/hreflang/). (These pages used the
+[hreflang experiment](../../i18n/lang-hreflang/). (These pages used the
 `prefers-lang` media feature before; it is deprecated.)
 
 ## MapML-OpenLayers changes this experiment needed
@@ -187,10 +187,8 @@ can name these tiles. The pages therefore define a custom projection,
     draws them on the tile matrix's grid and evaluates the style at its zoom.
     pmtiles archives stay OSMTILE-only everywhere: the PMTiles format is Web
     Mercator only.
-- The pages define the projection from a script after the map, as the map
-  becomes a viewer: the `<map is="web-map">` as `web-map` is defined, or,
-  where it doesn't become one, its `<mapml-viewer>` fallback as
-  `mapml-viewer` is, as the
+- The pages define the projection from a script after the viewer, waiting for
+  `mapml-viewer` to be defined, as the
   [custom projection experiments](../../custom-projections/) do.
 
 ## Candidate issues

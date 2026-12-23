@@ -11,14 +11,11 @@
       <h1 class="visually-hidden">The Canada Base Map vector tiles, from remote MapML, styled and rendered by MapML-OpenLayers</h1>
       <div class="example-map">
         <!-- code -->
-        <map is="web-map" projection="OSMTILE" zoom="4" lat="58" lon="-96" controls controlslist="static" static>
-          <map-caption>Canada Base Map – Transportation, drawn from vector tiles in the reader's language</map-caption>
+        <mapml-viewer lang="" projection="OSMTILE" zoom="4" lat="58" lon="-96" controls controlslist="static" static>
+          <map-caption lang="en">Canada Base Map – Transportation, drawn from vector tiles in the reader's language</map-caption>
+          <map-caption lang="fr">Carte de base du Canada – Transport, tirée des tuiles vectorielles dans la langue du lecteur</map-caption>
           <map-layer src="cbmt.mapml" checked></map-layer>
-          <mapml-viewer projection="OSMTILE" zoom="4" lat="58" lon="-96" controls controlslist="static" static>
-            <map-caption>Canada Base Map – Transportation, drawn from vector tiles in the reader's language</map-caption>
-            <map-layer src="cbmt.mapml" checked></map-layer>
-          </mapml-viewer>
-        </map>
+        </mapml-viewer>
         <!-- /code -->
       </div>
     </main>

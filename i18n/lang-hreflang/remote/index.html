@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Content in the map's language — remote</title>
+    <script src="../../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb">
+        <a data-home href="../../../index.html">Experiments</a> ›
+        <a href="../">Content in the map's language</a>
+      </p>
+      <h1>Content in the map's language with <code>lang</code> and <code>hreflang</code>, from remote MapML</h1>
+      <p class="lede">
+        The same two layers, each a <code>&lt;map-layer src&gt;</code>. The basemap's English and
+        French versions are two documents, <code>cbmt-en.mapml</code> and
+        <code>cbmt-fr.mapml</code>, that link each other with
+        <code>&lt;map-link rel="alternate" hreflang&gt;</code>: the layer loads the one in the map's
+        language, and its title, labels and licence are in that language. Neither document's title
+        has a <code>lang</code>: each is in its document's language
+        (<code>&lt;mapml- lang&gt;</code>). The capitals document is in no language, and has a
+        <code>&lt;map-title&gt;</code> in English, without <code>lang</code>, and one in French: its
+        untagged title is the default. The map's captions, in the page, are in English and French,
+        each with its own <code>lang</code>, and so are the capitals'
+        <code>&lt;map-featurecaption&gt;</code>s, in the document: hover over a capital, or Tab to
+        it, to see its name.
+      </p>
+      <p class="experiment-feature-tags" data-tags="content-negotiation locale">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+      <nav class="experiment-nav" aria-labelledby="content-type-label">
+        <span class="experiment-nav-label" id="content-type-label">Content type</span>
+        <a href="../inline/">Inline</a>
+        <a href="./" aria-current="page">Remote</a>
+      </nav>
+      <nav class="experiment-nav" aria-labelledby="language-label" data-language-switch>
+        <span class="experiment-nav-label" id="language-label">Map language</span>
+        <a href="?lang=en" hreflang="en" lang="en">English</a>
+        <a href="?lang=fr" hreflang="fr" lang="fr">Français</a>
+        <a href="./">Unknown: the browser's</a>
+      </nav>
+    </header>
+
+    <main class="examples examples-three">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="leaflet/" title="A map named, labelled and licensed in the map's language, chosen by lang and hreflang, from remote MapML, rendered by MapML.js" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>Map name: <span data-map-name aria-live="polite">…</span></p>
+          <p>Layer names: <span data-layer-names aria-live="polite">…</span></p>
+          <p>
+            The reference implementation. The layer starts at <code>cbmt-en.mapml</code>. In
+            French, it follows that document's <code>rel="alternate" hreflang="fr"</code> link to
+            <code>cbmt-fr.mapml</code>, as it would follow an alternate in the map's projection. A
+            remote document's content is moved into the layer's shadow root, leaving its
+            <code>&lt;mapml-&gt;</code> behind, so the layer keeps that element's <code>lang</code> as
+            the language of its titles.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="maplibre/" title="A map named, labelled and licensed in the map's language, chosen by lang and hreflang, from remote MapML, rendered by MapML-MapLibre" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>Map name: <span data-map-name aria-live="polite">…</span></p>
+          <p>Layer names: <span data-layer-names aria-live="polite">…</span></p>
+          <p>
+            Each document lists itself among its alternates, as HTML pages do, so the layer knows the
+            language of the one it has and loads another only when that is not the map's. Like
+            MapML.js, it keeps the fetched <code>&lt;mapml-&gt;</code>'s <code>lang</code> as it
+            grafts the document's content.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="ol/" title="A map named, labelled and licensed in the map's language, chosen by lang and hreflang, from remote MapML, rendered by MapML-OpenLayers" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>Map name: <span data-map-name aria-live="polite">…</span></p>
+          <p>Layer names: <span data-layer-names aria-live="polite">…</span></p>
+          <p>
+            The licence is in each document's own language, so it changes with the document: no
+            <code>hreflang</code> is needed on it here. It chooses the title before grafting, while
+            the titles are still in the parsed document, so they inherit its <code>lang</code>
+            directly.
+          </p>
+        </div>
+      </article>
+
+      <!-- <article class="example">
+        <h2>Stencil.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="stencil/" title="A map named, labelled and licensed in the map's language, chosen by lang and hreflang, from remote MapML, rendered by gcds-ext-map" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>Map name: <span data-map-name aria-live="polite">…</span></p>
+          <p>Layer names: <span data-layer-names aria-live="polite">…</span></p>
+          <p>
+            The same documents. Like MapML.js, its <code>&lt;map-layer&gt;</code> keeps the fetched
+            <code>&lt;mapml-&gt;</code>'s <code>lang</code> as it grafts the document's content.
+          </p>
+        </div>
+      </article> -->
+    </main>
+
+    <footer class="experiment-footer">
+      <p>
+        The map's language is its <code>lang</code>: <code>lang="en"</code> or
+        <code>lang="fr"</code> on the viewer or an ancestor, the languages the map's controls
+        come in. These frames are English pages, so the language switch above sets the
+        viewer's own <code>lang</code>. Left unknown (<code>lang=""</code>, also what a frame
+        opened on its own gets), the map takes your browser's language: the one the
+        <a href="https://maps4html.org/web-map-doc/docs/extension/features">MapML extension</a>
+        provides, else your browser's preferred language (Chrome:
+        <code>chrome://settings/languages</code>; Firefox: Settings › Language), else English.
+      </p>
+      <p>
+        A remote document's titles never take the language of the page that shows them: an untagged
+        title is in its <code>&lt;mapml-&gt;</code>'s language, or in none. Compare the
+        <a href="../inline/">inline</a> capitals layer, whose untagged English title takes the
+        viewer's language and loses to its own French sibling in a French map.
+      </p>
+      <p>
+        Links and titles are chosen the same way: the same language tag or its prefix
+        (<code>fr</code> for <code>fr-CA</code>), another tag of the same language, then
+        <code>hreflang="x-default"</code> or a title in no language, then English, then the first.
+        A <code>&lt;map-title&gt;</code> in any language names the layer over its
+        <code>label</code> attribute.
+      </p>
+    </footer>
+    <script>
+      // The map language switch: pass ?lang= on to the frames, and mark the
+      // current choice.
+      const lang = new URLSearchParams(location.search).get('lang');
+      if (lang) {
+        for (const frame of document.querySelectorAll('.example-map iframe')) {
+          frame.src = frame.getAttribute('src') + '?lang=' + encodeURIComponent(lang);
+        }
+      }
+      for (const a of document.querySelectorAll('[data-language-switch] a')) {
+        if (new URL(a.href).searchParams.get('lang') === lang) {
+          a.setAttribute('aria-current', 'page');
+        }
+      }
+      // Under each frame, the name its map got (its aria-label, from a
+      // <map-caption>) and the names its layers got: each layer's label.
+      for (const example of document.querySelectorAll('.example')) {
+        const frame = example.querySelector('iframe');
+        const mapName = example.querySelector('[data-map-name]');
+        const out = example.querySelector('[data-layer-names]');
+        frame.addEventListener('load', async () => {
+          const win = frame.contentWindow;
+          const viewer = win.document.querySelector('mapml-viewer, gcds-ext-map');
+          await win.customElements.whenDefined(viewer.localName);
+          await viewer.whenLayersReady().catch(() => {});
+          mapName.textContent = `“${viewer.getAttribute('aria-label') ?? ''}”`;
+          out.textContent = Array.from(viewer.querySelectorAll('map-layer'), (l) => `“${l.label}”`).join(', ');
+        });
+      }
+    </script>
+  </body>
+</html>

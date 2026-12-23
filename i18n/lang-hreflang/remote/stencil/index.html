@@ -1,0 +1,46 @@
+<!doctype html>
+<!--
+  One frame of the remote lang and hreflang comparison, built from the use-case
+  template: the markup between the code markers is what the framing page
+  shows and copies.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Content in the map's language, remote — GC Design System map (gcds-ext-map)</title>
+    <script src="../../../../templates/experiment.js" data-impl="gcds"></script>
+    <link rel="stylesheet" href="https://cdn.design-system.canada.ca/@gcds-core/components@1.7.1/dist/gcds/gcds.css">
+    <script type="module" src="https://cdn.design-system.canada.ca/@gcds-core/components@1.7.1/dist/gcds/gcds.esm.js"></script>
+  </head>
+  <body class="full-page">
+    <main class="example">
+      <h1 class="visually-hidden">A map named, labelled and licensed in the map's language, chosen by lang and hreflang, from remote MapML, rendered by the GC Design System map component</h1>
+      <div class="example-map">
+        <!-- code -->
+        <gcds-ext-map projection="OSMTILE" zoom="3" lat="56.156955" lon="-65.572001" controls>
+          <map-caption lang="en">Canada's provincial and territorial capitals</map-caption>
+          <map-caption lang="fr">Les capitales provinciales et territoriales du Canada</map-caption>
+          <!-- cbmt-en.mapml links itself and its French version,
+               cbmt-fr.mapml, with rel="alternate" hreflang: the layer loads
+               the one in the map's language. Each is in its own language
+               (<mapml- lang>), so its title without lang is in that language,
+               whatever the page's. -->
+          <map-layer src="cbmt-en.mapml" checked></map-layer>
+          <!-- capitals.mapml is in no language: its title without lang is the
+               default, used when no other title is in the map's language. -->
+          <map-layer src="capitals.mapml" checked></map-layer>
+        </gcds-ext-map>
+        <!-- /code -->
+      </div>
+    </main>
+    <script>
+      // The comparison page's language switch: ?lang=en or ?lang=fr is the
+      // map's lang; without it, the map's language is unknown (lang=""), so
+      // it is the browser's: mapml-extension's, else navigator.language,
+      // else English.
+      document.querySelector('gcds-ext-map').lang =
+        new URLSearchParams(location.search).get('lang') || '';
+    </script>
+  </body>
+</html>
