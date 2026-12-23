@@ -18906,7 +18906,7 @@ var Bp = {
   locale: lT,
   localeFr: hT
 };
-const I = {
+const R = {
   /* Scheme-allowlist an author-supplied URL, resolved against the page's
    * base URI, returning '' for anything that is not http(s). Pasted or
    * remotely fetched MapML documents are treated as untrusted: a malicious
@@ -19233,7 +19233,7 @@ const I = {
     let r = e.options.crs.tile.bounds.max.x;
     switch (n.toUpperCase()) {
       case "TILEMATRIX":
-        return I.pixelToPCRSPoint(
+        return R.pixelToPCRSPoint(
           Y(i.x * r, i.y * r),
           t,
           e
@@ -19245,7 +19245,7 @@ const I = {
       // parity; TODO(upstream): should be `case 'TCRS': case 'TILE':`.
       // eslint-disable-next-line no-constant-binary-expression
       case "TCRS":
-        return I.pixelToPCRSPoint(i, t, e);
+        return R.pixelToPCRSPoint(i, t, e);
       case "GCRS":
         return e.project(ar(i.y, i.x));
       default:
@@ -19263,8 +19263,8 @@ const I = {
   boundsToPCRSBounds: function(i, t, e, n) {
     if (!(!i || !i.max || !i.min || t !== void 0 && !Number.isFinite(+t) || t === void 0 && (n === "TILEMATRIX" || n === "TCRS" || n === "TILE") || !e || !n))
       return e = typeof e == "string" ? M[e] : e, W(
-        I.pointToPCRSPoint(i.min, t, e, n),
-        I.pointToPCRSPoint(i.max, t, e, n)
+        R.pointToPCRSPoint(i.min, t, e, n),
+        R.pointToPCRSPoint(i.max, t, e, n)
       );
   },
   //bounds have fixed point positions, where min is always topleft, max is always bottom right, and the values are always sorted by leaflet
@@ -19272,8 +19272,8 @@ const I = {
   pixelToPCRSBounds: function(i, t, e) {
     if (!(!i || !i.max || !i.min || !t && t !== 0 || !Number.isFinite(+t) || !e))
       return e = typeof e == "string" ? M[e] : e, W(
-        I.pixelToPCRSPoint(i.min, t, e),
-        I.pixelToPCRSPoint(i.max, t, e)
+        R.pixelToPCRSPoint(i.min, t, e),
+        R.pixelToPCRSPoint(i.max, t, e)
       );
   },
   //meta content is the content attribute of meta
@@ -19292,16 +19292,16 @@ const I = {
   // map-meta[name=projection] beside it
   getBoundsFromMeta: function(i, t) {
     if (!i) return null;
-    let e, n = i instanceof ShadowRoot ? ":host" : ":scope", r = i.querySelector(n + " > map-meta[name=projection]") && I._metaContentToObject(
+    let e, n = i instanceof ShadowRoot ? ":host" : ":scope", r = i.querySelector(n + " > map-meta[name=projection]") && R._metaContentToObject(
       i.querySelector(n + " > map-meta[name=projection]").getAttribute("content")
     ).content.toUpperCase() || t || M.FALLBACK_PROJECTION;
     try {
-      let s = i.querySelector(n + " > map-meta[name=extent]") && I._metaContentToObject(
+      let s = i.querySelector(n + " > map-meta[name=extent]") && R._metaContentToObject(
         i.querySelector(n + " > map-meta[name=extent]").getAttribute("content")
       ), o = s.zoom, a = Object.keys(s);
       for (let h = 0; h < a.length; h++)
         if (!a[h].includes("zoom")) {
-          e = I.axisToCS(a[h].split("-")[2]);
+          e = R.axisToCS(a[h].split("-")[2]);
           break;
         }
       if (e === void 0) throw new Error("cs undefined when getting bounds");
@@ -19309,8 +19309,8 @@ const I = {
         throw new Error(
           "map-meta[name=extent] zoom= parameter not provided for tcrs,tile or tilematrix bounds"
         );
-      let l = I.csToAxes(e);
-      return I.boundsToPCRSBounds(
+      let l = R.csToAxes(e);
+      return R.boundsToPCRSBounds(
         {
           min: Y(
             +s[`top-left-${l[0]}`],
@@ -19326,7 +19326,7 @@ const I = {
         e
       );
     } catch {
-      return I.boundsToPCRSBounds(
+      return R.boundsToPCRSBounds(
         M[r].options.crs.tilematrix.bounds(0),
         0,
         r,
@@ -19343,7 +19343,7 @@ const I = {
    */
   getZoomBoundsFromMeta: function(i) {
     if (!i) return null;
-    let t = i instanceof ShadowRoot ? ":host" : ":scope", e = I._metaContentToObject(
+    let t = i instanceof ShadowRoot ? ":host" : ":scope", e = R._metaContentToObject(
       i.querySelector(t + "> map-meta[name=zoom]").getAttribute("content")
     );
     if (e.min && e.max && e.value)
@@ -19449,7 +19449,7 @@ const I = {
       ];
       let v = i.features;
       for (let x = 0; x < v.length; x++)
-        I.geojson2mapml(v[x], t, e, n);
+        R.geojson2mapml(v[x], t, e, n);
     } else if (o === "FEATURE") {
       let x = y.cloneNode(!0).querySelector("map-feature");
       i.bbox ? e.querySelector("map-layer").insertAdjacentHTML(
@@ -19466,13 +19466,13 @@ const I = {
       let C;
       typeof t.properties == "function" ? (C = t.properties(i), C instanceof Element || (C = !1, console.error(
         "options.properties function returns a string instead of an HTMLElement."
-      ))) : typeof t.properties == "string" ? (x.querySelector("map-properties").insertAdjacentHTML("beforeend", t.properties), C = !1) : t.properties instanceof HTMLElement ? C = t.properties : C = I._properties2Table(i.properties), C && x.querySelector("map-properties").appendChild(C);
-      let w = I.geojson2mapml(i.geometry, t, e, n);
+      ))) : typeof t.properties == "string" ? (x.querySelector("map-properties").insertAdjacentHTML("beforeend", t.properties), C = !1) : t.properties instanceof HTMLElement ? C = t.properties : C = R._properties2Table(i.properties), C && x.querySelector("map-properties").appendChild(C);
+      let w = R.geojson2mapml(i.geometry, t, e, n);
       typeof t.geometryFunction == "function" ? x.querySelector("map-geometry").appendChild(t.geometryFunction(w, i)) : x.querySelector("map-geometry").appendChild(w), e.querySelector("map-layer").appendChild(x);
     } else if (s.includes(o))
       switch (o) {
         case "POINT": {
-          n = I._updateExtent(
+          n = R._updateExtent(
             n,
             i.coordinates[0],
             i.coordinates[1]
@@ -19486,7 +19486,7 @@ const I = {
           let v = f.cloneNode(!0), x = v.querySelector("map-coordinates");
           a = "";
           for (let E = 0; E < i.coordinates.length; E++)
-            n = I._updateExtent(
+            n = R._updateExtent(
               n,
               i.coordinates[E][0],
               i.coordinates[E][1]
@@ -19500,7 +19500,7 @@ const I = {
             let E = "", C = b.cloneNode(!0);
             C = C.querySelector("map-coordinates");
             for (let w = 0; w < i.coordinates[x].length; w++)
-              n = I._updateExtent(
+              n = R._updateExtent(
                 n,
                 i.coordinates[x][w][0],
                 i.coordinates[x][w][1]
@@ -19514,7 +19514,7 @@ const I = {
           let v = d.cloneNode(!0);
           v = v.querySelector("map-multipoint");
           for (let x = 0; x < i.coordinates.length; x++)
-            n = I._updateExtent(
+            n = R._updateExtent(
               n,
               i.coordinates[x][0],
               i.coordinates[x][1]
@@ -19530,7 +19530,7 @@ const I = {
             let E = "", C = b.cloneNode(!0);
             C = C.querySelector("map-coordinates");
             for (let w = 0; w < i.coordinates[x].length; w++)
-              n = I._updateExtent(
+              n = R._updateExtent(
                 n,
                 i.coordinates[x][w][0],
                 i.coordinates[x][w][1]
@@ -19549,7 +19549,7 @@ const I = {
               let w = "", S = b.cloneNode(!0);
               S = S.querySelector("map-coordinates");
               for (let A = 0; A < i.coordinates[x][C].length; A++)
-                n = I._updateExtent(
+                n = R._updateExtent(
                   n,
                   i.coordinates[x][C][A][0],
                   i.coordinates[x][C][A][1]
@@ -19564,7 +19564,7 @@ const I = {
           let v = _.cloneNode(!0);
           v = v.querySelector("map-geometrycollection");
           for (let x = 0; x < i.geometries.length; x++) {
-            let E = I.geojson2mapml(
+            let E = R.geojson2mapml(
               i.geometries[x],
               t,
               e,
@@ -19611,24 +19611,24 @@ const I = {
     let e = i.nodeName, n = {}, r;
     switch (e.toUpperCase()) {
       case "MAP-POINT":
-        n.type = "Point", n.coordinates = I._breakArray(
+        n.type = "Point", n.coordinates = R._breakArray(
           i.querySelector("map-coordinates").innerHTML.split(/[<>\s]/g)
         )[0], t && (n.coordinates = t(n.coordinates));
         break;
       case "MAP-LINESTRING":
-        n.type = "LineString", r = i.querySelector("map-coordinates").innerHTML.split(/[<>\s]/g), r = I._breakArray(r), t && (r = r.map(t)), n.coordinates = r;
+        n.type = "LineString", r = i.querySelector("map-coordinates").innerHTML.split(/[<>\s]/g), r = R._breakArray(r), t && (r = r.map(t)), n.coordinates = r;
         break;
       case "MAP-POLYGON":
         {
           n.type = "Polygon", n.coordinates = [];
           let s = 0;
           i.querySelectorAll("map-coordinates").forEach((o) => {
-            o = o.innerHTML.split(/[<>\s]/g), o = I._breakArray(o), t && (o = o.map(t)), n.coordinates[s] = o, s++;
+            o = o.innerHTML.split(/[<>\s]/g), o = R._breakArray(o), t && (o = o.map(t)), n.coordinates[s] = o, s++;
           });
         }
         break;
       case "MAP-MULTIPOINT":
-        n.type = "MultiPoint", r = I._breakArray(
+        n.type = "MultiPoint", r = R._breakArray(
           i.querySelector("map-coordinates").innerHTML.split(/[<>\s]/g)
         ), t && (r = r.map(t)), n.coordinates = r;
         break;
@@ -19637,7 +19637,7 @@ const I = {
           n.type = "MultiLineString", n.coordinates = [];
           let s = 0;
           i.querySelectorAll("map-coordinates").forEach((o) => {
-            o = o.innerHTML.split(/[<>\s]/g), o = I._breakArray(o), t && (o = o.map(t)), n.coordinates[s] = o, s++;
+            o = o.innerHTML.split(/[<>\s]/g), o = R._breakArray(o), t && (o = o.map(t)), n.coordinates[s] = o, s++;
           });
         }
         break;
@@ -19648,7 +19648,7 @@ const I = {
           i.querySelectorAll("map-polygon").forEach((o) => {
             let a = 0;
             n.coordinates.push([]), o.querySelectorAll("map-coordinates").forEach((l) => {
-              l = l.innerHTML.split(/[<>\s]/g), l = I._breakArray(l), t && (l = l.map(t)), n.coordinates[s].push([]), n.coordinates[s][a] = l, a++;
+              l = l.innerHTML.split(/[<>\s]/g), l = R._breakArray(l), t && (l = l.map(t)), n.coordinates[s].push([]), n.coordinates[s][a] = l, a++;
             }), s++;
           });
         }
@@ -19667,7 +19667,7 @@ const I = {
     if (e === "GCRS") return null;
     let n = i.zoom, r = M[t];
     return ([o, a]) => {
-      let l = r.unproject(I.pointToPCRSPoint(Y(o, a), n, r, e));
+      let l = r.unproject(R.pointToPCRSPoint(Y(o, a), n, r, e));
       return [l.lng, l.lat];
     };
   },
@@ -19709,7 +19709,7 @@ const I = {
         );
         n.features[a].properties = u;
       } else if (l.querySelector("map-properties").querySelector("table") !== null) {
-        let u = l.querySelector("map-properties").querySelector("table").cloneNode(!0), d = I._table2properties(u);
+        let u = l.querySelector("map-properties").querySelector("table").cloneNode(!0), d = R._table2properties(u);
         n.features[a].properties = d;
       } else
         n.features[a].properties = {
@@ -19718,9 +19718,9 @@ const I = {
       let h = l.querySelector("map-geometry").firstElementChild;
       for (; h.nodeName.toUpperCase() === "MAP-SPAN" || h.nodeName.toUpperCase() === "MAP-A"; )
         h = h.firstElementChild;
-      let c = t.transform ? I._toGcrsFunction(l, r) : null;
+      let c = t.transform ? R._toGcrsFunction(l, r) : null;
       if (h.nodeName.toUpperCase() !== "MAP-GEOMETRYCOLLECTION")
-        n.features[a].geometry = I._geometry2geojson(h, c);
+        n.features[a].geometry = R._geometry2geojson(h, c);
       else {
         n.features[a].geometry.type = "GeometryCollection", n.features[a].geometry.geometries = [];
         let u = h.children;
@@ -19729,8 +19729,8 @@ const I = {
           f === "MAP-SPAN" || f === "MAP-A" ? (d = d.cloneNode(!0), [...d.querySelectorAll("map-a, map-span")].forEach(
             (p) => p.replaceWith(...p.children)
           ), Array.from(d.children).forEach((p) => {
-            p = I._geometry2geojson(p, c), n.features[a].geometry.geometries.push(p);
-          })) : (d = I._geometry2geojson(d, c), n.features[a].geometry.geometries.push(d));
+            p = R._geometry2geojson(p, c), n.features[a].geometry.geometries.push(p);
+          })) : (d = R._geometry2geojson(d, c), n.features[a].geometry.geometries.push(d));
         });
       }
       a++;
@@ -19747,12 +19747,12 @@ const I = {
     let o = Math.round(t._map.getView().getZoom()), a = r.scale(o), l = r.transformation.transform(
       i.getCenter(!0),
       a
-    ), h = Y(s[0], s[1]).divideBy(2), c = l.subtract(h).round(), u = l.add(h).round(), d = I.pixelToPCRSPoint(c, o, r), f = I.pixelToPCRSPoint(u, o, r), p = W(d, f), m = p.contains(i) ? 1 : -1;
+    ), h = Y(s[0], s[1]).divideBy(2), c = l.subtract(h).round(), u = l.add(h).round(), d = R.pixelToPCRSPoint(c, o, r), f = R.pixelToPCRSPoint(u, o, r), p = W(d, f), m = p.contains(i) ? 1 : -1;
     for (; m === -1 && !p.contains(i) && o - 1 >= e || m === 1 && p.contains(i) && o + 1 <= n; )
       o += m, a = r.scale(o), l = r.transformation.transform(
         i.getCenter(!0),
         a
-      ), c = l.subtract(h).round(), u = l.add(h).round(), d = I.pixelToPCRSPoint(c, o, r), f = I.pixelToPCRSPoint(u, o, r), p = W(d, f);
+      ), c = l.subtract(h).round(), u = l.add(h).round(), d = R.pixelToPCRSPoint(c, o, r), f = R.pixelToPCRSPoint(u, o, r), p = W(d, f);
     return m === 1 && o - 1 >= 0 && !(o === n && p.contains(i)) && o--, o;
   },
   // Centre the viewer on a PCRS bound at the deepest zoom that shows all of
@@ -19763,7 +19763,7 @@ const I = {
     var a;
     const r = (a = t == null ? void 0 : t._map) == null ? void 0 : a.getView();
     if (!i || !r) return;
-    const s = i.getCenter(!0), o = I.getMaxZoom(i, t, e, n);
+    const s = i.getCenter(!0), o = R.getMaxZoom(i, t, e, n);
     r.setCenter([s.x, s.y]), r.setZoom(o), t._updateMapCenter();
   },
   // A <map is="web-map"> that never became one, as in a browser without
@@ -19811,8 +19811,36 @@ const I = {
     }
     return s.find((a) => r(a) === o[0]) ?? s.find((a) => a === "x-default") ?? s.find((a) => a === "en") ?? s.find((a) => r(a) === "en") ?? (e ? s[0] : void 0) ?? null;
   },
+  // An element's language, as HTML defines it: its lang attribute or its
+  // nearest ancestor's, past shadow roots to their hosts, but not past
+  // remote, a layer's shadow root, which holds a remote MapML document: its
+  // language is remoteLang, its <mapml-> element's. '' if unknown. Ported
+  // from MapML.js Util.js.
+  languageOf(i, t = null, e = "") {
+    let n = i;
+    for (; n; ) {
+      if (n.nodeType === Node.ELEMENT_NODE && n.hasAttribute("lang"))
+        return n.getAttribute("lang");
+      if (n instanceof ShadowRoot) {
+        if (n === t) return e || "";
+        n = n.host;
+      } else
+        n = n.parentNode;
+    }
+    return "";
+  },
+  // Of elements that are alternatives in different languages, the one whose
+  // language (languageOf(element)) suits lang best, as selectHreflang
+  // chooses: one without a language is the default, as x-default is, and of
+  // several in the chosen language, the first. Ported from MapML.js Util.js.
+  selectByLanguage(i, t, e) {
+    const n = i.map(
+      (r) => (t(r) || "").trim().toLowerCase() || "x-default"
+    );
+    return i[n.indexOf(R.selectHreflang(n, e))];
+  },
   getClosest(i, t) {
-    return i ? i instanceof ShadowRoot ? I.getClosest(i.host, t) : i instanceof HTMLElement && i.matches(t) ? i : I.getClosest(i.parentNode, t) : null;
+    return i ? i instanceof ShadowRoot ? R.getClosest(i.host, t) : i instanceof HTMLElement && i.matches(t) ? i : R.getClosest(i.parentNode, t) : null;
   },
   // Pastes text to a mapml-viewer/map element(mapEl), text can be a mapml link, GeoJSON link, GeoJSON,
   //    or a map-layer used for pasting layers through ctrl+v, drag/drop, and pasting through the contextmenu
@@ -19831,7 +19859,7 @@ const I = {
           console.log("Error parsing GeoJSON from: " + t);
         }
       } else {
-        const s = I.sanitizeUrl(t);
+        const s = R.sanitizeUrl(t);
         if (!s) {
           console.log("Ignoring paste of URL with disallowed scheme: " + t);
           return;
@@ -20566,7 +20594,7 @@ const I = {
         )
       }
     }
-  }), e.geojson2mapml = I.geojson2mapml, e.mapml2geojson = I.mapml2geojson, e.Util = I, e.TILE_SIZE = 256, e.FALLBACK_PROJECTION = "OSMTILE", e.FALLBACK_CS = "TILEMATRIX", e.BLANK_TT_TREF = "mapmltemplatedtileplaceholder";
+  }), e.geojson2mapml = R.geojson2mapml, e.mapml2geojson = R.mapml2geojson, e.Util = R, e.TILE_SIZE = 256, e.FALLBACK_PROJECTION = "OSMTILE", e.FALLBACK_CS = "TILEMATRIX", e.BLANK_TT_TREF = "mapmltemplatedtileplaceholder";
 })(window, document);
 function cT(i) {
   const t = Object.keys(i.defs), e = t.length;
@@ -21575,7 +21603,7 @@ function yy(i) {
   return t.length > 0 ? t.join("; ") : void 0;
 }
 function vT(i, t) {
-  const e = i.trim(), n = I.sanitizeUrl(t), r = e || n;
+  const e = i.trim(), n = R.sanitizeUrl(t), r = e || n;
   if (n) {
     const s = document.createElement("a");
     return s.href = n, s.title = e, s.textContent = r, s.target = "_blank", s.rel = "noopener noreferrer", s.outerHTML;
@@ -22307,7 +22335,7 @@ class qT {
       const n = e.extent;
       if (!n)
         continue;
-      const r = I.extentToBounds(n, "pcrs");
+      const r = R.extentToBounds(n, "pcrs");
       r && (t ? t.extend(r) : t = W(r.min, r.max));
     }
     return t;
@@ -22542,7 +22570,7 @@ class WT {
   // URL (as <map-layer src>), or GeoJSON. Ported from MapML.js ContextMenu._paste.
   _paste() {
     navigator.clipboard.readText().then((t) => {
-      I._pasteLayer(this._viewer, t);
+      R._pasteLayer(this._viewer, t);
     });
   }
   // ---- Copy submenu -------------------------------------------------------
@@ -22666,7 +22694,7 @@ class WT {
     var E;
     const e = this._viewer, n = e.projection, r = (E = window.M) == null ? void 0 : E[n], s = this._map.getView(), o = this._clickCoordinate ?? s.getCenter();
     if (!r || !o) return;
-    const [a, l] = o, c = I._convertAndFormatPCRS(
+    const [a, l] = o, c = R._convertAndFormatPCRS(
       W([a, l], [a, l]),
       r,
       n
@@ -24757,8 +24785,8 @@ function Qu(i, t, e) {
   const n = i.trim().match(/(\S+\s+\S+)/gim) || [], r = [];
   for (const s of n) {
     const o = [];
-    s.split(/\s+/gim).forEach(I._parseNumber, o);
-    const a = I.pointToPCRSPoint(
+    s.split(/\s+/gim).forEach(R._parseNumber, o);
+    const a = R.pointToPCRSPoint(
       Y(o),
       t.zoom,
       t.projection,
@@ -26475,19 +26503,19 @@ function fL(i, t, e, n, r, s, o, a, l, h, c, u, d = !0) {
     }
     P = X;
     const tt = q;
-    let R = 0;
+    let I = 0;
     for (; q < U; ++q) {
       const nt = V ? U - q - 1 : q, zt = a * l(h, j[nt], c);
-      if (t + n < e && y + _ < s + R + zt / 2)
+      if (t + n < e && y + _ < s + I + zt / 2)
         break;
-      R += zt;
+      I += zt;
     }
     if (q === tt)
       continue;
     const z = (V ? j.slice(U - q, U - tt) : j.slice(tt, q)).join("");
-    v = _ === 0 ? 0 : (s + R / 2 - y) / _;
+    v = _ === 0 ? 0 : (s + I / 2 - y) / _;
     const ht = oi(m, f, v), ft = oi(g, p, v);
-    T.push([ht, ft, R / 2, X, z]), s += R;
+    T.push([ht, ft, I / 2, X, z]), s += I;
   }
   return T;
 }
@@ -26899,7 +26927,7 @@ class gL {
         rotation: P
       }
     ), q = this.instructions != r || this.overlaps ? 0 : 200;
-    let U, X, tt, R;
+    let U, X, tt, I;
     for (; u < d; ) {
       const z = r[u];
       switch (
@@ -26908,7 +26936,7 @@ class gL {
       ) {
         case it.BEGIN_GEOMETRY:
           U = /** @type {import("../../Feature.js").FeatureLike} */
-          z[1], R = z[3], U.getGeometry() ? a !== void 0 && !Kt(a, R.getExtent()) ? u = /** @type {number} */
+          z[1], I = z[3], U.getGeometry() ? a !== void 0 && !Kt(a, I.getExtent()) ? u = /** @type {number} */
           z[2] + 1 : ++u : u = /** @type {number} */
           z[2], h && (h.zIndex = z[4]);
           break;
@@ -27247,7 +27275,7 @@ class gL {
             z[1];
             const re = o(
               U,
-              R,
+              I,
               /** @type {import('../../style/Style.js').DeclutterMode} */
               b
             );
@@ -28318,9 +28346,9 @@ function Ly(i, t, e, n, r, s, o, a, l) {
           F.getGeometriesArrayRecursive()
         );
         for (let X = 0, tt = U.length; X < tt; ++X) {
-          const R = U[X];
-          V[R.getType().replace("Multi", "")].push(
-            R,
+          const I = U[X];
+          V[I.getType().replace("Multi", "")].push(
+            I,
             D
           );
         }
@@ -31209,7 +31237,7 @@ class Fn extends Yh {
     const h = new _r({ geometry: r });
     h._featureEl = t;
     const c = this._static || this._query ? t.extent : null;
-    return h._pcrsBounds = c ? I.extentToBounds(c, "pcrs") : s, h._zoomBounds = t._getZoomBounds(), o && (h._featureLink = o), l.length && (h._linkedParts = l), a && (h._spanOutline = a, h._inlineStyled = a.segments.some((u) => {
+    return h._pcrsBounds = c ? R.extentToBounds(c, "pcrs") : s, h._zoomBounds = t._getZoomBounds(), o && (h._featureLink = o), l.length && (h._linkedParts = l), a && (h._spanOutline = a, h._inlineStyled = a.segments.some((u) => {
       var d;
       return (d = u.attrs) == null ? void 0 : d.style;
     })), h;
@@ -31396,7 +31424,7 @@ class KL {
       const s = r == null ? void 0 : r._featureLayer;
       s != null && s._applyStyle && (s._applyStyle(t), s.changed());
     }
-    I._handleLink(n, this._viewer, r.getLayerEl());
+    R._handleLink(n, this._viewer, r.getLayerEl());
   }
   // MapML.js marks a visited sub-ring with stroke="#6c00a2" + class
   // map-a-visited on its SVG path; the style probe IS that path here, so the
@@ -31956,7 +31984,7 @@ class eR {
         ],
         ["tile", W(f(_.min), f(_.max))]
       ]) {
-        const S = I.pcrsBoundsToGcrsBounds(w, o);
+        const S = R.pcrsBoundsToGcrsBounds(w, o);
         v[x[`gcrs${C}left`]] = S.min.x, v[x[`gcrs${C}right`]] = S.max.x, v[x[`gcrs${C}top`]] = S.max.y, v[x[`gcrs${C}bottom`]] = S.min.y;
       }
       const E = [
@@ -33138,8 +33166,8 @@ function By(i, t, e, n, r, s, o, a, l, h, c, u, d, f) {
       -(S[1][1] - v[1]) / s
     ), U = m((S[2][0] - v[0]) / s), X = m(
       -(S[2][1] - v[1]) / s
-    ), tt = A, R = O;
-    A = 0, O = 0, F -= tt, D -= R, T -= tt, k -= R;
+    ), tt = A, I = O;
+    A = 0, O = 0, F -= tt, D -= I, T -= tt, k -= I;
     const z = [
       [F, D, 0, 0, V - P],
       [T, k, 0, 0, U - P],
@@ -33171,7 +33199,7 @@ function By(i, t, e, n, r, s, o, a, l, h, c, u, d, f) {
       j
     ), p.translate(
       g[0] - tt,
-      g[3] - R
+      g[3] - I
     );
     let ft;
     if (_)
@@ -34001,10 +34029,10 @@ class Uy extends If {
       for (let U = V; U < q; ++U) {
         const X = Math.min(Math.floor((U - O) * k), w[1] - 1);
         for (let tt = P; tt < j; ++tt) {
-          const R = Math.min(
+          const I = Math.min(
             Math.floor((tt - A) * T),
             w[0] - 1
-          ), z = (X * w[0] + R) * y, ht = (U * f + tt) * y;
+          ), z = (X * w[0] + I) * y, ht = (U * f + tt) * y;
           for (let ft = 0; ft < y; ++ft)
             v[ht + ft] = S[z + ft];
         }
@@ -34259,17 +34287,17 @@ class Uy extends If {
         j,
         l,
         s
-      ), U = u.getResolution(j) / f, X = V[0] * U * A, tt = V[1] * U * A, R = u.getTileCoordForCoordAndZ(
+      ), U = u.getResolution(j) / f, X = V[0] * U * A, tt = V[1] * U * A, I = u.getTileCoordForCoordAndZ(
         mn(v),
         j
-      ), z = u.getTileCoordExtent(R), ht = Gt(this.tempTransform, [
+      ), z = u.getTileCoordExtent(I), ht = Gt(this.tempTransform, [
         m * (z[0] - v[0]) / f,
         m * (v[3] - z[3]) / f
       ]), ft = m * c.getGutterForProjection(s);
       for (const nt of x[j]) {
         if (nt.getState() !== B.LOADED)
           continue;
-        const zt = nt.tileCoord, fe = R[1] - zt[1], bt = Math.round(ht[0] - (fe - 1) * X), me = R[2] - zt[2], pe = Math.round(ht[1] - (me - 1) * tt), Bt = Math.round(ht[0] - fe * X), Xt = Math.round(ht[1] - me * tt), K = bt - Bt, be = pe - Xt, Ni = j === d;
+        const zt = nt.tileCoord, fe = I[1] - zt[1], bt = Math.round(ht[0] - (fe - 1) * X), me = I[2] - zt[2], pe = Math.round(ht[1] - (me - 1) * tt), Bt = Math.round(ht[0] - fe * X), Xt = Math.round(ht[1] - me * tt), K = bt - Bt, be = pe - Xt, Ni = j === d;
         if (Ni && nt.inTransition(w)) {
           k.push({ tile: nt, x: Bt, y: Xt, w: K, h: be, gutter: ft }), this.renderedTiles.unshift(nt), this.updateUsedTiles(t.usedTiles, c, nt);
           continue;
@@ -34292,8 +34320,8 @@ class Uy extends If {
       }
     }
     for (let P = 0, j = k.length; P < j; ++P) {
-      const { tile: V, x: q, y: U, w: X, h: tt, gutter: R } = k[P];
-      this.drawTile(V, t, q, U, X, tt, R, !0, void 0);
+      const { tile: V, x: q, y: U, w: X, h: tt, gutter: I } = k[P];
+      this.drawTile(V, t, q, U, X, tt, I, !0, void 0);
     }
     if (this.renderedResolution = f, this.extentChanged = !this.renderedExtent_ || !Xs(this.renderedExtent_, v), this.renderedExtent_ = v, this.renderedPixelRatio = l, this.postRender(this.getCanvasContext(), t), this.layerExtent && O.restore(), O.imageSmoothingEnabled = !0, this.renderComplete) {
       const P = (j, V) => {
@@ -34774,7 +34802,7 @@ function OR(i, t, e, n, r, s, o, a, l, h, c, u, d, f) {
     );
     const P = new AR(i);
     l.forEach(function(j, V, q) {
-      const U = (j.extent[0] - y[0]) * E * F, X = -(j.extent[3] - y[3]) * E * F, tt = dt(j.extent) * E * F, R = Vt(j.extent) * E * F;
+      const U = (j.extent[0] - y[0]) * E * F, X = -(j.extent[3] - y[3]) * E * F, tt = dt(j.extent) * E * F, I = Vt(j.extent) * E * F;
       if (i.bindFramebuffer(i.FRAMEBUFFER, k), i.viewport(0, 0, D, T), j.clipExtent) {
         const z = (j.clipExtent[0] - y[0]) * E * F, ht = -(j.clipExtent[3] - y[3]) * E * F, ft = dt(j.clipExtent) * E * F, nt = Vt(j.clipExtent) * E * F;
         i.enable(i.SCISSOR_TEST), i.scissor(
@@ -34795,7 +34823,7 @@ function OR(i, t, e, n, r, s, o, a, l, h, c, u, d, f) {
         d ? U : Math.round(U),
         d ? X : Math.round(X),
         d ? tt : Math.round(U + tt) - Math.round(U),
-        d ? R : Math.round(X + R) - Math.round(X),
+        d ? I : Math.round(X + I) - Math.round(X),
         D,
         T
       ), i.disable(i.SCISSOR_TEST);
@@ -34815,7 +34843,7 @@ function OR(i, t, e, n, r, s, o, a, l, h, c, u, d, f) {
     i.useProgram(F);
     const D = i.getUniformLocation(F, "u_texture");
     i.bindTexture(i.TEXTURE_2D, b), i.uniform1i(D, 0), a.getTriangles().forEach(function(U, X, tt) {
-      const R = U.source, z = U.target, { u1: ht, v1: ft, u0: nt, v0: zt, u2: fe, v2: bt } = S(z), me = (R[0][0] - w[0]) / r / v, pe = -(R[0][1] - w[1]) / r / x, Bt = (R[1][0] - w[0]) / r / v, Xt = -(R[1][1] - w[1]) / r / x, K = (R[2][0] - w[0]) / r / v, be = -(R[2][1] - w[1]) / r / x;
+      const I = U.source, z = U.target, { u1: ht, v1: ft, u0: nt, v0: zt, u2: fe, v2: bt } = S(z), me = (I[0][0] - w[0]) / r / v, pe = -(I[0][1] - w[1]) / r / x, Bt = (I[1][0] - w[0]) / r / v, Xt = -(I[1][1] - w[1]) / r / x, K = (I[2][0] - w[0]) / r / v, be = -(I[2][1] - w[1]) / r / x;
       A.push(ht, ft, nt, zt, fe, bt), O.push(Bt, Xt, me, pe, K, be);
     });
     const T = hd(0, p, m, 0, -1, 1), k = i.getUniformLocation(F, "u_matrix");
@@ -34839,8 +34867,8 @@ function OR(i, t, e, n, r, s, o, a, l, h, c, u, d, f) {
     const k = i.getAttribLocation(A, "a_position"), P = i.createBuffer();
     i.bindBuffer(i.ARRAY_BUFFER, P), i.vertexAttribPointer(k, 2, i.FLOAT, !1, 0, 0), i.enableVertexAttribArray(k);
     const j = a.getTriangles().reduce(function(V, q) {
-      const U = q.target, { u1: X, v1: tt, u0: R, v0: z, u2: ht, v2: ft } = S(U);
-      return V.concat([X, tt, R, z, R, z, ht, ft, ht, ft, X, tt]);
+      const U = q.target, { u1: X, v1: tt, u0: I, v0: z, u2: ht, v2: ft } = S(U);
+      return V.concat([X, tt, I, z, I, z, ht, ft, ht, ft, X, tt]);
     }, []);
     i.bufferData(i.ARRAY_BUFFER, new Float32Array(j), i.STATIC_DRAW), i.drawArrays(i.LINES, 0, j.length / 2);
   }
@@ -34992,11 +35020,11 @@ class FR extends mh {
         O.buffer
       ), q = j.BYTES_PER_ELEMENT, U = q * V.length / P, X = V.byteLength / T[1], tt = Math.floor(
         X / q / T[0]
-      ), R = this.sourceTileGrid_.getTileCoordExtent(w.tileCoord);
-      R[0] += C.offset, R[2] += C.offset;
+      ), I = this.sourceTileGrid_.getTileCoordExtent(w.tileCoord);
+      I[0] += C.offset, I[2] += C.offset;
       const z = (ht = this.clipExtent_) == null ? void 0 : ht.slice();
       z && (z[0] += C.offset, z[2] += C.offset), t.push({
-        extent: R,
+        extent: I,
         clipExtent: z,
         data: V,
         dataType: j,
@@ -35027,18 +35055,18 @@ class FR extends mh {
         const V = t[P], q = V.pixelSize, U = q[0], X = q[1], tt = (
           /** @type {import("../DataTile.js").ArrayLike} */
           V.data
-        ), R = new V.dataType(x * U * X);
-        for (let ht = 0, ft = 0, nt = R.length; ht < nt; ht += x) {
+        ), I = new V.dataType(x * U * X);
+        for (let ht = 0, ft = 0, nt = I.length; ht < nt; ht += x) {
           for (let zt = 0; zt < x; ++zt) {
             const fe = S + zt;
             if (fe === f)
-              R[ht + zt] = v;
+              I[ht + zt] = v;
             else if (fe < d) {
               const bt = (
                 /** @type {Float32Array|Uint8ClampedArray|Uint8Array} */
                 tt[ft * d + fe]
               );
-              R[ht + zt] = bt;
+              I[ht + zt] = bt;
             }
           }
           ++ft;
@@ -35053,7 +35081,7 @@ class FR extends mh {
           0,
           y,
           b,
-          R
+          I
         ), w.push({
           extent: V.extent,
           clipExtent: V.clipExtent,
@@ -36510,7 +36538,7 @@ class KR {
           if (!VR.includes(a.getAttribute("rel")) || a.disabled)
             continue;
           const l = a.extent;
-          l && e.push(I.extentToBounds(l, "pcrs"));
+          l && e.push(R.extentToBounds(l, "pcrs"));
         }
     }
     return e;
@@ -38905,7 +38933,7 @@ const c1 = (i) => class extends i {
     const n = t.calculateExtent(e), r = W(
       [n[0], n[1]],
       [n[2], n[3]]
-    ), s = I._convertAndFormatPCRS(
+    ), s = R._convertAndFormatPCRS(
       r,
       window.M[this.projection],
       this.projection
@@ -39189,7 +39217,7 @@ const c1 = (i) => class extends i {
     this.setAttribute("height", t);
   }
   connectedCallback() {
-    this._map || I.isFallbackMap(this) || (window.M[this.projection] ? this._connect() : this.whenProjectionDefined(this.projection).then(() => this._connect()).catch(() => {
+    this._map || R.isFallbackMap(this) || (window.M[this.projection] ? this._connect() : this.whenProjectionDefined(this.projection).then(() => this._connect()).catch(() => {
       throw new Error("Undefined projection: " + this.projection);
     }));
   }
@@ -39228,7 +39256,7 @@ const c1 = (i) => class extends i {
   _dropHandler(t) {
     t.preventDefault();
     let e = t.dataTransfer.getData("text");
-    I._pasteLayer(this, e);
+    R._pasteLayer(this, e);
   }
   _dragoverHandler(t) {
     t.preventDefault(), t.dataTransfer.dropEffect = "copy";
@@ -39239,7 +39267,7 @@ const c1 = (i) => class extends i {
   _pasteKeydownHandler(t) {
     if (t.keyCode !== 86 || !t.ctrlKey) return;
     const e = t.composedPath()[0];
-    e != null && e.isContentEditable || (e == null ? void 0 : e.localName) === "input" || (e == null ? void 0 : e.localName) === "textarea" || navigator.clipboard.readText().then((n) => I._pasteLayer(this, n)).catch(() => {
+    e != null && e.isContentEditable || (e == null ? void 0 : e.localName) === "input" || (e == null ? void 0 : e.localName) === "textarea" || navigator.clipboard.readText().then((n) => R._pasteLayer(this, n)).catch(() => {
     });
   }
   _setUpEvents() {
@@ -39256,7 +39284,7 @@ const c1 = (i) => class extends i {
   // mapml-viewer.js geojson2mapml.
   geojson2mapml(t, e = {}) {
     e.projection === void 0 && (e.projection = this.projection);
-    let n = I.geojson2mapml(t, e);
+    let n = R.geojson2mapml(t, e);
     return this.appendChild(n), n;
   }
   // Seam: return the ShadowRoot the map chrome lives in. `<mapml-viewer>` is an
@@ -39320,7 +39348,7 @@ const c1 = (i) => class extends i {
     ].join(`
 `);
     const n = document.createElement("div");
-    n.className = "mapml-container", t.append(e, n), this._container = n, I.installMapmlDefaultStyle(this);
+    n.className = "mapml-container", t.append(e, n), this._container = n, R.installMapmlDefaultStyle(this);
   }
   _createMap() {
     if (this._map)
@@ -40212,7 +40240,7 @@ class e3 extends HTMLAreaElement {
   // An area with no href is inert, as it is upstream (MapML.js only binds the
   // click handler when there is one).
   _activate() {
-    this.href && I._handleLink(
+    this.href && R._handleLink(
       {
         url: this.href,
         target: this.target || "_blank",
@@ -40504,7 +40532,7 @@ class s3 extends HTMLElement {
   // ported from MapML.js layer.js. Bounds are (re)derived on every read.
   get extent() {
     return this._calculateBounds(), this.bounds ? Object.assign(
-      I._convertAndFormatPCRS(
+      R._convertAndFormatPCRS(
         this.bounds,
         window.M[this.getProjection()],
         this.getProjection()
@@ -40572,7 +40600,7 @@ class s3 extends HTMLElement {
     const t = this.extent;
     if (!t || !((r = this._viewer) != null && r.map)) return;
     const e = t.topLeft.pcrs, n = t.bottomRight.pcrs;
-    I.zoomToBounds(
+    R.zoomToBounds(
       W([e.horizontal, n.vertical], [n.horizontal, e.vertical]),
       this._viewer,
       t.zoom.minZoom,
@@ -40580,7 +40608,7 @@ class s3 extends HTMLElement {
     );
   }
   async connectedCallback() {
-    if (this.hasAttribute("data-moving") || (this._viewer = this.closest('mapml-viewer,map[is="web-map"]'), !this._viewer || I.isFallbackMap(this._viewer)) || (await this._viewer.whenReady(), !this.isConnected))
+    if (this.hasAttribute("data-moving") || (this._viewer = this.closest('mapml-viewer,map[is="web-map"]'), !this._viewer || R.isFallbackMap(this._viewer)) || (await this._viewer.whenReady(), !this.isConnected))
       return;
     this._hasConnected = !0, this._setUpChangeStyleListener();
     const t = this.media;
@@ -40644,13 +40672,13 @@ class s3 extends HTMLElement {
   // the viewer now re-renders live. Ported from MapML.js layer.js
   // selectAlternateOrChangeProjection.
   selectAlternateOrChangeProjection() {
-    const t = Ue(this), e = this.parentElement.projection, n = I.getOperatingLanguage(this.parentElement), r = this.getProjection();
+    const t = Ue(this), e = this.parentElement.projection, n = R.getOperatingLanguage(this.parentElement), r = this.getProjection();
     if (r !== e) {
       const s = Array.from(
         (t == null ? void 0 : t.querySelectorAll(
           `map-link[rel=alternate][projection=${e}][href]`
         )) ?? []
-      ), o = I.selectHreflang(
+      ), o = R.selectHreflang(
         s.map((l) => l.getAttribute("hreflang")),
         n
       ), a = s.find(
@@ -40677,7 +40705,7 @@ class s3 extends HTMLElement {
       (t == null ? void 0 : t.querySelectorAll("map-link[rel=alternate][hreflang][href]")) ?? []
     ).filter(
       (d) => !d.hasAttribute("projection") || d.getAttribute("projection") === e
-    ), s = this.src ? new URL(this.src, this.baseURI).href : null, o = r.find((d) => _l(d) === s), a = o ? o.getAttribute("hreflang") : this.src ? null : this.getAttribute("lang"), l = I.selectHreflang(
+    ), s = this.src ? new URL(this.src, this.baseURI).href : null, o = r.find((d) => _l(d) === s), a = o ? o.getAttribute("hreflang") : this.src ? null : this.getAttribute("lang"), l = R.selectHreflang(
       [a, ...r.map((d) => d.getAttribute("hreflang"))],
       n,
       !1
@@ -40723,7 +40751,7 @@ class s3 extends HTMLElement {
     var n;
     const t = (n = Ue(this)) == null ? void 0 : n.querySelector(
       "map-link[rel=legend i]"
-    ), e = I.sanitizeUrl(
+    ), e = R.sanitizeUrl(
       (t == null ? void 0 : t.getAttribute("href")) || ""
     );
     e && (this._legendUrl = e, this.legendLinks = [
@@ -40738,11 +40766,17 @@ class s3 extends HTMLElement {
     ]);
   }
   // Set the layer's accessible name from a `<map-title>` (inline child or
-  // remote document), marking it read-only so the `label` attribute can't
-  // override it; otherwise fall back to the `label` attribute. Ported from
-  // MapML.js MapLayer.js setLayerTitle.
+  // remote document; of several, the one in the language that best suits the
+  // map's), marking it read-only so the `label` attribute can't override it;
+  // otherwise fall back to the `label` attribute. A remote document's titles
+  // are read before they leave its `<mapml->`, so they still inherit its
+  // `lang`. Ported from MapML.js MapLayer.js setLayerTitle.
   _setLayerTitle(t) {
-    const e = t.querySelector("map-title");
+    const e = R.selectByLanguage(
+      Array.from(t.querySelectorAll("map-title")),
+      (n) => R.languageOf(n),
+      R.getOperatingLanguage(this.parentElement)
+    );
     e ? (this._title = e.textContent.trim(), this._titleIsReadOnly = !0) : this.hasAttribute("label") && (this._title = this.getAttribute("label").trim());
   }
   // A layer named by neither a `<map-title>` nor `label` is given the
@@ -40963,7 +40997,7 @@ class s3 extends HTMLElement {
   // Return a GeoJSON FeatureCollection for this layer's <map-feature>s.
   // Ported from MapML.js layer.js; delegates to Util.mapml2geojson.
   mapml2geojson(t = {}) {
-    return I.mapml2geojson(this, t);
+    return R.mapml2geojson(this, t);
   }
   // Build the per-layer fieldset for the layer control. Delegates to the
   // ported createLayerControlForLayer.js builder (kept standalone to diff 1:1
@@ -41023,7 +41057,7 @@ class s3 extends HTMLElement {
     delete this.bounds, delete this.zoomBounds;
     const t = this.getProjection(), e = Ue(this);
     if (!e) return;
-    let n = Nn(this, "map-meta[name=extent][content]").length ? I.getBoundsFromMeta(e, t) : void 0, r = Nn(this, "map-meta[name=zoom][content]").length ? I.getZoomBoundsFromMeta(e) : void 0;
+    let n = Nn(this, "map-meta[name=extent][content]").length ? R.getBoundsFromMeta(e, t) : void 0, r = Nn(this, "map-meta[name=zoom][content]").length ? R.getZoomBoundsFromMeta(e) : void 0;
     const s = Nn(this, "map-extent");
     let o, a, l, h;
     r && (o = r.maxZoom, a = r.minZoom, h = r.maxNativeZoom ? r.maxNativeZoom : -1 / 0, l = r.minNativeZoom ? r.minNativeZoom : 1 / 0);
@@ -41065,7 +41099,7 @@ class s3 extends HTMLElement {
     var n, r;
     let t = Ue(this), e = ((n = this.parentElement) == null ? void 0 : n.projection) ?? ((r = this._viewer) == null ? void 0 : r.projection);
     if (t != null && t.querySelector("map-meta[name=projection][content]"))
-      e = I._metaContentToObject(
+      e = R._metaContentToObject(
         t.querySelector("map-meta[name=projection]").getAttribute("content")
       ).content || e;
     else if (t != null && t.querySelector("map-extent[units]"))
@@ -41138,7 +41172,7 @@ function o3(i, t) {
     mapEl: i.getMapEl(),
     stopPropagation: !0,
     commit: (v) => {
-      const x = I.getClosest(i, "map-layer"), E = Ue(x);
+      const x = R.getClosest(i, "map-layer"), E = Ue(x);
       for (const C of v.children) {
         const w = C._layerControlElement;
         w && (w.setAttribute("data-moving", ""), E.append(w), w.removeAttribute("data-moving"));
@@ -41196,7 +41230,7 @@ class a3 extends HTMLElement {
     const t = this.extent;
     if (!t || !((r = this._viewer) != null && r.map)) return;
     const e = t.topLeft.pcrs, n = t.bottomRight.pcrs;
-    I.zoomToBounds(
+    R.zoomToBounds(
       W([e.horizontal, n.vertical], [n.horizontal, e.vertical]),
       this._viewer,
       t.zoom.minZoom,
@@ -41225,7 +41259,7 @@ class a3 extends HTMLElement {
   // extent's `ol/layer/Group` (`_extentGroup`), created via `getLayerGroup()`.
   get extent() {
     const t = (r) => Object.assign(
-      I._convertAndFormatPCRS(
+      R._convertAndFormatPCRS(
         r._extentGroup.bounds,
         M[r.units],
         r.units
@@ -41240,13 +41274,13 @@ class a3 extends HTMLElement {
   }
   async connectedCallback() {
     var t;
-    this.hasAttribute("data-moving") || (t = I.getClosest(this, "map-layer")) != null && t.hasAttribute("data-moving") || (this._viewer = I.getClosest(this, 'mapml-viewer,map[is="web-map"]'), !(!this._viewer || I.isFallbackMap(this._viewer)) && (await this._viewer.whenProjectionDefined(this.units).catch(() => {
+    this.hasAttribute("data-moving") || (t = R.getClosest(this, "map-layer")) != null && t.hasAttribute("data-moving") || (this._viewer = R.getClosest(this, 'mapml-viewer,map[is="web-map"]'), !(!this._viewer || R.isFallbackMap(this._viewer)) && (await this._viewer.whenProjectionDefined(this.units).catch(() => {
       throw new Error("Undefined projection:" + this.units);
     }), await this._viewer.whenReady(), this.isConnected && (this.getLayerGroup(), this._viewer.dispatchEvent(new CustomEvent("mapml:layerschanged")))));
   }
   disconnectedCallback() {
     var t, e;
-    this.hasAttribute("data-moving") || (t = I.getClosest(this, "map-layer")) != null && t.hasAttribute("data-moving") || (this._extentGroup && this._parentCollection && this._parentCollection.remove(this._extentGroup), this._extentGroup = null, this._parentCollection = null, so(this._positionLayerEl), this._positionLayerEl = null, (e = this._viewer) == null || e.dispatchEvent(new CustomEvent("mapml:layerschanged")));
+    this.hasAttribute("data-moving") || (t = R.getClosest(this, "map-layer")) != null && t.hasAttribute("data-moving") || (this._extentGroup && this._parentCollection && this._parentCollection.remove(this._extentGroup), this._extentGroup = null, this._parentCollection = null, so(this._positionLayerEl), this._positionLayerEl = null, (e = this._viewer) == null || e.dispatchEvent(new CustomEvent("mapml:layerschanged")));
   }
   // Live list of the child <map-input> elements declaring tref variables.
   getInputs() {
@@ -41255,10 +41289,10 @@ class a3 extends HTMLElement {
   // Ancestor accessors (ported from MapML.js map-extent.js). Cross the shadow
   // boundary for grafted (remote <map-layer src>) extents.
   getMapEl() {
-    return I.getClosest(this, "mapml-viewer,map[is=web-map]");
+    return R.getClosest(this, "mapml-viewer,map[is=web-map]");
   }
   getLayerEl() {
-    return I.getClosest(this, "map-layer,layer-");
+    return R.getClosest(this, "map-layer,layer-");
   }
   // Resolve a <map-meta name=extent|zoom|cs> for this extent: its own child
   // first, then the containing <map-layer>'s. Ported from MapML.js
@@ -41266,7 +41300,7 @@ class a3 extends HTMLElement {
   getMeta(t) {
     let e = t.toLowerCase();
     if (e !== "extent" && e !== "zoom" && e !== "cs") return;
-    const n = I.getClosest(this, "map-layer"), r = `map-meta[name=${e}]`;
+    const n = R.getClosest(this, "map-layer"), r = `map-meta[name=${e}]`;
     return this.querySelector(`:scope > ${r}`) ?? (n ? Nn(n, r)[0] : void 0) ?? null;
   }
   // Derive the extent's PCRS bounds + zoomBounds by unioning the child
@@ -41281,7 +41315,7 @@ class a3 extends HTMLElement {
     delete t.bounds, delete t.zoomBounds;
     let e = this.querySelectorAll(
       "map-link[rel=image]:not([disabled]),map-link[rel=tile]:not([disabled]),map-link[rel=features]:not([disabled]),map-link[rel=query]:not([disabled])"
-    ), n = this.querySelector(":scope > map-meta[name=extent][content]") ? I.getBoundsFromMeta(this, this.units) : void 0, r = this.querySelector(":scope > map-meta[name=zoom][content]") ? I.getZoomBoundsFromMeta(this) : void 0;
+    ), n = this.querySelector(":scope > map-meta[name=extent][content]") ? R.getBoundsFromMeta(this, this.units) : void 0, r = this.querySelector(":scope > map-meta[name=zoom][content]") ? R.getZoomBoundsFromMeta(this) : void 0;
     for (let s = 0; s < e.length; s++) {
       const o = e[s].getZoomBounds(), a = e[s].getBounds();
       let l = r && Object.hasOwn(r, "maxZoom") ? r.maxZoom : -1 / 0, h = r && Object.hasOwn(r, "minZoom") ? r.minZoom : 1 / 0, c = r && Object.hasOwn(r, "minNativeZoom") ? r.minNativeZoom : 1 / 0, u = r && Object.hasOwn(r, "maxNativeZoom") ? r.maxNativeZoom : -1 / 0;
@@ -41356,8 +41390,8 @@ class a3 extends HTMLElement {
   getLayerGroup() {
     if (this._extentGroup)
       return this._extentGroup;
-    this._viewer = this._viewer || I.getClosest(this, 'mapml-viewer,map[is="web-map"]');
-    const t = I.getClosest(this, "map-layer");
+    this._viewer = this._viewer || R.getClosest(this, 'mapml-viewer,map[is="web-map"]');
+    const t = R.getClosest(this, "map-layer");
     return this._parentCollection = t ? t.getLayerGroup().getLayers() : this._viewer.map.getLayers(), this._opacity = this.opacity || 1, this._extentGroup = new Zn({
       layers: [],
       visible: this.checked && this._projectionMatch(),
@@ -41440,7 +41474,7 @@ class l3 extends HTMLElement {
     var t;
     switch (this.type) {
       case "zoom":
-        return this.hasAttribute("min") ? this.getAttribute("min") : this.parentElement.querySelector("map-meta[name=zoom]") ? I._metaContentToObject(
+        return this.hasAttribute("min") ? this.getAttribute("min") : this.parentElement.querySelector("map-meta[name=zoom]") ? R._metaContentToObject(
           this.parentElement.querySelector("map-meta[name=zoom]").getAttribute("content")
         ).min : (t = this.getLayerEl().extent) == null ? void 0 : t.zoom.minZoom.toString();
       // every type=zoom branch returns above; type=location falls back by
@@ -41457,7 +41491,7 @@ class l3 extends HTMLElement {
     var t;
     switch (this.type) {
       case "zoom":
-        return this.hasAttribute("max") ? this.getAttribute("max") : this.parentElement.querySelector("map-meta[name=zoom]") ? I._metaContentToObject(
+        return this.hasAttribute("max") ? this.getAttribute("max") : this.parentElement.querySelector("map-meta[name=zoom]") ? R._metaContentToObject(
           this.parentElement.querySelector("map-meta[name=zoom]").getAttribute("content")
         ).max : (t = this.getLayerEl().extent) == null ? void 0 : t.zoom.maxZoom.toString();
       // every type=zoom branch returns above; type=location falls back by
@@ -41471,10 +41505,10 @@ class l3 extends HTMLElement {
     t && this.setAttribute("max", t);
   }
   getMapEl() {
-    return I.getClosest(this, "mapml-viewer,map[is=web-map]");
+    return R.getClosest(this, "mapml-viewer,map[is=web-map]");
   }
   getLayerEl() {
-    return I.getClosest(this, "map-layer,layer-");
+    return R.getClosest(this, "map-layer,layer-");
   }
 }
 class h3 extends HTMLElement {
@@ -42183,7 +42217,7 @@ class p1 {
   _buildUrl() {
     const t = this._map.getView(), e = this._map.getSize(), n = m1(t, e, this._template.step), r = n ? n.zoom : Math.round(t.getZoom()), [s, o, a, l] = n ? n.extent : t.calculateExtent(e), h = this._param, c = {};
     h.zoom && (c[h.zoom] = r), h.width && (c[h.width] = e[0]), h.height && (c[h.height] = e[1]), h.left && (c[h.left] = s), h.right && (c[h.right] = a), h.top && (c[h.top] = l), h.bottom && (c[h.bottom] = o);
-    const u = I.pcrsBoundsToGcrsBounds(
+    const u = R.pcrsBoundsToGcrsBounds(
       W(Y(s, o), Y(a, l)),
       window.M[this._projection]
     );
@@ -44411,20 +44445,20 @@ var X3 = /* @__PURE__ */ Qo(Ka, 9, 1), Y3 = /* @__PURE__ */ Qo(w1, 5, 1), lu = f
     }
     h && _(d + 131072);
     for (var U = (1 << m) - 1, X = (1 << g) - 1, tt = u; ; tt = u) {
-      var P = f[hu(i, u) & U], R = P >> 4;
+      var P = f[hu(i, u) & U], I = P >> 4;
       if (u += P & 15, u > o) {
         l && si(0);
         break;
       }
-      if (P || si(2), R < 256)
-        e[d++] = R;
-      else if (R == 256) {
+      if (P || si(2), I < 256)
+        e[d++] = I;
+      else if (I == 256) {
         tt = u, f = null;
         break;
       } else {
-        var z = R - 254;
-        if (R > 264) {
-          var O = R - 257, ht = y1[O];
+        var z = I - 254;
+        if (I > 264) {
+          var O = I - 257, ht = y1[O];
           z = Bi(i, u, (1 << ht) - 1) + E1[O], u += ht;
         }
         var ft = p[hu(i, u) & X], nt = ft >> 4;
@@ -53464,41 +53498,41 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
     }, k = i.get("mapbox-featurestate")[v.getId()];
     let P = -1;
     for (let U = 0, X = S.length; U < X; ++U) {
-      const tt = S[U], R = tt.layer, z = R.id;
+      const tt = S[U], I = tt.layer, z = I.id;
       if (E !== void 0 && E !== z)
         continue;
       const ht = tt.condition;
       if (ht && !ht.values.has(w[ht.property]))
         continue;
-      const ft = R.layout || Id, nt = R.paint || Id;
+      const ft = I.layout || Id, nt = I.paint || Id;
       if (J(
-        R,
+        I,
         "layout",
         "visibility",
         T,
         m,
         k
-      ) === "none" || "minzoom" in R && A < R.minzoom || "maxzoom" in R && A >= R.maxzoom)
+      ) === "none" || "minzoom" in I && A < I.minzoom || "maxzoom" in I && A >= I.maxzoom)
         continue;
-      const fe = R.filter;
+      const fe = I.filter;
       if (!fe || Z5(z, fe, T, g)) {
         let bt, me, pe, Bt, Xt, K;
         const be = tt.index;
-        if (F == 3 && (R.type == "fill" || R.type == "fill-extrusion")) {
+        if (F == 3 && (I.type == "fill" || I.type == "fill-extrusion")) {
           if (me = J(
-            R,
+            I,
             "paint",
             `${/** @type {'fill'|'fill-extrusion'} */
-            R.type}-opacity`,
+            I.type}-opacity`,
             T,
             m,
             k
-          ), R.type + "-pattern" in nt) {
+          ), I.type + "-pattern" in nt) {
             const wt = J(
-              R,
+              I,
               "paint",
               `${/** @type {'fill'|'fill-extrusion'} */
-              R.type}-pattern`,
+              I.type}-pattern`,
               T,
               m,
               k
@@ -53506,9 +53540,9 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
             if (wt) {
               const St = typeof wt == "string" ? bu(wt, w) : wt.toString(), xt = f0(St, l);
               if (r && r[St] && xt) {
-                const at = r[St], gt = R.type === "fill" && at.sdf && nt["fill-color"] !== void 0 ? Pt.parse(
+                const at = r[St], gt = I.type === "fill" && at.sdf && nt["fill-color"] !== void 0 ? Pt.parse(
                   J(
-                    R,
+                    I,
                     "paint",
                     "fill-color",
                     T,
@@ -53570,30 +53604,30 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
           } else {
             bt = Tr(
               J(
-                R,
+                I,
                 "paint",
                 `${/** @type {'fill'|'fill-extrusion'} */
-                R.type}-color`,
+                I.type}-color`,
                 T,
                 m,
                 k
               ),
               me
             );
-            const wt = R.type !== "fill" || J(
-              R,
+            const wt = I.type !== "fill" || J(
+              I,
               "paint",
               "fill-antialias",
               T,
               m,
               k
             );
-            if (wt && R.type + "-outline-color" in nt && (Xt = Tr(
+            if (wt && I.type + "-outline-color" in nt && (Xt = Tr(
               J(
-                R,
+                I,
                 "paint",
                 `${/** @type {'fill'} */
-                R.type}-outline-color`,
+                I.type}-outline-color`,
                 T,
                 m,
                 k
@@ -53603,9 +53637,9 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
               if (++P, K = y[P], (!K || bt && !K.getFill() || !bt && K.getFill() || Xt && !K.getStroke() || !Xt && K.getStroke() || K.getText()) && (K = new Ut({
                 fill: bt ? new Fe() : void 0,
                 stroke: Xt ? new He() : void 0
-              }), y[P] = K), bt && (pe = K.getFill(), pe.setColor(bt)), R.type === "fill-extrusion") {
+              }), y[P] = K), bt && (pe = K.getFill(), pe.setColor(bt)), I.type === "fill-extrusion") {
                 const St = J(
-                  R,
+                  I,
                   "paint",
                   "fill-extrusion-height",
                   T,
@@ -53628,30 +53662,30 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
           }
           pe && typeof pe.setDisplacement == "function" && (pe.setDisplacement(
             J(
-              R,
+              I,
               "paint",
               `${/** @type {'fill'|'fill-extrusion'} */
-              R.type}-translate`,
+              I.type}-translate`,
               T,
               m,
               k
             )
           ), pe.setDisplacementAnchor(
             J(
-              R,
+              I,
               "paint",
               `${/** @type {'fill'|'fill-extrusion'} */
-              R.type}-translate-anchor`,
+              I.type}-translate-anchor`,
               T,
               m,
               k
             )
           ));
         }
-        if (F != 1 && R.type == "line") {
+        if (F != 1 && I.type == "line") {
           "line-pattern" in nt ? bt = void 0 : bt = Tr(
             J(
-              R,
+              I,
               "paint",
               "line-color",
               T,
@@ -53659,7 +53693,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
               k
             ),
             J(
-              R,
+              I,
               "paint",
               "line-opacity",
               T,
@@ -53668,7 +53702,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
             )
           );
           const wt = J(
-            R,
+            I,
             "paint",
             "line-width",
             T,
@@ -53679,7 +53713,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
             stroke: new He()
           }), y[P] = K), Bt = K.getStroke(), Bt.setLineCap(
             J(
-              R,
+              I,
               "layout",
               "line-cap",
               T,
@@ -53688,7 +53722,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
             )
           ), Bt.setLineJoin(
             J(
-              R,
+              I,
               "layout",
               "line-join",
               T,
@@ -53697,7 +53731,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
             )
           ), Bt.setMiterLimit(
             J(
-              R,
+              I,
               "layout",
               "line-miter-limit",
               T,
@@ -53706,7 +53740,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
             )
           ), Bt.setColor(bt), Bt.setWidth(wt), Bt.setLineDash(
             nt["line-dasharray"] ? J(
-              R,
+              I,
               "paint",
               "line-dasharray",
               T,
@@ -53717,7 +53751,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
             }) : null
           ), typeof Bt.setOffset == "function" && Bt.setOffset(
             J(
-              R,
+              I,
               "paint",
               "line-offset",
               T,
@@ -53729,7 +53763,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
         let Ni = !1, ct = null, Hn = 0, Fi, Et, vn;
         if ((F == 1 || F == 2) && "icon-image" in ft) {
           const wt = J(
-            R,
+            I,
             "layout",
             "icon-image",
             T,
@@ -53742,14 +53776,14 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
             const xt = a ? a(i, Fi) : void 0, at = f0(Fi, l);
             if (r && r[Fi] && at || xt) {
               const gt = J(
-                R,
+                I,
                 "layout",
                 "symbol-placement",
                 T,
                 m,
                 k
               ), _e = J(
-                R,
+                I,
                 "layout",
                 "icon-rotation-alignment",
                 T,
@@ -53796,14 +53830,14 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
               }
               if (F !== 2 || St || ne) {
                 const Nt = J(
-                  R,
+                  I,
                   "layout",
                   "icon-size",
                   T,
                   m,
                   k
                 ), Ft = nt["icon-color"] !== void 0 ? J(
-                  R,
+                  I,
                   "paint",
                   "icon-color",
                   T,
@@ -53812,26 +53846,26 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
                 ) : null;
                 if (!Ft || Ft.a !== 0) {
                   const Ve = J(
-                    R,
+                    I,
                     "paint",
                     "icon-halo-color",
                     T,
                     m,
                     k
                   ), De = J(
-                    R,
+                    I,
                     "paint",
                     "icon-halo-width",
                     T,
                     m,
                     k
                   ), ze = d0(
-                    R,
+                    I,
                     T,
                     "icon",
                     m
                   ), Se = J(
-                    R,
+                    I,
                     "layout",
                     "icon-optional",
                     T,
@@ -53842,7 +53876,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
                   if (Ft !== null && (Qt += `.${Ft}`), Et = d[Qt], !Et) {
                     let ye;
                     "icon-offset" in ft && (ye = J(
-                      R,
+                      I,
                       "layout",
                       "icon-offset",
                       T,
@@ -53918,7 +53952,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
                 Et && (++P, K = y[P], (!K || !K.getImage() || K.getFill() || K.getStroke()) && (K = new Ut(), y[P] = K), K.setGeometry(St), Et.setRotation(
                   Hn + _u(
                     J(
-                      R,
+                      I,
                       "layout",
                       "icon-rotate",
                       T,
@@ -53928,7 +53962,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
                   )
                 ), Et.setOpacity(
                   J(
-                    R,
+                    I,
                     "paint",
                     "icon-opacity",
                     T,
@@ -53937,7 +53971,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
                   )
                 ), Et.setAnchor(
                   ak[J(
-                    R,
+                    I,
                     "layout",
                     "icon-anchor",
                     T,
@@ -53948,7 +53982,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
                   ne ? "line" : "point"
                 ), Et.setRepeat(
                   ne ? J(
-                    R,
+                    I,
                     "layout",
                     "symbol-spacing",
                     T,
@@ -53961,10 +53995,10 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
             }
           }
         }
-        if (F == 1 && R.type === "circle") {
+        if (F == 1 && I.type === "circle") {
           ++P, K = y[P], (!K || !K.getImage() || K.getFill() || K.getStroke()) && (K = new Ut(), y[P] = K);
           const wt = "circle-radius" in nt ? J(
-            R,
+            I,
             "paint",
             "circle-radius",
             T,
@@ -53972,7 +54006,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
             k
           ) : 5, St = Tr(
             J(
-              R,
+              I,
               "paint",
               "circle-stroke-color",
               T,
@@ -53980,7 +54014,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
               k
             ),
             J(
-              R,
+              I,
               "paint",
               "circle-stroke-opacity",
               T,
@@ -53988,7 +54022,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
               k
             )
           ), xt = J(
-            R,
+            I,
             "paint",
             "circle-translate",
             T,
@@ -53996,7 +54030,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
             k
           ), at = Tr(
             J(
-              R,
+              I,
               "paint",
               "circle-color",
               T,
@@ -54004,7 +54038,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
               k
             ),
             J(
-              R,
+              I,
               "paint",
               "circle-opacity",
               T,
@@ -54012,7 +54046,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
               k
             )
           ), gt = J(
-            R,
+            I,
             "paint",
             "circle-stroke-width",
             T,
@@ -54036,7 +54070,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
         if ("text-field" in ft) {
           yi = Math.round(
             J(
-              R,
+              I,
               "layout",
               "text-size",
               T,
@@ -54045,7 +54079,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
             )
           );
           const wt = J(
-            R,
+            I,
             "layout",
             "text-font",
             T,
@@ -54053,7 +54087,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
             k
           );
           Gi = J(
-            R,
+            I,
             "layout",
             "text-line-height",
             T,
@@ -54067,14 +54101,14 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
             yi,
             Gi
           ), nn.includes("sans-serif") || (nn += ",sans-serif"), xn = J(
-            R,
+            I,
             "layout",
             "text-letter-spacing",
             T,
             m,
             k
           ), Vn = J(
-            R,
+            I,
             "layout",
             "text-max-width",
             T,
@@ -54082,7 +54116,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
             k
           );
           const St = J(
-            R,
+            I,
             "layout",
             "text-field",
             T,
@@ -54114,7 +54148,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
 `, ""), xt.push(he[ne], ie);
             return xt;
           }, []) : ge = bu(St, w).trim(), me = J(
-            R,
+            I,
             "paint",
             "text-opacity",
             T,
@@ -54125,7 +54159,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
         if (ge && me && !vn) {
           Ni || (++P, K = y[P], (!K || !K.getText() || K.getFill() || K.getStroke()) && (K = new Ut(), y[P] = K), K.setImage(void 0), K.setGeometry(void 0));
           const wt = d0(
-            R,
+            I,
             T,
             "text",
             m
@@ -54136,7 +54170,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
             declutterMode: wt
           }), K.setText(ct));
           const St = J(
-            R,
+            I,
             "layout",
             "text-transform",
             T,
@@ -54148,7 +54182,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
           if (ct.setText(xt), ct.setFont(nn), ct.setRotation(
             _u(
               J(
-                R,
+                I,
                 "layout",
                 "text-rotate",
                 T,
@@ -54158,7 +54192,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
             )
           ), typeof ct.setKeepUpright == "function") {
             const It = J(
-              R,
+              I,
               "layout",
               "text-keep-upright",
               T,
@@ -54168,14 +54202,14 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
             ct.setKeepUpright(It);
           }
           const at = J(
-            R,
+            I,
             "layout",
             "text-anchor",
             T,
             m,
             k
           ), gt = Ni || F == 1 ? "point" : J(
-            R,
+            I,
             "layout",
             "symbol-placement",
             T,
@@ -54185,7 +54219,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
           let _e;
           if (gt === "line-center" ? (ct.setPlacement("line"), _e = "center") : ct.setPlacement(gt), gt === "line" && typeof ct.setRepeat == "function") {
             const It = J(
-              R,
+              I,
               "layout",
               "symbol-spacing",
               T,
@@ -54196,7 +54230,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
           }
           ct.setOverflow(gt === "point");
           let ie = J(
-            R,
+            I,
             "paint",
             "text-halo-width",
             T,
@@ -54204,14 +54238,14 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
             k
           );
           const he = J(
-            R,
+            I,
             "layout",
             "text-offset",
             T,
             m,
             k
           ), ne = J(
-            R,
+            I,
             "paint",
             "text-translate",
             T,
@@ -54222,7 +54256,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
           if (gt == "point") {
             _e = "center", at.indexOf("left") !== -1 ? (_e = "left", Ft = ie) : at.indexOf("right") !== -1 && (_e = "right", Ft = -ie);
             const It = J(
-              R,
+              I,
               "layout",
               "text-rotation-alignment",
               T,
@@ -54234,7 +54268,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
             ct.setMaxAngle(
               _u(
                 J(
-                  R,
+                  I,
                   "layout",
                   "text-max-angle",
                   T,
@@ -54247,7 +54281,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
           let Ve = "middle";
           at.indexOf("bottom") == 0 ? (Ve = "bottom", Nt = -ie - 0.5 * (Gi - 1) * yi) : at.indexOf("top") == 0 && (Ve = "top", Nt = ie + 0.5 * (Gi - 1) * yi), ct.setTextBaseline(Ve);
           const De = J(
-            R,
+            I,
             "layout",
             "text-justify",
             T,
@@ -54263,7 +54297,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
           ze.setColor(
             Tr(
               J(
-                R,
+                I,
                 "paint",
                 "text-color",
                 T,
@@ -54275,7 +54309,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
           ), ct.setFill(ze);
           const Se = Tr(
             J(
-              R,
+              I,
               "paint",
               "text-halo-color",
               T,
@@ -54294,7 +54328,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
           } else
             ct.setStroke(void 0);
           const Qt = J(
-            R,
+            I,
             "layout",
             "text-padding",
             T,
@@ -54303,7 +54337,7 @@ function m0(i, t, e, n = ik, r = void 0, s = void 0, o = void 0, a = void 0) {
           ), ye = ct.getPadding();
           Qt !== ye[0] && (ye[0] = Qt, ye[1] = Qt, ye[2] = Qt, ye[3] = Qt), "setOptional" in ct && typeof ct.setOptional == "function" && ct.setOptional(
             J(
-              R,
+              I,
               "layout",
               "text-optional",
               T,
@@ -54449,7 +54483,7 @@ class fk extends HTMLElement {
     } else this._mql && (this._mql.removeEventListener("change", this._changeHandler), delete this._mql, this._disconnect(), this._connect());
   }
   getMapEl() {
-    return I.getClosest(this, "mapml-viewer,map[is=web-map]");
+    return R.getClosest(this, "mapml-viewer,map[is=web-map]");
   }
   constructor() {
     super();
@@ -54477,7 +54511,7 @@ class fk extends HTMLElement {
     this._observer && this._observer.disconnect(), this.styleElement && (this.styleElement.remove(), od(this), delete this.styleElement, (t = this._stylesheetHost) != null && t.isConnected && ((n = (e = Br(this._stylesheetHost)) == null ? void 0 : e._restyleFeatures) == null || n.call(e)));
   }
   async connectedCallback() {
-    if (I.isFallbackMap(this.getMapEl()) || (this._hasConnected = !0, this._stylesheetHost = this.getRootNode() instanceof ShadowRoot ? this.getRootNode().host : this.parentElement, !this._stylesheetHost)) return;
+    if (R.isFallbackMap(this.getMapEl()) || (this._hasConnected = !0, this._stylesheetHost = this.getRootNode() instanceof ShadowRoot ? this.getRootNode().host : this.parentElement, !this._stylesheetHost)) return;
     const t = this.getMapEl();
     t && await t.whenReady(), this.isConnected && (this.media ? await this._registerMediaQuery(this.media) : this._connect());
   }
@@ -54544,7 +54578,7 @@ class yk extends HTMLElement {
   // The owning `<map-extent>` (MapML.js `parentExtent`) is `this._extent`.
   get extent() {
     return this._templateVars ? Object.assign(
-      I._convertAndFormatPCRS(
+      R._convertAndFormatPCRS(
         this.getBounds(),
         M[this._extent.units],
         this._extent.units
@@ -54558,7 +54592,7 @@ class yk extends HTMLElement {
     const t = this.extent;
     if (!t) return;
     const e = t.topLeft.pcrs, n = t.bottomRight.pcrs;
-    I.zoomToBounds(
+    R.zoomToBounds(
       W([e.horizontal, n.vertical], [n.horizontal, e.vertical]),
       this.getMapEl(),
       t.zoom.minZoom,
@@ -54566,10 +54600,10 @@ class yk extends HTMLElement {
     );
   }
   getMapEl() {
-    return I.getClosest(this, "mapml-viewer,map[is=web-map]");
+    return R.getClosest(this, "mapml-viewer,map[is=web-map]");
   }
   getLayerEl() {
-    return I.getClosest(this, "map-layer,layer-");
+    return R.getClosest(this, "map-layer,layer-");
   }
   // Resolve the base URL for the link's href/tref. For grafted (remote) links
   // the base is the owning <map-layer src>; otherwise the document baseURI.
@@ -54590,7 +54624,7 @@ class yk extends HTMLElement {
   }
   connectedCallback() {
     var t, e;
-    (t = this.getLayerEl()) != null && t.hasAttribute("data-moving") || (e = this.closest("map-extent")) != null && e.hasAttribute("data-moving") || I.isFallbackMap(this.getMapEl()) || (this.hasAttribute("hreflang") && (this._applyEnabledState(), this._refreshHreflangGroup(this.parentNode)), this._hreflangParent = this.parentNode, this._hasConnected = !0, this._viewer = I.getClosest(this, 'mapml-viewer,map[is="web-map"]'), this._extent = this.closest("map-extent"), this.disabled || (this._setupTemplateVars(), this._apply()), this._registerMediaQuery(this.media));
+    (t = this.getLayerEl()) != null && t.hasAttribute("data-moving") || (e = this.closest("map-extent")) != null && e.hasAttribute("data-moving") || R.isFallbackMap(this.getMapEl()) || (this.hasAttribute("hreflang") && (this._applyEnabledState(), this._refreshHreflangGroup(this.parentNode)), this._hreflangParent = this.parentNode, this._hasConnected = !0, this._viewer = R.getClosest(this, 'mapml-viewer,map[is="web-map"]'), this._extent = this.closest("map-extent"), this.disabled || (this._setupTemplateVars(), this._apply()), this._registerMediaQuery(this.media));
   }
   // Associate this link's template variables; a query link additionally gets
   // the query role map and a shadow root to hold its queried <map-feature>s
@@ -54647,9 +54681,9 @@ class yk extends HTMLElement {
     if (!this.hasAttribute("hreflang")) return !0;
     const t = this._hreflangGroup(this.parentNode);
     if (t.length === 0) return !0;
-    const e = I.selectHreflang(
+    const e = R.selectHreflang(
       t.map((n) => n.getAttribute("hreflang")),
-      I.getOperatingLanguage(this.getMapEl())
+      R.getOperatingLanguage(this.getMapEl())
     );
     return this.getAttribute("hreflang").trim().toLowerCase() === e;
   }
@@ -54904,7 +54938,7 @@ class yk extends HTMLElement {
   _findVectorStyleLink() {
     var n, r, s;
     const t = _k, e = this.getLayerEl();
-    return e && e.src ? ((n = this.closest("map-extent")) == null ? void 0 : n.querySelector(t)) ?? ((r = Ue(e)) == null ? void 0 : r.querySelector(t)) ?? null : (s = I.getClosest(
+    return e && e.src ? ((n = this.closest("map-extent")) == null ? void 0 : n.querySelector(t)) ?? ((r = Ue(e)) == null ? void 0 : r.querySelector(t)) ?? null : (s = R.getClosest(
       this,
       `map-extent:has(${t}),map-layer:has(${t}),layer-:has(${t})`
     )) == null ? void 0 : s.querySelector(t);
@@ -55001,7 +55035,7 @@ class yk extends HTMLElement {
     var d;
     const [r, s, o, a] = e, l = t.extent, h = {};
     h[l.width] = Math.round((o - r) / n), h[l.height] = Math.round((a - s) / n), h[l.left] = r, h[l.right] = o, h[l.top] = a, h[l.bottom] = s;
-    const c = I.pcrsBoundsToGcrsBounds(
+    const c = R.pcrsBoundsToGcrsBounds(
       W(Y(r, s), Y(o, a)),
       window.M[this.getMapEl().projection]
     );
@@ -55116,7 +55150,7 @@ class yk extends HTMLElement {
     var f;
     const [r, s, o] = e, [a, l, h, c] = n.getTileCoordExtent(e), u = {};
     if (t.left && (u[t.left] = a), t.right && (u[t.right] = h), t.top && (u[t.top] = c), t.bottom && (u[t.bottom] = l), t.gcrsleft || t.gcrsright || t.gcrstop || t.gcrsbottom) {
-      const p = I.pcrsBoundsToGcrsBounds(
+      const p = R.pcrsBoundsToGcrsBounds(
         W(Y(a, l), Y(h, c)),
         window.M[this.getMapEl().projection]
       );
@@ -55132,7 +55166,7 @@ class yk extends HTMLElement {
   }
   // The owning layer's license, for this link's OL source (see license.js).
   _attribution() {
-    const t = I.getClosest(this, "map-layer");
+    const t = R.getClosest(this, "map-layer");
     return t ? yy(t) : void 0;
   }
   // Scoped port of MapML.js map-link.js _initTemplateVars: associates the
@@ -55248,7 +55282,7 @@ class yk extends HTMLElement {
           case "longitude":
           case "column":
           case "easting":
-            r.name = I.axisToCS(
+            r.name = R.axisToCS(
               e[l].getAttribute("axis").toLowerCase()
             ), s.min.x = c, s.max.x = h, r.horizontalAxis = e[l].getAttribute("axis").toLowerCase();
             break;
@@ -55256,7 +55290,7 @@ class yk extends HTMLElement {
           case "latitude":
           case "row":
           case "northing":
-            r.name = I.axisToCS(
+            r.name = R.axisToCS(
               e[l].getAttribute("axis").toLowerCase()
             ), s.min.y = c, s.max.y = h, r.verticalAxis = e[l].getAttribute("axis").toLowerCase();
             break;
@@ -55264,7 +55298,7 @@ class yk extends HTMLElement {
       }
     if (r.horizontalAxis && r.verticalAxis && (r.horizontalAxis === "x" && r.verticalAxis === "y" || r.horizontalAxis === "longitude" && r.verticalAxis === "latitude" || r.horizontalAxis === "column" && r.verticalAxis === "row" || r.horizontalAxis === "easting" && r.verticalAxis === "northing") && (o = !0), o) {
       let l = (a = this._templateVars.zoom) != null && a.hasAttribute("value") ? +this._templateVars.zoom.getAttribute("value") : 0;
-      s = I.boundsToPCRSBounds(
+      s = R.boundsToPCRSBounds(
         s,
         l,
         n,
@@ -55276,18 +55310,18 @@ class yk extends HTMLElement {
   getFallbackBounds(t) {
     let e, n = 0, r = this.parentElement.getMeta("extent");
     if (r) {
-      let s = I._metaContentToObject(
+      let s = R._metaContentToObject(
         r.getAttribute("content")
       ), o;
       n = s.zoom || n;
       let a = Object.keys(s);
       for (let h = 0; h < a.length; h++)
         if (!a[h].includes("zoom")) {
-          o = I.axisToCS(a[h].split("-")[2]);
+          o = R.axisToCS(a[h].split("-")[2]);
           break;
         }
-      let l = I.csToAxes(o);
-      e = I.boundsToPCRSBounds(
+      let l = R.csToAxes(o);
+      e = R.boundsToPCRSBounds(
         {
           min: Y(
             +s[`top-left-${l[0]}`],
@@ -55330,9 +55364,9 @@ class yk extends HTMLElement {
    */
   _getZoomBounds(t) {
     var o, a;
-    let e = {}, n = this.parentElement.getMeta("zoom"), r = n ? +((o = I._metaContentToObject(n.getAttribute("content"))) == null ? void 0 : o.min) : null;
+    let e = {}, n = this.parentElement.getMeta("zoom"), r = n ? +((o = R._metaContentToObject(n.getAttribute("content"))) == null ? void 0 : o.min) : null;
     e.minZoom = r || (t ? +t.getAttribute("min") : 0), e.minNativeZoom = t ? +t.getAttribute("min") : e.minZoom;
-    let s = n ? +((a = I._metaContentToObject(n.getAttribute("content"))) == null ? void 0 : a.max) : null;
+    let s = n ? +((a = R._metaContentToObject(n.getAttribute("content"))) == null ? void 0 : a.max) : null;
     return e.maxZoom = s || (t ? +t.getAttribute("max") : M[this.parentElement.units].options.resolutions.length - 1), e.maxNativeZoom = t ? +t.getAttribute("max") : e.maxZoom, e;
   }
 }
@@ -55409,7 +55443,7 @@ class bk extends HTMLElement {
   get zoom() {
     var n;
     let t = {}, e = this.getMeta("zoom");
-    return e && (t = I._metaContentToObject(e.getAttribute("content"))), ((n = this._parentEl) == null ? void 0 : n.nodeName) === "MAP-LINK" ? +(this.hasAttribute("zoom") ? this.getAttribute("zoom") : t.value ? t.value : t.max ? t.max : this._initialZoom) : +(this.hasAttribute("zoom") ? this.getAttribute("zoom") : this._initialZoom);
+    return e && (t = R._metaContentToObject(e.getAttribute("content"))), ((n = this._parentEl) == null ? void 0 : n.nodeName) === "MAP-LINK" ? +(this.hasAttribute("zoom") ? this.getAttribute("zoom") : t.value ? t.value : t.max ? t.max : this._initialZoom) : +(this.hasAttribute("zoom") ? this.getAttribute("zoom") : this._initialZoom);
   }
   set zoom(t) {
     var e = parseInt(t, 10);
@@ -55417,11 +55451,11 @@ class bk extends HTMLElement {
   }
   get min() {
     let t = {}, e = this.getMeta("zoom");
-    return e && (t = I._metaContentToObject(e.getAttribute("content"))), +(this.hasAttribute("min") ? this.getAttribute("min") : t.min ? t.min : 0);
+    return e && (t = R._metaContentToObject(e.getAttribute("content"))), +(this.hasAttribute("min") ? this.getAttribute("min") : t.min ? t.min : 0);
   }
   get max() {
     let t = {}, e = this.getMeta("zoom");
-    e && (t = I._metaContentToObject(e.getAttribute("content")));
+    e && (t = R._metaContentToObject(e.getAttribute("content")));
     const n = this.getLayerEl().getProjection();
     let r = window.M[n].options.resolutions.length - 1;
     return +(this.hasAttribute("max") ? this.getAttribute("max") : t.max ? t.max : r);
@@ -55436,10 +55470,10 @@ class bk extends HTMLElement {
     return qf(this);
   }
   getMapEl() {
-    return I.getClosest(this, "mapml-viewer,map[is=web-map]");
+    return R.getClosest(this, "mapml-viewer,map[is=web-map]");
   }
   getLayerEl() {
-    return I.getClosest(this, "map-layer,layer-");
+    return R.getClosest(this, "map-layer,layer-");
   }
   attributeChangedCallback(t, e, n) {
     if (this._hasConnected)
@@ -55456,7 +55490,7 @@ class bk extends HTMLElement {
   }
   async connectedCallback() {
     var t, e, n, r, s, o;
-    if (!((t = this.getLayerEl()) != null && t.hasAttribute("data-moving") || (e = this.closest("map-extent")) != null && e.hasAttribute("data-moving")) && !I.isFallbackMap(this.getMapEl()) && (this._hasConnected = !0, this._parentEl = this.parentNode.nodeName === "MAP-LAYER" || this.parentNode.nodeName === "MAP-LINK" ? this.parentNode : this.parentNode.host, !(((n = this._parentEl) == null ? void 0 : n.nodeName) !== "MAP-LAYER" && ((r = this._parentEl) == null ? void 0 : r.nodeName) !== "MAP-LINK") && ((s = this._observer) == null || s.disconnect(), this._observer = new MutationObserver((a) => {
+    if (!((t = this.getLayerEl()) != null && t.hasAttribute("data-moving") || (e = this.closest("map-extent")) != null && e.hasAttribute("data-moving")) && !R.isFallbackMap(this.getMapEl()) && (this._hasConnected = !0, this._parentEl = this.parentNode.nodeName === "MAP-LAYER" || this.parentNode.nodeName === "MAP-LINK" ? this.parentNode : this.parentNode.host, !(((n = this._parentEl) == null ? void 0 : n.nodeName) !== "MAP-LAYER" && ((r = this._parentEl) == null ? void 0 : r.nodeName) !== "MAP-LINK") && ((s = this._observer) == null || s.disconnect(), this._observer = new MutationObserver((a) => {
       a.some(
         (l) => !(l.type === "attributes" && l.target === this)
       ) && this.reRender(this._featureLayer);
@@ -55535,7 +55569,7 @@ class bk extends HTMLElement {
     const a = (u = this._olFeature) == null ? void 0 : u._featureLink;
     if (a) {
       const p = (d = this._viewer) == null ? void 0 : d._featureInteraction;
-      p ? p.activateLink(this._olFeature) : (a.visited = !0, I._handleLink(a, this._viewer, this.getLayerEl()));
+      p ? p.activateLink(this._olFeature) : (a.visited = !0, R._handleLink(a, this._viewer, this.getLayerEl()));
       return;
     }
     const l = (f = this._viewer) == null ? void 0 : f._featureInteraction;
@@ -55583,7 +55617,7 @@ class bk extends HTMLElement {
       Y(t.horizontal, t.vertical),
       Y(e.horizontal, e.vertical)
     ), r = this.getMapEl().projection, s = this.getLayerEl().extent.zoom, o = s.minZoom ? s.minZoom : 0, a = s.maxZoom ? s.maxZoom : window.M[r].options.resolutions.length - 1, l;
-    return this.hasAttribute("zoom") ? l = this.zoom : (l = I.getMaxZoom(n, this.getMapEl(), o, a), this.max < l ? l = this.max : this.min > l && (l = this.min)), l < o ? l = o : l > a && (l = a), l;
+    return this.hasAttribute("zoom") ? l = this.zoom : (l = R.getMaxZoom(n, this.getMapEl(), o, a), this.max < l ? l = this.max : this.min > l && (l = this.min)), l < o ? l = o : l > a && (l = a), l;
   }
   // native cs: the fallback cs for <map-geometry> when its cs attribute is
   // absent. Static path: the layer's map-meta[name=cs]; templated path: the
@@ -55598,7 +55632,7 @@ class bk extends HTMLElement {
       const s = this.getLayerEl();
       t = s != null && s.src ? (r = s.shadowRoot) == null ? void 0 : r.querySelector("map-meta[name=cs][content]") : s == null ? void 0 : s.querySelector("map-meta[name=cs][content]");
     }
-    return t ? I._metaContentToObject(t.getAttribute("content")).content : "gcrs";
+    return t ? R._metaContentToObject(t.getAttribute("content")).content : "gcrs";
   }
   _getZoomBounds() {
     return {
@@ -55637,12 +55671,12 @@ class bk extends HTMLElement {
       n.properties = t.propertyFunction(r);
     else if (r.querySelector("table")) {
       let l = r.querySelector("table").cloneNode(!0);
-      n.properties = I._table2properties(l);
+      n.properties = R._table2properties(l);
     } else
       n.properties = {
         prop0: r.innerHTML.replace(/(<([^>]+)>)/gi, "").replace(/\s/g, "")
       };
-    let s = t.transform ? I._toGcrsFunction(this, this.getLayerEl().getProjection()) : null, o = this.querySelector("map-geometry").querySelector(
+    let s = t.transform ? R._toGcrsFunction(this, this.getLayerEl().getProjection()) : null, o = this.querySelector("map-geometry").querySelector(
       "map-geometrycollection"
     ), a = this.querySelector("map-geometry").querySelectorAll(
       "map-point, map-polygon, map-linestring, map-multipoint, map-multipolygon, map-multilinestring"
@@ -55650,9 +55684,9 @@ class bk extends HTMLElement {
     if (o) {
       n.geometry.type = "GeometryCollection", n.geometry.geometries = [];
       for (let l of a)
-        n.geometry.geometries.push(I._geometry2geojson(l, s));
+        n.geometry.geometries.push(R._geometry2geojson(l, s));
     } else
-      n.geometry = I._geometry2geojson(a[0], s);
+      n.geometry = R._geometry2geojson(a[0], s);
     return n;
   }
   // Compute + memoize the feature's extent (PCRS bounds -> {gcrs,pcrs,tcrs,
@@ -55675,7 +55709,7 @@ class bk extends HTMLElement {
         for (let g = 0; g < m.length; ++g)
           h = e(p, m[g], h);
       }
-      let c = Y(h[0], h[1]), u = Y(h[2], h[3]), d = I.boundsToPCRSBounds(
+      let c = Y(h[0], h[1]), u = Y(h[2], h[3]), d = R.boundsToPCRSBounds(
         W(c, u),
         a,
         n,
@@ -55686,14 +55720,14 @@ class bk extends HTMLElement {
           d.min,
           r.scale(+this.zoom || p)
         );
-        d = I.pixelToPCRSBounds(
+        d = R.pixelToPCRSBounds(
           W(g.subtract(m), g.add(m)),
           this.zoom || p,
           n
         );
       }
       let f = Object.assign(
-        I._convertAndFormatPCRS(d, r, n),
+        R._convertAndFormatPCRS(d, r, n),
         { zoom: this._getZoomBounds() }
       );
       return t = f, f;
@@ -55702,14 +55736,14 @@ class bk extends HTMLElement {
       let o = r.innerHTML.trim().replace(/<[^>]+>/g, "").replace(/\s+/g, " ").split(/[<> ]/g);
       switch (n.tagName.toUpperCase()) {
         case "MAP-POINT":
-          s = I._updateExtent(s, +o[0], +o[1]);
+          s = R._updateExtent(s, +o[0], +o[1]);
           break;
         case "MAP-LINESTRING":
         case "MAP-POLYGON":
         case "MAP-MULTIPOINT":
         case "MAP-MULTILINESTRING":
           for (let a = 0; a < o.length; a += 2)
-            s = I._updateExtent(s, +o[a], +o[a + 1]);
+            s = R._updateExtent(s, +o[a], +o[a + 1]);
           break;
       }
       return s;
@@ -55849,10 +55883,10 @@ class Sk extends HTMLElement {
     super();
   }
   getMapEl() {
-    return I.getClosest(this, "mapml-viewer,map[is=web-map]");
+    return R.getClosest(this, "mapml-viewer,map[is=web-map]");
   }
   getLayerEl() {
-    return I.getClosest(this, "map-layer,layer-");
+    return R.getClosest(this, "map-layer,layer-");
   }
   // The URL of the document this tile is in, which a relative src is resolved
   // against: the <map-link> response it was copied from (_responseURL, set
@@ -55886,7 +55920,7 @@ class Sk extends HTMLElement {
   }
   async connectedCallback() {
     var t, e, n;
-    (t = this.getLayerEl()) != null && t.hasAttribute("data-moving") || (e = this.closest("map-extent")) != null && e.hasAttribute("data-moving") || I.isFallbackMap(this.getMapEl()) || (this._initialZoom = this.hasAttribute("zoom") ? +this.getAttribute("zoom") : ((n = this.getMapEl()) == null ? void 0 : n.zoom) ?? 0, this._initialRow = this.hasAttribute("row") ? +this.getAttribute("row") : 0, this._initialCol = this.hasAttribute("col") ? +this.getAttribute("col") : 0, this._hasConnected = !0, this._parentEl = this.parentNode.nodeName === "MAP-LAYER" || this.parentNode.nodeName === "MAP-LINK" ? this.parentNode : this.parentNode.host, await this._createOrGetTileLayer());
+    (t = this.getLayerEl()) != null && t.hasAttribute("data-moving") || (e = this.closest("map-extent")) != null && e.hasAttribute("data-moving") || R.isFallbackMap(this.getMapEl()) || (this._initialZoom = this.hasAttribute("zoom") ? +this.getAttribute("zoom") : ((n = this.getMapEl()) == null ? void 0 : n.zoom) ?? 0, this._initialRow = this.hasAttribute("row") ? +this.getAttribute("row") : 0, this._initialCol = this.hasAttribute("col") ? +this.getAttribute("col") : 0, this._hasConnected = !0, this._parentEl = this.parentNode.nodeName === "MAP-LAYER" || this.parentNode.nodeName === "MAP-LINK" ? this.parentNode : this.parentNode.host, await this._createOrGetTileLayer());
   }
   disconnectedCallback() {
     var r, s, o, a, l;
@@ -55972,8 +56006,8 @@ class Sk extends HTMLElement {
     const e = t.projection, n = M[e].options.crs.tile.bounds.max.x, r = this.col * n, s = this.row * n, o = W(
       Y(r, s),
       Y(r + n, s + n)
-    ), a = I.pixelToPCRSBounds(o, this.zoom, e);
-    this._extent = I._convertAndFormatPCRS(
+    ), a = R.pixelToPCRSBounds(o, this.zoom, e);
+    this._extent = R._convertAndFormatPCRS(
       a,
       M[e],
       e

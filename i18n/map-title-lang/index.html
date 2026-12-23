@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Layer titles in the map's language</title>
+    <script src="../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../index.html">Experiments</a></p>
+      <h1>Layer titles in the map's language with <code>&lt;map-title lang&gt;</code></h1>
+      <p class="lede">
+        A layer may have several <code>&lt;map-title&gt;</code>s in different languages, and the
+        one whose language best matches the map's names the layer in the layer control. This
+        follows SVG 2, where sibling <code>&lt;title&gt;</code> elements in different languages are
+        alternatives, and the user agent uses the one that best matches the user's language.
+      </p>
+      <p class="experiment-feature-tags" data-tags="content-negotiation locale">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+    </header>
+
+    <main class="experiment-body">
+      <table class="variant-matrix">
+        <caption class="visually-hidden">Content type</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col"><code>&lt;mapml-viewer&gt;</code></th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">Inline</th>
+            <td><a href="inline/">All three implementations</a></td>
+          </tr>
+          <tr>
+            <th scope="row">Remote</th>
+            <td><a href="remote/">All three implementations</a></td>
+          </tr>
+        </tbody>
+      </table>
+      <p>
+        A title's language is, as in HTML, that of its <code>lang</code> attribute or, without one,
+        of its nearest ancestor's. Inline, that is the layer, the viewer or the page; in a remote
+        document, its <code>&lt;mapml-&gt;</code> element, never the page that shows it. A title in
+        no language at all is the default, as <code>x-default</code> is for
+        <a href="../hreflang/"><code>hreflang</code></a>, and the best match is chosen the same way:
+        the map's language, then another tag of the same language, then the default, then English,
+        then the first title.
+      </p>
+      <p>
+        The two content types show the consequence. Inline, an untagged title takes the viewer's or
+        the page's language, which may not be the one it is written in: the capitals layer's English
+        title is French in a French map. Remote, it takes its document's language, or none, and
+        either way it works.
+      </p>
+    </main>
+
+    <footer class="experiment-footer">
+      <p>
+        A <code>&lt;map-title&gt;</code> names its layer over the layer's <code>label</code>
+        attribute, whatever its language: <code>label</code> is used only when there is no title.
+      </p>
+      <p>
+        Related: <a href="../hreflang/">Choosing content by language</a>, which these layers also
+        use for their labels and licence, and
+        <a href="../map-chrome-i18n/">Localization of map UI</a>, where the same <code>lang</code>
+        chooses the language of the map's controls.
+      </p>
+    </footer>
+  </body>
+</html>

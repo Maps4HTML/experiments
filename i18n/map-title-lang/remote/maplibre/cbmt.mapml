@@ -1,0 +1,20 @@
+<mapml- xmlns="http://www.w3.org/1999/xhtml" lang="en">
+  <map-head>
+    <!-- No lang: English, the document's language. -->
+    <map-title>Canada Base Map – Transportation</map-title>
+    <map-title lang="fr">Carte de base du Canada – Transport</map-title>
+    <map-meta name="projection" content="OSMTILE"></map-meta>
+    <map-link rel="license" hreflang="en" title="Open Government Licence – Canada" href="https://open.canada.ca/en/open-government-licence-canada"></map-link>
+    <map-link rel="license" hreflang="fr" title="Licence du gouvernement ouvert – Canada" href="https://ouvert.canada.ca/fr/licence-du-gouvernement-ouvert-canada"></map-link>
+  </map-head>
+  <map-body>
+    <map-extent units="OSMTILE" checked="checked" hidden="hidden">
+      <map-input name="z" type="zoom" value="15" min="0" max="15"></map-input>
+      <map-input name="y" type="location" units="tilematrix" axis="row" min="0" max="32768"></map-input>
+      <map-input name="x" type="location" units="tilematrix" axis="column" min="0" max="32768"></map-input>
+      <map-link rel="tile" tref="https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBMT_CBCT_GEOM_3857/MapServer/tile/{z}/{y}/{x}?m4h=t"></map-link>
+      <map-link rel="tile" hreflang="en" tref="https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBMT_TXT_3857/MapServer/tile/{z}/{y}/{x}?m4h=t"></map-link>
+      <map-link rel="tile" hreflang="fr" tref="https://maps-cartes.services.geo.ca/server2_serveur2/rest/services/BaseMaps/CBCT_TXT_3857/MapServer/tile/{z}/{y}/{x}?m4h=t"></map-link>
+    </map-extent>
+  </map-body>
+</mapml->
