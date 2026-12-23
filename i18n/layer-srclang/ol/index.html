@@ -1,0 +1,195 @@
+<!doctype html>
+<!--
+  One frame of the <map-layer srclang> and <map-layer lang> comparison, built
+  from the use-case template: the markup between the code markers is what the
+  framing page shows and copies.
+-->
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Layers in the map's language — MapML-OpenLayers</title>
+    <script src="../../../templates/experiment.js" data-impl="openlayers"></script>
+  </head>
+  <body class="full-page">
+    <main class="example">
+      <h1 class="visually-hidden">A map that uses only its layers in the map's language, chosen by srclang and lang, rendered by MapML-OpenLayers</h1>
+      <div class="example-map">
+        <!-- code -->
+        <mapml-viewer static controlslist="static" projection="OSMTILE" zoom="3" lat="56.156955" lon="-65.572001" controls>
+          <map-caption lang="en">Canada's provincial and territorial capitals</map-caption>
+          <map-caption lang="fr">Les capitales provinciales et territoriales du Canada</map-caption>
+          <!-- The basemap in two languages: srclang gives each document's
+               language, and only the one in the map's language is fetched. -->
+          <map-layer src="cbmt-en.mapml" srclang="en" checked></map-layer>
+          <map-layer src="cbmt-fr.mapml" srclang="fr" checked></map-layer>
+          <!-- The capitals in two languages, inline: each layer's own lang
+               gives its content's language, and only the one in the map's
+               language is drawn. -->
+          <map-layer lang="en" checked>
+            <map-title>Provincial and territorial capitals</map-title>
+            <map-meta name="projection" content="OSMTILE"></map-meta>
+            <map-meta name="cs" content="gcrs"></map-meta>
+            <map-feature>
+              <map-featurecaption>Victoria, British Columbia</map-featurecaption>
+              <map-properties><p>Victoria, British Columbia</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-123.3656 48.4284</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Edmonton, Alberta</map-featurecaption>
+              <map-properties><p>Edmonton, Alberta</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-113.4909 53.5461</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Regina, Saskatchewan</map-featurecaption>
+              <map-properties><p>Regina, Saskatchewan</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-104.6189 50.4452</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Winnipeg, Manitoba</map-featurecaption>
+              <map-properties><p>Winnipeg, Manitoba</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-97.1384 49.8951</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Toronto, Ontario</map-featurecaption>
+              <map-properties><p>Toronto, Ontario</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-79.3832 43.6532</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Quebec City, Quebec</map-featurecaption>
+              <map-properties><p>Quebec City, Quebec</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-71.2080 46.8139</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Fredericton, New Brunswick</map-featurecaption>
+              <map-properties><p>Fredericton, New Brunswick</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-66.6431 45.9636</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Halifax, Nova Scotia</map-featurecaption>
+              <map-properties><p>Halifax, Nova Scotia</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-63.5752 44.6488</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Charlottetown, Prince Edward Island</map-featurecaption>
+              <map-properties><p>Charlottetown, Prince Edward Island</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-63.1311 46.2382</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>St. John's, Newfoundland and Labrador</map-featurecaption>
+              <map-properties><p>St. John's, Newfoundland and Labrador</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-52.7126 47.5615</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Whitehorse, Yukon</map-featurecaption>
+              <map-properties><p>Whitehorse, Yukon</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-135.0568 60.7212</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Yellowknife, Northwest Territories</map-featurecaption>
+              <map-properties><p>Yellowknife, Northwest Territories</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-114.3718 62.4540</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Iqaluit, Nunavut</map-featurecaption>
+              <map-properties><p>Iqaluit, Nunavut</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-68.5170 63.7467</map-coordinates></map-point></map-geometry>
+            </map-feature>
+          </map-layer>
+          <map-layer lang="fr" checked>
+            <map-title>Capitales provinciales et territoriales</map-title>
+            <map-meta name="projection" content="OSMTILE"></map-meta>
+            <map-meta name="cs" content="gcrs"></map-meta>
+            <map-feature>
+              <map-featurecaption>Victoria (Colombie-Britannique)</map-featurecaption>
+              <map-properties><p>Victoria (Colombie-Britannique)</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-123.3656 48.4284</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Edmonton (Alberta)</map-featurecaption>
+              <map-properties><p>Edmonton (Alberta)</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-113.4909 53.5461</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Regina (Saskatchewan)</map-featurecaption>
+              <map-properties><p>Regina (Saskatchewan)</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-104.6189 50.4452</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Winnipeg (Manitoba)</map-featurecaption>
+              <map-properties><p>Winnipeg (Manitoba)</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-97.1384 49.8951</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Toronto (Ontario)</map-featurecaption>
+              <map-properties><p>Toronto (Ontario)</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-79.3832 43.6532</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Québec (Québec)</map-featurecaption>
+              <map-properties><p>Québec (Québec)</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-71.2080 46.8139</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Fredericton (Nouveau-Brunswick)</map-featurecaption>
+              <map-properties><p>Fredericton (Nouveau-Brunswick)</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-66.6431 45.9636</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Halifax (Nouvelle-Écosse)</map-featurecaption>
+              <map-properties><p>Halifax (Nouvelle-Écosse)</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-63.5752 44.6488</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Charlottetown (Île-du-Prince-Édouard)</map-featurecaption>
+              <map-properties><p>Charlottetown (Île-du-Prince-Édouard)</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-63.1311 46.2382</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>St. John's (Terre-Neuve-et-Labrador)</map-featurecaption>
+              <map-properties><p>St. John's (Terre-Neuve-et-Labrador)</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-52.7126 47.5615</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Whitehorse (Yukon)</map-featurecaption>
+              <map-properties><p>Whitehorse (Yukon)</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-135.0568 60.7212</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Yellowknife (Territoires du Nord-Ouest)</map-featurecaption>
+              <map-properties><p>Yellowknife (Territoires du Nord-Ouest)</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-114.3718 62.4540</map-coordinates></map-point></map-geometry>
+            </map-feature>
+            <map-feature>
+              <map-featurecaption>Iqaluit (Nunavut)</map-featurecaption>
+              <map-properties><p>Iqaluit (Nunavut)</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-68.5170 63.7467</map-coordinates></map-point></map-geometry>
+            </map-feature>
+          </map-layer>
+          <!-- A layer in English only: no lang on the <map-layer>, so it is
+               no alternative and is always used. Its content says it is in
+               English, so that it is read in English in a French map. -->
+          <map-layer checked>
+            <map-title lang="en">The national capital</map-title>
+            <map-meta name="projection" content="OSMTILE"></map-meta>
+            <map-meta name="cs" content="gcrs"></map-meta>
+            <map-feature lang="en">
+              <map-featurecaption>Ottawa, the capital of Canada</map-featurecaption>
+              <map-properties><p>Ottawa, the capital of Canada</p></map-properties>
+              <map-geometry><map-point><map-coordinates>-75.6972 45.4215</map-coordinates></map-point></map-geometry>
+            </map-feature>
+          </map-layer>
+        </mapml-viewer>
+        <!-- /code -->
+      </div>
+    </main>
+    <script>
+      // The comparison page's language switch: ?lang=en or ?lang=fr is the
+      // map's lang; without it, the map's language is unknown (lang=""), so
+      // it is the browser's: mapml-extension's, else navigator.language,
+      // else English.
+      document.querySelector('mapml-viewer').lang =
+        new URLSearchParams(location.search).get('lang') || '';
+    </script>
+  </body>
+</html>

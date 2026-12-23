@@ -1,7 +1,10 @@
 # `<map-layer srclang>`: design notes
 
-A proposal, not implemented. Written 2026-12-23 at the end of a discussion,
-to be reviewed before any implementation starts.
+Implemented 2026-12-23 in MapML.js (MapML-Leaflet, MapML-OpenLayers,
+MapML-MapLibre) and gcds-ext-map, on their `layer-srclang` branches; the
+cross-port spec is MapML.js `test/e2e/elements/map-layer/map-layer-srclang.test.js`
+and CONTRACT.md "Layer languages" describes it. Written the same day at the
+end of a discussion, and reviewed before the implementation started.
 
 ## The problem
 
@@ -82,18 +85,35 @@ language, but:
      used; its content language is still its document's. Arguably an
      authoring error; a validator may flag it.
    - **Neither means "default" or "fallback":** that is `x-default`'s job
-     (open question a).
+     (decision 10).
+10. **Fallback when no layer is in the map's language:** as decision 4,
+    `Util.selectHreflang` with its fallback to the first: the same tag or its
+    prefix, another tag of the same language, `x-default`, English, then the
+    first in document order. `x-default` is allowed in `srclang` and `lang`,
+    with no special code, and is chosen before English.
+11. **Layers added after load** (by script, pasted, from a link) are chosen
+    each on its own, against the viewer's layers when it connects, as the
+    page's own layers are (they all have connected by then, so they agree).
+    A later layer can therefore differ: adding the first French layer to a
+    French map shows it beside the English one chosen at load. A layer that
+    connects again (appended again, moved) is chosen again. Rejected: the
+    language chosen first kept by the viewer for later layers; choosing again
+    whenever a layer joins or leaves, as `<map-link hreflang>` does, which
+    would bring a layer back or take it out after the fact (decision 6).
+12. **`media` and language:** language first, and for good; `media` only
+    applies to a chosen layer. A `media` (or `src`, or `checked`) change
+    never brings back a layer that isn't chosen.
+13. **A layer that isn't chosen:** its `whenReady()` rejects at once, so
+    `whenLayersReady()` doesn't wait for the 5 s timeout. No console message:
+    it would come for every intended alternative too.
 
-## Open questions
+## Not done yet
 
-a. **Fallback when no layer is in the map's language:** English, then the
-   first in document order, as for titles? Is `x-default` allowed in
-   `srclang`/`lang`? (`x-default` is syntactically a private-use tag.)
-b. **Layers added after load** (by script, pasted, from a link): chosen
-   against the language chosen at load, or each on its own?
-c. **`media` and language together:** both must pass. Which is evaluated
-   first, and does a `media` change bring back a layer not chosen by language
-   (no, if language is permanent)?
+- **Decision 8's accessibility work:** the implementations don't yet carry
+  content `lang` to what they render from it (the layer control's label in
+  shadow DOM, popups, feature captions). A separate change, in every port.
+- **A validator or console warning** for `lang` on a layer with no
+  alternative in the map's language: not done (see decision 13).
 
 ## `<map-link rel="alternate" hreflang>`: keep it, as the document-level mechanism
 
@@ -128,16 +148,20 @@ c. **`media` and language together:** both must pass. Which is evaluated
 ## Where things are
 
 - MapML.js `packages/mapml-leaflet/src/mapml/utils/Util.js`:
-  `getOperatingLanguage`, `selectHreflang`, `languageOf`, `selectByLanguage`
-  (around line 1775).
+  `getOperatingLanguage`, `selectHreflang`, `layerLanguage`,
+  `isLayerLanguageExcluded`, `languageOf`, `selectByLanguage` (around line
+  1775).
 - MapML.js `packages/mapml-leaflet/src/layer.js`: `media` handling
-  (`_registerMediaQuery`, `connectedCallback`), `_selectAlternateLanguage`,
-  `_validateDisabled`. Ports in MapML-OpenLayers, MapML-MapLibre and
-  gcds-ext-map.
+  (`_registerMediaQuery`, `connectedCallback`, where the language is
+  chosen), `_selectAlternateLanguage`, `_validateDisabled`. Ports in
+  MapML-OpenLayers, MapML-MapLibre (`core/hreflang.ts`, which defers its
+  layer's connect until the choice) and gcds-ext-map.
 - Cross-port specs: MapML.js `test/e2e/elements/map-layer/`
-  (`map-layer-title-lang.test.js`) and `test/e2e/elements/map-link/`
-  (`map-link-hreflang.test.js`).
+  (`map-layer-srclang.test.js`, `map-layer-title-lang.test.js`) and
+  `test/e2e/elements/map-link/` (`map-link-hreflang.test.js`).
 - Docs: web-map-doc `docs/elements/layer.md` (attributes) and
   `docs/elements/link.md#hreflang`, in English and French.
-- Experiment: this folder, `experiments/i18n/lang-hreflang/`, inline and
-  remote, four implementations.
+- Experiments: this folder, `experiments/i18n/lang-hreflang/`, inline and
+  remote, four implementations; and `experiments/i18n/layer-srclang/`, a map
+  with `srclang` and inline `lang` alternatives and a one-language layer, in
+  the three MapML.js implementations.

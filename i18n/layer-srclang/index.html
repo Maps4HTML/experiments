@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Layers in the map's language with srclang and lang — three implementations compared</title>
+    <script src="../../templates/experiment.js"></script>
+  </head>
+  <body>
+    <header class="experiment-header">
+      <p class="experiment-breadcrumb"><a data-home href="../../index.html">Experiments</a></p>
+      <h1>Layers in the map's language with <code>&lt;map-layer srclang&gt;</code> and <code>&lt;map-layer lang&gt;</code></h1>
+      <p class="lede">
+        A map of Canada's capitals whose author offers some layers in English and in French, as
+        separate <code>&lt;map-layer&gt;</code>s. A layer with <code>src</code> gives its
+        document's language with <code>srclang</code>, as a <code>&lt;track&gt;</code> does; an
+        inline layer gives its content's language with its own <code>lang</code>. Of the languages
+        the viewer's layers give, the map chooses the one that best matches its own, and uses only
+        the layers in it: the others aren't fetched, drawn or listed in the layer control. Switch
+        the map's language and look at the basemap's labels, the layer control and the capitals'
+        names (hover over one, or Tab to it). The national capital's layer is in English only: it
+        has no <code>lang</code> of its own, so it is no alternative to anything and every map uses
+        it.
+      </p>
+      <p class="experiment-tags">
+        <span class="experiment-nav-label">Variants</span>
+        <span class="experiment-tag">Inline and remote, in one map</span>
+        <span class="experiment-tag">&lt;mapml-viewer&gt; only</span>
+      </p>
+      <p class="experiment-feature-tags" data-tags="content-negotiation locale">
+        <span class="experiment-nav-label">Feature tags</span>
+      </p>
+      <nav class="experiment-nav" aria-labelledby="language-label" data-language-switch>
+        <span class="experiment-nav-label" id="language-label">Map language</span>
+        <a href="?lang=en" hreflang="en" lang="en">English</a>
+        <a href="?lang=fr" hreflang="fr" lang="fr">Français</a>
+        <a href="./">Unknown: the browser's</a>
+      </nav>
+    </header>
+
+    <main class="examples examples-three">
+      <article class="example">
+        <h2>MapML.js (Leaflet)</h2>
+        <div class="example-map">
+          <iframe src="leaflet/" title="A map that uses only its layers in the map's language, chosen by srclang and lang, rendered by MapML.js" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>Used: <span data-used aria-live="polite">…</span></p>
+          <p>Left out: <span data-left-out aria-live="polite">…</span></p>
+          <p>Documents fetched: <span data-fetched aria-live="polite">…</span></p>
+          <p>
+            The reference implementation. Each layer is chosen as it connects, once the viewer is
+            ready, so all the page's layers have connected and agree. A layer left out never loads
+            (<code>layer.js</code> <code>_onAdd</code>), and its <code>whenReady()</code> rejects at
+            once.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-MapLibre</h2>
+        <div class="example-map">
+          <iframe src="maplibre/" title="A map that uses only its layers in the map's language, chosen by srclang and lang, rendered by MapML-MapLibre" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>Used: <span data-used aria-live="polite">…</span></p>
+          <p>Left out: <span data-left-out aria-live="polite">…</span></p>
+          <p>Documents fetched: <span data-fetched aria-live="polite">…</span></p>
+          <p>
+            The same markup. A MapML-MapLibre layer otherwise registers and starts loading as soon
+            as it connects; one with <code>srclang</code> or <code>lang</code> waits for the viewer
+            to be ready, its content not painted, and is then chosen as in MapML.js.
+          </p>
+        </div>
+      </article>
+
+      <article class="example">
+        <h2>MapML-OpenLayers</h2>
+        <div class="example-map">
+          <iframe src="ol/" title="A map that uses only its layers in the map's language, chosen by srclang and lang, rendered by MapML-OpenLayers" loading="lazy"></iframe>
+        </div>
+        <div class="example-description">
+          <p>Used: <span data-used aria-live="polite">…</span></p>
+          <p>Left out: <span data-left-out aria-live="polite">…</span></p>
+          <p>Documents fetched: <span data-fetched aria-live="polite">…</span></p>
+          <p>
+            The same markup, and the same choice as MapML.js, from a port of its code. The inline
+            layer left out has already had its features connected when it is chosen, so it takes
+            its layer group off the map.
+          </p>
+        </div>
+      </article>
+    </main>
+
+    <footer class="experiment-footer">
+      <p>
+        The map's language is its <code>lang</code>: <code>lang="en"</code> or
+        <code>lang="fr"</code> on the viewer or an ancestor, the languages the map's controls come
+        in. These frames are English pages, so the language switch above sets the viewer's own
+        <code>lang</code>. Left unknown (<code>lang=""</code>, also what a frame opened on its own
+        gets), the map takes your browser's language: the one the
+        <a href="https://maps4html.org/web-map-doc/docs/extension/features">MapML extension</a>
+        provides, else your browser's preferred language, else English. Layers are chosen as links
+        are for <code>hreflang</code>: the same language tag or its prefix (<code>fr</code> for
+        <code>fr-CA</code>), another tag of the same language, then <code>x-default</code>, then
+        English, then the first. The choice is made as the layers load, and kept.
+      </p>
+      <p>
+        Give <code>srclang</code>, or <code>lang</code> on a <code>&lt;map-layer&gt;</code>, only to
+        a layer that has versions in other languages. With
+        <code>&lt;map-layer lang="en"&gt;</code>, the national capital's layer would be left out of
+        the French map, which has another layer in French. Its content says it is English instead
+        (<code>&lt;map-title lang="en"&gt;</code>, <code>&lt;map-feature lang="en"&gt;</code>), so
+        it is read in English whatever the map's language. A layer's documents say their own
+        language too, with <code>&lt;mapml- lang&gt;</code>, which gives the basemap's title its
+        language.
+      </p>
+      <p>
+        Related: <a href="../lang-hreflang/inline/">Content in the map's language</a>, where
+        <code>hreflang</code> chooses among a layer's links and documents, and
+        <a href="../lang-hreflang/srclang.md">the design notes</a> for <code>srclang</code>.
+      </p>
+    </footer>
+    <script>
+      // The map language switch: pass ?lang= on to the frames, and mark the
+      // current choice.
+      const lang = new URLSearchParams(location.search).get('lang');
+      if (lang) {
+        for (const frame of document.querySelectorAll('.example-map iframe')) {
+          frame.src = frame.getAttribute('src') + '?lang=' + encodeURIComponent(lang);
+        }
+      }
+      for (const a of document.querySelectorAll('[data-language-switch] a')) {
+        if (new URL(a.href).searchParams.get('lang') === lang) {
+          a.setAttribute('aria-current', 'page');
+        }
+      }
+      // Under each frame, the layers its map used (by name) and left out (by
+      // what made them alternatives), and the MapML documents it fetched.
+      const describe = (layer) =>
+        layer.getAttribute('src')
+          ? `${layer.getAttribute('src')} (srclang="${layer.getAttribute('srclang')}")`
+          : `inline lang="${layer.getAttribute('lang')}"`;
+      for (const example of document.querySelectorAll('.example')) {
+        const frame = example.querySelector('iframe');
+        frame.addEventListener('load', async () => {
+          const win = frame.contentWindow;
+          const viewer = win.document.querySelector('mapml-viewer');
+          await win.customElements.whenDefined('mapml-viewer');
+          await viewer.whenLayersReady().catch(() => {});
+          const layers = Array.from(viewer.querySelectorAll(':scope > map-layer'));
+          const ready = await Promise.allSettled(layers.map((l) => l.whenReady()));
+          const used = [], leftOut = [];
+          layers.forEach((layer, i) =>
+            ready[i].status === 'fulfilled'
+              ? used.push(`“${layer.label}”`)
+              : leftOut.push(describe(layer))
+          );
+          const fetched = win.performance
+            .getEntriesByType('resource')
+            .map((entry) => new URL(entry.name).pathname.split('/').pop())
+            .filter((name) => name.endsWith('.mapml'));
+          example.querySelector('[data-used]').textContent = used.join(', ') || 'none';
+          example.querySelector('[data-left-out]').textContent = leftOut.join(', ') || 'none';
+          example.querySelector('[data-fetched]').textContent = fetched.join(', ') || 'none';
+        });
+      }
+    </script>
+  </body>
+</html>
