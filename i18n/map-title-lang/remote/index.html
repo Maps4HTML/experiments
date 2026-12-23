@@ -3,22 +3,23 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Layer titles in the map's language — remote</title>
+    <title>Layer titles and map captions in the map's language — remote</title>
     <script src="../../../templates/experiment.js"></script>
   </head>
   <body>
     <header class="experiment-header">
       <p class="experiment-breadcrumb">
         <a data-home href="../../../index.html">Experiments</a> ›
-        <a href="../">Layer titles in the map's language</a>
+        <a href="../">Layer titles and map captions in the map's language</a>
       </p>
-      <h1>Layer titles in the map's language with <code>&lt;map-title lang&gt;</code>, from remote MapML</h1>
+      <h1>Layer titles and map captions in the map's language with <code>lang</code>, from remote MapML</h1>
       <p class="lede">
         The same two layers, each fetched from a MapML document whose <code>&lt;map-head&gt;</code>
         has a <code>&lt;map-title&gt;</code> in English and one in French. In both, the English title
         has no <code>lang</code>, and both work in either language: one document says it is in English
         (<code>&lt;mapml- lang="en"&gt;</code>), the other is in no language, so its untagged
-        title is the default.
+        title is the default. The map's captions, in the page, are in English and French, each with
+        its own <code>lang</code>.
       </p>
       <p class="experiment-feature-tags" data-tags="content-negotiation locale">
         <span class="experiment-nav-label">Feature tags</span>
@@ -43,6 +44,7 @@
           <iframe src="leaflet/" title="Layers named in the map's language by their map-title lang, from remote MapML, rendered by MapML.js" loading="lazy"></iframe>
         </div>
         <div class="example-description">
+          <p>Map name: <span data-map-name aria-live="polite">…</span></p>
           <p>Layer names: <span data-layer-names aria-live="polite">…</span></p>
           <p>
             The reference implementation. A remote document's content is moved into the layer's
@@ -58,6 +60,7 @@
           <iframe src="maplibre/" title="Layers named in the map's language by their map-title lang, from remote MapML, rendered by MapML-MapLibre" loading="lazy"></iframe>
         </div>
         <div class="example-description">
+          <p>Map name: <span data-map-name aria-live="polite">…</span></p>
           <p>Layer names: <span data-layer-names aria-live="polite">…</span></p>
           <p>
             The same documents. Like MapML.js, it keeps the fetched <code>&lt;mapml-&gt;</code>'s
@@ -72,6 +75,7 @@
           <iframe src="ol/" title="Layers named in the map's language by their map-title lang, from remote MapML, rendered by MapML-OpenLayers" loading="lazy"></iframe>
         </div>
         <div class="example-description">
+          <p>Map name: <span data-map-name aria-live="polite">…</span></p>
           <p>Layer names: <span data-layer-names aria-live="polite">…</span></p>
           <p>
             The same documents. It chooses the title before grafting, while the titles are still in
@@ -108,15 +112,18 @@
           a.setAttribute('aria-current', 'page');
         }
       }
-      // Under each frame, the names its layers got: each layer's label.
+      // Under each frame, the name its map got (its aria-label, from a
+      // <map-caption>) and the names its layers got: each layer's label.
       for (const example of document.querySelectorAll('.example')) {
         const frame = example.querySelector('iframe');
+        const mapName = example.querySelector('[data-map-name]');
         const out = example.querySelector('[data-layer-names]');
         frame.addEventListener('load', async () => {
           const win = frame.contentWindow;
           await win.customElements.whenDefined('mapml-viewer');
           const viewer = win.document.querySelector('mapml-viewer');
           await viewer.whenLayersReady().catch(() => {});
+          mapName.textContent = `“${viewer.getAttribute('aria-label') ?? ''}”`;
           out.textContent = Array.from(viewer.querySelectorAll('map-layer'), (l) => `“${l.label}”`).join(', ');
         });
       }

@@ -1,17 +1,19 @@
-# Layer titles in the map's language: notes
+# Layer titles and map captions in the map's language: notes
 
 Working notes from building this comparison of `<map-title lang>`, which
 chooses a layer's name among its `<map-title>`s by the map's language, as
-`<map-link hreflang>` chooses links (see [../hreflang/](../hreflang/)). The
-three implementations agree on every page and language here.
+`<map-link hreflang>` chooses links (see [../hreflang/](../hreflang/)), and
+`<map-caption lang>`, which chooses the map's name among its
+`<map-caption>`s the same way. The three implementations agree on every page
+and language here.
 
 ## What the experiment shows
 
-| Map language | Inline basemap | Inline capitals | Remote basemap | Remote capitals |
-|---|---|---|---|---|
-| English | English | English | English | English |
-| French | French | **English** | French | French |
-| Unknown (the browser's: German, say) | English | English | English | English |
+| Map language | Map name (caption) | Inline basemap | Inline capitals | Remote basemap | Remote capitals |
+|---|---|---|---|---|---|
+| English | English | English | English | English | English |
+| French | French | French | **English** | French | French |
+| Unknown (the browser's: German, say) | English | English | English | English | English |
 
 The bold cell is the consequence of a title's language being inherited, as in
 HTML and SVG 2: the inline capitals layer's English title has no `lang`, so in
@@ -43,7 +45,14 @@ because it inherits its `<mapml->`'s language, or none, never the page's.
    the alternate that links to it, or for inline content the layer's `lang`;
    a document's own `<mapml- lang>` isn't consulted. The two should probably
    agree.
-4. **`<map-caption>`, `<map-featurecaption>` and `<map-properties>`** could
-   take the same rule (siblings in different languages, the best match
-   used). Captions are short descriptive text like titles; `<map-properties>`
-   is arbitrary HTML, and less clear-cut.
+4. **`<map-featurecaption>` and `<map-properties>`** could take the same
+   rule as titles and captions (siblings in different languages, the best
+   match used). A feature caption is short text like a title;
+   `<map-properties>` is arbitrary HTML, and less clear-cut.
+5. **The map's name is read in the viewer's language, not its caption's.**
+   The chosen caption becomes the viewer's `aria-label`, and an attribute
+   has no language of its own: assistive technology reads it in the
+   viewer's. When the two differ, as in this experiment's "unknown" mode
+   (the viewer's `lang=""`, a French browser, the French caption chosen),
+   the name may be pronounced wrongly. `aria-labelledby`, pointing at the
+   caption, would carry its `lang`.

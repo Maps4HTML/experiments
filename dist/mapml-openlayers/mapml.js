@@ -19839,6 +19839,16 @@ const R = {
     );
     return i[n.indexOf(R.selectHreflang(n, e))];
   },
+  // The <map-caption> that names a viewer: of its own, the one in the
+  // language that best suits the map's (as for a layer's <map-title>), or
+  // null. Ported from MapML.js Util.js.
+  mapCaption(i) {
+    return R.selectByLanguage(
+      Array.from(i.querySelectorAll(":scope > map-caption")),
+      (t) => R.languageOf(t),
+      R.getOperatingLanguage(i)
+    ) ?? null;
+  },
   getClosest(i, t) {
     return i ? i instanceof ShadowRoot ? R.getClosest(i.host, t) : i instanceof HTMLElement && i.matches(t) ? i : R.getClosest(i.parentNode, t) : null;
   },
@@ -39224,21 +39234,22 @@ const c1 = (i) => class extends i {
   _connect() {
     this._map || (this.hasAttribute("tabindex") || (this.setAttribute("tabindex", "0"), this._addedTabindex = !0), this.setAttribute("role", "application"), this._setLocale(), this._initShadowRoot(), this.hasAttribute("width") && this._changeWidth(this.getAttribute("width")), this.hasAttribute("height") && this._changeHeight(this.getAttribute("height")), this._createMap(), this._setUpEvents(), this._toggleStatic(), this._observeMapCaption(), this._resolveReady(this._map));
   }
-  // Ported from MapML.js mapml-viewer.js connectedCallback: once the first
-  // <map-caption> has named the map (map-caption.js), the name goes when
-  // that caption is no longer the first, e.g. removed. An author's
-  // aria-label is left alone. MapML.js runs this from a promise
+  // Ported from MapML.js mapml-viewer.js connectedCallback: once the map's
+  // <map-caption> (Util.mapCaption: the first, or of several in different
+  // languages, the one in the map's) has named the map (map-caption.js),
+  // the name goes when that caption is removed. An author's aria-label is
+  // left alone. MapML.js runs this from a promise
   // continuation, after the captions' own setTimeout(0) are queued; the
   // microtask keeps that order, since _connect can run synchronously
   // before <map-caption> is defined.
   _observeMapCaption() {
-    let t = this.querySelector("map-caption");
+    let t = R.mapCaption(this);
     t !== null && Promise.resolve().then(
       () => setTimeout(() => {
         if (!this._map)
           return;
         this.getAttribute("aria-label") === t.innerHTML && (this.mapCaptionObserver = new MutationObserver(() => {
-          this.querySelector("map-caption") !== t && this.removeAttribute("aria-label");
+          t.parentNode !== this && this.removeAttribute("aria-label");
         }), this.mapCaptionObserver.observe(this, { childList: !0 }));
       }, 0)
     );
@@ -55378,22 +55389,19 @@ class vk extends HTMLElement {
   connectedCallback() {
     var t;
     (t = this.parentElement) != null && t.matches('mapml-viewer,map[is="web-map"]') && setTimeout(() => {
-      if (!(this.parentElement.querySelector("map-caption") === this))
+      if (R.mapCaption(this.parentElement) !== this)
         return;
-      let r = this.parentElement.querySelector("map-caption").textContent;
+      let e = this.textContent;
       if (this.observer = new MutationObserver(() => {
-        this.parentElement.querySelector("map-caption").textContent !== r && this.parentElement.setAttribute(
-          "aria-label",
-          this.parentElement.querySelector("map-caption").textContent
-        );
+        this.textContent !== e && this.parentElement.setAttribute("aria-label", this.textContent);
       }), this.observer.observe(this, {
         characterData: !0,
         subtree: !0,
         attributes: !0,
         childList: !0
       }), !this.parentElement.hasAttribute("aria-label")) {
-        const s = this.textContent;
-        this.parentElement.setAttribute("aria-label", s);
+        const n = this.textContent;
+        this.parentElement.setAttribute("aria-label", n);
       }
     }, 0);
   }
