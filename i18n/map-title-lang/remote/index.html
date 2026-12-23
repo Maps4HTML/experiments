@@ -3,23 +3,24 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Layer titles and map captions in the map's language — remote</title>
+    <title>Titles and captions in the map's language — remote</title>
     <script src="../../../templates/experiment.js"></script>
   </head>
   <body>
     <header class="experiment-header">
       <p class="experiment-breadcrumb">
         <a data-home href="../../../index.html">Experiments</a> ›
-        <a href="../">Layer titles and map captions in the map's language</a>
+        <a href="../">Titles and captions in the map's language</a>
       </p>
-      <h1>Layer titles and map captions in the map's language with <code>lang</code>, from remote MapML</h1>
+      <h1>Titles and captions in the map's language with <code>lang</code>, from remote MapML</h1>
       <p class="lede">
         The same two layers, each fetched from a MapML document whose <code>&lt;map-head&gt;</code>
         has a <code>&lt;map-title&gt;</code> in English and one in French. In both, the English title
         has no <code>lang</code>, and both work in either language: one document says it is in English
         (<code>&lt;mapml- lang="en"&gt;</code>), the other is in no language, so its untagged
         title is the default. The map's captions, in the page, are in English and French, each with
-        its own <code>lang</code>.
+        its own <code>lang</code>, and so are the capitals' <code>&lt;map-featurecaption&gt;</code>s,
+        in the document: hover over a capital, or Tab to it, to see its name.
       </p>
       <p class="experiment-feature-tags" data-tags="content-negotiation locale">
         <span class="experiment-nav-label">Feature tags</span>

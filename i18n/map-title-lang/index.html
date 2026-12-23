@@ -3,18 +3,20 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Layer titles and map captions in the map's language</title>
+    <title>Titles and captions in the map's language</title>
     <script src="../../templates/experiment.js"></script>
   </head>
   <body>
     <header class="experiment-header">
       <p class="experiment-breadcrumb"><a data-home href="../../index.html">Experiments</a></p>
-      <h1>Layer titles and map captions in the map's language with <code>lang</code></h1>
+      <h1>Titles and captions in the map's language with <code>lang</code></h1>
       <p class="lede">
         A layer may have several <code>&lt;map-title&gt;</code>s in different languages, and the
         one whose language best matches the map's names the layer in the layer control. A map may
         likewise have several <code>&lt;map-caption&gt;</code>s, and the one in the map's language
-        names the map for assistive technology (its <code>aria-label</code>). This
+        names the map for assistive technology (its <code>aria-label</code>), and a feature several
+        <code>&lt;map-featurecaption&gt;</code>s, the one in the map's language naming the feature
+        (its tooltip, and its name as a keyboard focus stop). This
         follows SVG 2, where sibling <code>&lt;title&gt;</code> elements in different languages are
         alternatives, and the user agent uses the one that best matches the user's language.
       </p>
@@ -64,6 +66,12 @@
       <p>
         A <code>&lt;map-title&gt;</code> names its layer over the layer's <code>label</code>
         attribute, whatever its language: <code>label</code> is used only when there is no title.
+      </p>
+      <p>
+        Each capital has a small popup (<code>&lt;map-properties&gt;</code>), so that it responds to
+        the pointer: hovering a feature with neither a popup nor a link shows nothing, as the pointer
+        goes through it to the map. Its two paragraphs, in English and French, each have their own
+        <code>lang</code>: a popup isn't chosen by language.
       </p>
       <p>
         Related: <a href="../hreflang/">Choosing content by language</a>, which these layers also

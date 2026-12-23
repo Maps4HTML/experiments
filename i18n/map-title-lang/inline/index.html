@@ -3,23 +3,24 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Layer titles and map captions in the map's language — declared inline</title>
+    <title>Titles and captions in the map's language — declared inline</title>
     <script src="../../../templates/experiment.js"></script>
   </head>
   <body>
     <header class="experiment-header">
       <p class="experiment-breadcrumb">
         <a data-home href="../../../index.html">Experiments</a> ›
-        <a href="../">Layer titles and map captions in the map's language</a>
+        <a href="../">Titles and captions in the map's language</a>
       </p>
-      <h1>Layer titles and map captions in the map's language with <code>lang</code>, declared inline</h1>
+      <h1>Titles and captions in the map's language with <code>lang</code>, declared inline</h1>
       <p class="lede">
         Two layers, declared inline, each with a <code>&lt;map-title&gt;</code> in English and one in
         French. The title whose language best matches the map's names the layer in the layer control.
         The basemap marks both titles with <code>lang</code>. The capitals layer leaves its English
         title without one, so in a French map it is French too: switch to Français and see which
         title wins. The map has a caption in each language, each with its own <code>lang</code>, and
-        the one in the map's language names the map.
+        the one in the map's language names the map. So do each capital's two
+        <code>&lt;map-featurecaption&gt;</code>s: hover over a capital, or Tab to it, to see its name.
       </p>
       <p class="experiment-feature-tags" data-tags="content-negotiation locale">
         <span class="experiment-nav-label">Feature tags</span>
