@@ -1,7 +1,7 @@
 # JS-based map fallback: notes
 
 The experiment nests a `<mapml-viewer>` in a `<map is="web-map">`. The `<map>`
-stands in for a future, native map viewer element; the `<mapml-viewer>` is its
+stands in for a [future, native map viewer element](https://maps4html.org/MapML-Specification/spec/#the-mapviewer-element-0); the `<mapml-viewer>` is its
 JavaScript fallback, for the browsers where the `<map>` doesn't become a
 viewer. Today those are Safari and every browser on iOS, which don't support
 customized built-in elements. The point is not that they should, but the
