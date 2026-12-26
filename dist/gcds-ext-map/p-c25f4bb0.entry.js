@@ -17,4 +17,4 @@
  * Full notices, which must be retained on redistribution:
  * https://github.com/gcds-extensions/map/blob/main/NOTICE
  */
-import{r as s,g as t}from"./p-bHyiHtl2.js";const a=class{constructor(t){s(this,t)}get el(){return t(this)}connectedCallback(){}disconnectedCallback(){}};export{a as map_span}
+import{r}from"./p-DH2IYq9m.js";const t=class{constructor(t){r(this,t)}render(){return null}};export{t as map_featurecaption}

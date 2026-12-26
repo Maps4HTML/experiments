@@ -17,4 +17,4 @@
  * Full notices, which must be retained on redistribution:
  * https://github.com/gcds-extensions/map/blob/main/NOTICE
  */
-import{r as t,g as e,h as s}from"./p-bHyiHtl2.js";const r=class{constructor(e){t(this,e)}get el(){return e(this)}cs;csChanged(t,e){}connectedCallback(){Object.defineProperty(this.el,"cs",{get:()=>this.el.getAttribute("cs"),set:t=>{["tcrs","tilematrix","pcrs","gcrs","map","tile"].includes(t)&&(this.cs=t)},configurable:!0,enumerable:!0})}render(){return s("slot",{key:"0292142f016aa45fde558fb3f7ef8cf884661390"})}static get watchers(){return{cs:[{csChanged:0}]}}};export{r as map_geometry}
+import{r as s,g as t}from"./p-DH2IYq9m.js";const r=class{constructor(t){s(this,t)}get el(){return t(this)}};export{r as map_a}
